@@ -525,6 +525,7 @@
 @keyframes p26gdot { 0% { translate: 0 0; opacity: 0; } 14% { opacity: 1; } 86% { opacity: 1; } 100% { translate: 184px 0; opacity: 0; } }
 #p26 .p26-dd { display: flex; align-items: center; margin: 44px 0 0; font-size: 30px; line-height: 1.45; font-weight: 600; }
 #p26 .p26-dd .todo { margin-left: 14px; }
+#p26 .p26-dd:has(.todo) { display: none; }   /* 截止时间还待定：整行先不显示，填上日期、删掉 .todo 就出来 */
 /* 作品卡：黑卡、黄色内框（和导出的图一样），背后垫一张转了角的深灰卡 */
 #p26 .p26-wcw { position: absolute; left: 1030px; top: 190px; width: 450px; height: 600px; transition-duration: 760ms; transition-timing-function: var(--ez-out); }
 #p26 .p26-wcw.on { transition-delay: 300ms; }
