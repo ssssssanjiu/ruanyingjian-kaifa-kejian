@@ -421,7 +421,7 @@ ${BUB.map((b, i) => `#p10.p10-gap .r-${b.r} { animation: p10gap 1000ms var(--ez)
 `;
 
   Deck.page({
-    id: 'p10', mod: 2, short: '三个部分', title: '三个部分', states: 6, theme: 'ink',
+    id: 'p10', mod: 2, short: '三个部分', title: '三个部分', states: 6, fit: [1, .88, .88, .88, .92, .92], theme: 'ink',
     steps: ['回顾', '视觉', '交互', '数据', '幕后', '没有它'],
     html: `${rest}${ask}${row}${phone}${cards}${flow}${note}${bubbles}${flyers}`,
     css,

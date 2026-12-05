@@ -268,7 +268,7 @@
 #p16.back .th-fx, #p16.back .th-ring, #p16.back .lp-n, #p16.back .lp-n::before, #p16.back .lp-tr, #p16.back .lp-rot, #p16.back .lp-dot { animation-delay: 0s !important; }`;
 
   Deck.page({
-    id: 'p16', mod: 2, short: '软件总结', title: '软件篇总结', states: 4, lift: [60, 40, -44, -44], theme: 'ink',
+    id: 'p16', mod: 2, short: '软件总结', title: '软件篇总结', states: 4, lift: [22, 22, -44, -44], theme: 'ink',
     steps: ['路线图', '迭代路径', '握紧四步', '看懂结构'],
     html, css,
     mount(root) {

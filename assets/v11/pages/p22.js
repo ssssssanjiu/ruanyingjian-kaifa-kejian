@@ -104,7 +104,7 @@
 `;
 
   Deck.page({
-    id: 'p22', mod: 3, short: 'Moji 2 上手', title: 'Moji 2 上手', states: 1, lift: 60, chain: true, theme: 'ink',
+    id: 'p22', mod: 3, short: 'Moji 2 上手', title: 'Moji 2 上手', states: 1, lift: 30, chain: true, theme: 'ink',
     steps: ['开箱'],
     html, css,
     mount(root, api) {

@@ -348,7 +348,7 @@ ${NOTES.map((t, i) => { const hot = t.length > 1; return `<rect class="sk-ln2 ${
 `;
 
   Deck.page({
-    id: 'p14', mod: 2, short: '手机钢琴', title: '手机钢琴', states: 5, lift: [0, 0, 20, 30, 30], theme: 'ink',
+    id: 'p14', mod: 2, short: '手机钢琴', title: '手机钢琴', states: 5, lift: [-55, -55, -25, -25, -25], theme: 'ink',
     steps: ['一起弹', '拆三层', '对比', '硬件', '一个坑'],
     html: '<div class="o14">' + html + '</div>' + H14_STK, css: css + CSS14,
     mount(root, api) {

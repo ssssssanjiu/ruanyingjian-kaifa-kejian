@@ -102,7 +102,7 @@
   })();
 
   Deck.page({
-    id: 'p07', mod: 1, short: '怎么理解', title: '怎么理解', states: 4, lift: 40, chain: false, theme: 'ink',
+    id: 'p07', mod: 1, short: '怎么理解', title: '怎么理解', states: 4, lift: -12, chain: false, theme: 'ink',
     steps: ['靠感觉', '五节流程', '为什么', '表达能力'],
     html: `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>

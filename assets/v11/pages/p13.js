@@ -1,10 +1,11 @@
 /* P13 试音盒 2.0：隔空弹奏（黑底主题 ink，v12；v16 在 S0 后面插了 S1 拆三层，共 4 个状态，下面说明里的 S1、S2 = 新 S2、S3，代码里已换成新编号）
    S0 1.0 + 摄像头 = 2.0：1.0 的真截图放在浏览器样机里（这一屏的主卡：纸色窗框 + 黄色硬投影）；摄像头（深色机身、半透明纸白描边）从上面扣上，
-      指示灯亮起带一圈黄光，标题栏 1.0 变 2.0，扫出扇形视野，视野里一只线描的手，两个指尖亮起骨架点；
-      两根手指轮流在空中往下一点，正下方的琴键亮、冒一圈声波（循环只在本页是当前页时跑）。
+      指示灯亮起带一圈黄光，标题栏 1.0 变 2.0，扫出扇形视野，视野里一只线描的手，食指尖亮起骨架点；
+      v21（用户 2026-12-05「试音盒 2.0 搞成了单指版」）：单指弹——只有食指伸着（中指也蜷起来），
+      食指在 M 键上方往下一点 → 整只手平移到 W 键上方 → 再点一下 → 回去，正下方的琴键亮、冒一圈声波（循环只在本页是当前页时跑）。
       右栏一句话（「不碰键盘也能弹」下面刷一道黄线）；「打开线上版」（联网才把 /camera/ 装进样机；没网提示「没联网，先看动画」）+ 2.0 的「复制链接」。
-   S1 三个问题：样机缩到右栏。左边四节流程 摄像头 → 画面 → 手 → 琴键，纸白线一段段长出来、到了的节点变黄；三个问题依次展开（当前一问带答案，前面的收成一行），
-      样机里依次演：弹窗「允许使用摄像头」（深色模式）+ 光标点「允许」；扫出视野、出现实时画面；手上画出骨架点，一点，琴键亮、冒声波。
+   S1 三个问题：样机缩到右栏。左边四节流程 摄像头 → 画面 → 手 → 琴键：一开始只有摄像头，每展开一问，纸白线往下长一段、下一个节点跟着冒出来并变黄（v20）；三个问题依次展开（当前一问带答案，前面的收成一行），
+      样机里依次演：弹窗「允许使用摄像头」（深色模式）+ 光标点「允许」；扫出视野、出现实时画面；手上画出骨架点，食指一点，琴键亮、冒声波（单指：手挪到下一个键再点一下）。
       三问都出来以后，一颗黄色光点沿流程线从摄像头往下流到琴键，每到一个节点，节点外冒一圈黄光（循环）。
    S2 不断怼它改：三格依次出现，各演一次前后对比后停住。小画面放在深灰块里（细框）；每格下面一个细框气泡，是当时对 AI 说的话（28px，待核）。
    动画都是 CSS（transform / opacity / stroke-dashoffset）。一次性的只在一步步往前翻时演（intro / play1 / play2 三个开关）；
@@ -23,7 +24,7 @@
   };
   const icon = (k, size) => `<svg viewBox="0 0 48 48" width="${size}" height="${size}" ${S} aria-hidden="true">${ICON[k]}</svg>`;
 
-  /* ---------- 线描的手：原点在手腕，手指朝下。A 食指、B 中指伸直，无名指小指蜷着，拇指贴在一侧 ---------- */
+  /* ---------- 线描的手：原点在手腕，手指朝下。单指版：只有 A 食指伸直，中指、无名指、小指蜷着，拇指贴在一侧 ---------- */
   const J = {
     W: [0, 8], T1: [-40, 48], T2: [-42, 80], T3: [-40, 110],
     Am: [-16, 116], Ap: [-35, 171], At: [-53, 231],
@@ -35,7 +36,7 @@
   const handSVG = (id) => `
   <g class="hs" mask="url(#${id}m)">
     <g class="fA"><rect x="-14" y="-30" width="28" height="163" rx="14" transform="translate(-16 108) rotate(16.6)"/></g>
-    <g class="fB"><rect x="-14" y="-30" width="28" height="169" rx="14" transform="translate(16 108) rotate(-16.6)"/></g>
+    <rect x="-13" y="-20" width="26" height="40" rx="13" transform="translate(14 126) rotate(-4)"/>
     <rect x="-12" y="-18" width="24" height="36" rx="12" transform="translate(34 124) rotate(-12)"/>
     <rect x="-10" y="-15" width="20" height="30" rx="10" transform="translate(50 112) rotate(-20)"/>
     <path d="M-34 -64L-36 0C-38 26 -54 50 -54 82C-54 104 -44 118 -28 121L30 121C48 119 58 102 58 80C58 48 40 24 38 0L36 -64Z"/>
@@ -46,8 +47,6 @@
     <g class="jt">${dot('W', 3.6)}${dot('T1', 3.2)}${dot('T2', 3.2)}${dot('T3', 3.2)}${dot('Am', 3.6)}${dot('Bm', 3.6)}${dot('Rm', 3.2)}${dot('Pm', 3.2)}</g>
     <g class="fA"><g class="ln">${seg('Ap', 'At')}</g><g class="jt">${dot('Ap', 3.2)}</g>
       <circle class="halo" cx="${J.At[0]}" cy="${J.At[1]}" r="24" fill="url(#${id}h)"/><circle class="tip" cx="${J.At[0]}" cy="${J.At[1]}" r="7"/></g>
-    <g class="fB"><g class="ln">${seg('Bp', 'Bt')}</g><g class="jt">${dot('Bp', 3.2)}</g>
-      <circle class="halo" cx="${J.Bt[0]}" cy="${J.Bt[1]}" r="24" fill="url(#${id}h)"/><circle class="tip" cx="${J.Bt[0]}" cy="${J.Bt[1]}" r="7"/></g>
   </g>`;
   const handDefs = (id) => `
     <linearGradient id="${id}g" x1="0" y1="-64" x2="0" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
@@ -61,8 +60,9 @@
   const KEY_A = sc([[1073, 735], [1139, 735], [1146, 1235], [1004, 1235], [1004, 988], [1069, 988]]);
   const KEY_B = sc([[1345, 735], [1392, 735], [1404, 988], [1438, 988], [1444, 1235], [1297, 1235], [1294, 988], [1343, 988]]);
   const KTOP = 735 * 0.4 + SY;
-  const HX = 493, HY = 120;   // 手腕在舞台上的位置：两个指尖正好在 M、W 两个键的正上方
+  const HX = 493, HY = 120;   // 手腕在舞台上的位置：食指尖正好在 M 键正上方；单指版整只手平移 MV 到 W 键上方再点
   const TA = [HX + J.At[0], HY + J.At[1]], TB = [HX + J.Bt[0], HY + J.Bt[1]];
+  const MV = 108;             // 食指从 M 键挪到 W 键的距离（W 键中心 ≈ 548，食指尖 440）
   // 扇形视野：顶点在镜头 (480,31)，半径 360，左右各 40°
   const AX = 480, AY = 31, R = 360, s40 = Math.sin(40 * Math.PI / 180), c40 = Math.cos(40 * Math.PI / 180);
   const FAN = `M${AX} ${AY}L${f1(AX - R * s40)} ${f1(AY + R * c40)}A${R} ${R} 0 0 0 ${f1(AX + R * s40)} ${f1(AY + R * c40)}Z`;
@@ -83,7 +83,7 @@
     <polygon class="key kA" points="${KEY_A}"/><polygon class="key kB" points="${KEY_B}"/>
     <g class="fan"><path class="fan-f" d="${FAN}"/><path class="fan-e" d="M${f1(AX - R * s40)} ${f1(AY + R * c40)}L${AX} ${AY}L${f1(AX + R * s40)} ${f1(AY + R * c40)}"/></g>
     <path class="scan" d="M${AX} ${AY}V${AY + R}"/>
-    <g class="hand" transform="translate(${HX} ${HY})">${handSVG('p13s')}</g>
+    <g class="hand" transform="translate(${HX} ${HY})"><g class="hmv">${handSVG('p13s')}</g></g>
     <g class="wv wA"><circle cx="${f1(TA[0] + 4)}" cy="${KTOP + 4}" r="34"/><circle class="w2" cx="${f1(TA[0] + 4)}" cy="${KTOP + 4}" r="34"/></g>
     <g class="wv wB"><circle cx="${f1(TB[0] - 2)}" cy="${KTOP + 4}" r="34"/><circle class="w2" cx="${f1(TB[0] - 2)}" cy="${KTOP + 4}" r="34"/></g>
     <g class="vf"><path d="${corner(392, 108, 1, 1)}${corner(624, 108, -1, 1)}${corner(624, 390, -1, -1)}${corner(392, 390, 1, -1)}"/><circle class="rec" cx="414" cy="130" r="6.5"/></g>
@@ -167,7 +167,7 @@ ${flow}
 ${cells}`;
 
   /* ---------- 样式 ---------- */
-  const T = 4;   // S0 两根手指轮流点一次的周期（秒）
+  const T = 4.4;   // S0 一轮：食指点 M → 手挪到 W → 点 W → 挪回（秒）
   const css = `
 #p13 .pg-b { overflow: hidden; }
 /* 舞台：固定 960×704，用 translate + scale 摆到各状态的位置 */
@@ -200,7 +200,8 @@ ${cells}`;
 #p13 .sk .halo { opacity: .6; }
 #p13 .tip, #p13 .halo, #p13 .wv circle, #p13 .jt circle { transform-box: fill-box; transform-origin: center; }
 #p13 .key { fill: var(--yel); opacity: 0; mix-blend-mode: multiply; }
-#p13[data-s="2"] .kB { opacity: .85; }   /* S1 演完：中指点的 W 键亮着 */
+#p13[data-s="2"] .kB { opacity: .85; }   /* S1 演完：食指挪过去点的 W 键亮着，手停在 W 上方 */
+#p13[data-s="2"] .st .hmv { translate: ${MV}px 0; }
 #p13 .wv circle { fill: none; stroke: var(--yel); stroke-width: 4; opacity: 0; }
 #p13 .fan-f { fill: url(#p13fan); }
 #p13 .fan-e { fill: none; stroke: var(--yel); stroke-opacity: .8; stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
@@ -250,7 +251,7 @@ ${cells}`;
 
 /* S1 流程：浅色轨道上纸白线一段段长出来，到了的节点变黄；当前一问带答案，前面的收成一行 */
 #p13 .flow > * { position: absolute; }
-#p13 .rail { left: 98.5px; top: ${NY[0] + 56}px; height: ${NY[3] - NY[0] - 56}px; width: 3px; border-radius: 2px; background: var(--line-2); }
+#p13 .rail { display: none; left: 98.5px; top: ${NY[0] + 56}px; height: ${NY[3] - NY[0] - 56}px; width: 3px; border-radius: 2px; background: var(--line-2); }
 #p13 .seg { left: 98.5px; width: 3px; border-radius: 2px; background: var(--fg); transform-origin: 50% 0; scale: 1 0; transition: scale 700ms var(--ez-out), opacity 200ms; }
 #p13 .seg.lit { scale: 1 1; }
 #p13 .nd { left: 72px; height: 56px; z-index: 2; display: flex; align-items: center; gap: 20px; }
@@ -260,6 +261,9 @@ ${cells}`;
 #p13 .nd.lit .ci::before { opacity: 1; scale: 1; }
 #p13 .nd .ci::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--yel); opacity: 0; pointer-events: none; }
 #p13 .nd b { font-size: 28px; font-weight: 600; }
+/* v20（用户：「应该是从摄像头到琴键逐步出现的」）：一开始只有摄像头；每展开一问，线往下长一段，下一个节点跟着冒出来 */
+#p13 .nd > * { transition: opacity 300ms var(--ez) 380ms, translate 420ms var(--ez-out) 380ms, color 220ms, border-color 220ms; }
+#p13 .nd:not(.shown) > * { opacity: 0; translate: 0 -14px; transition-delay: 0ms; }
 /* 光点：沿流程线从摄像头往下流到琴键，到站停一下；节点外冒一圈黄光（三问都出来以后循环） */
 #p13 .fdot { left: 100px; top: ${NY[0] + 28}px; z-index: 1; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--yel); box-shadow: 0 0 0 4px rgba(245, 196, 0, .22), 0 0 20px 6px rgba(245, 196, 0, .5); opacity: 0; pointer-events: none; }
 @keyframes p13flow { 0% { opacity: 0; translate: 0 0; } 5% { opacity: 1; translate: 0 0; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
@@ -321,10 +325,12 @@ ${cells}`;
 @keyframes p13draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes p13pop { 0% { opacity: 0; scale: 0; } 70% { opacity: 1; scale: 1.25; } 100% { opacity: 1; scale: 1; } }
 /* 循环：一个周期里这根手指点一下 */
-@keyframes p13tap { 0%, 5% { translate: 0 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); } 9% { translate: 0 11px; animation-timing-function: cubic-bezier(.4, 0, .6, 1); } 15%, 100% { translate: 0 0; } }
+@keyframes p13tap { 0%, 10% { translate: 0 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); } 18% { translate: 0 11px; animation-timing-function: cubic-bezier(.4, 0, .6, 1); } 30%, 100% { translate: 0 0; } }
+@keyframes p13mv { 0%, 36% { translate: 0 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); } 46%, 84% { translate: ${MV}px 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); } 94%, 100% { translate: 0 0; } }
+@keyframes p13mvS { from { translate: 0 0; } to { translate: ${MV}px 0; } }
 @keyframes p13key { 0%, 8.5% { opacity: 0; } 10% { opacity: .85; } 38%, 100% { opacity: 0; } }
 @keyframes p13wave { 0%, 9% { opacity: 0; scale: .2; } 10% { opacity: 1; scale: .25; } 36% { opacity: 0; scale: 1.7; } 100% { opacity: 0; scale: 1.7; } }
-@keyframes p13halo { 0%, 8% { scale: 1; opacity: .6; } 10.5% { scale: 1.6; opacity: 1; } 26%, 100% { scale: 1; opacity: .6; } }
+@keyframes p13halo { 0%, 16% { scale: 1; opacity: .6; } 21% { scale: 1.6; opacity: 1; } 52%, 100% { scale: 1; opacity: .6; } }
 /* 一次性：点一下（停在原位）、点下去不起来、键亮了不灭 */
 @keyframes p13tap1 { 0% { translate: 0 0; } 40% { translate: 0 11px; } 100% { translate: 0 0; } }
 @keyframes p13press { from { translate: 0 0; } to { translate: 0 11px; } }
@@ -364,23 +370,22 @@ ${cells}`;
 #p13.cur[data-s="0"].intro .sk .jt circle { animation: p13pop 300ms var(--ez-out) 1800ms both; }
 #p13.cur[data-s="0"].intro .sk .tip, #p13.cur[data-s="0"].intro .sk .halo { animation: p13pop 380ms var(--ez-out) 1900ms both; }
 #p13:not(.intro) .say .hl::before { transition-delay: 300ms; }
-/* S0 循环：A 先点，半个周期后 B 点 */
+/* S0 循环（单指）：食指点 M → 手平移到 W → 半个周期后点 W → 平移回来 */
 #p13.cur[data-s="0"] { --lag: .3s; }
 #p13.cur[data-s="0"].intro { --lag: 2.5s; }
-#p13.cur[data-s="0"]:not(.live) .hand .fA { animation: p13tap ${T}s linear var(--lag) infinite both; }
-#p13.cur[data-s="0"]:not(.live) .hand .fB { animation: p13tap ${T}s linear calc(var(--lag) + ${T / 2}s) infinite both; }
+#p13.cur[data-s="0"]:not(.live) .hand .fA { animation: p13tap ${T / 2}s linear var(--lag) infinite both; }
+#p13.cur[data-s="0"]:not(.live) .hmv { animation: p13mv ${T}s linear var(--lag) infinite both; }
 #p13.cur[data-s="0"]:not(.live) .kA { animation: p13key ${T}s linear var(--lag) infinite both; }
 #p13.cur[data-s="0"]:not(.live) .kB { animation: p13key ${T}s linear calc(var(--lag) + ${T / 2}s) infinite both; }
 #p13.cur[data-s="0"]:not(.live) .wA circle { animation: p13wave ${T}s linear var(--lag) infinite both; }
 #p13.cur[data-s="0"]:not(.live) .wA .w2 { animation-delay: calc(var(--lag) + .22s); }
 #p13.cur[data-s="0"]:not(.live) .wB circle { animation: p13wave ${T}s linear calc(var(--lag) + ${T / 2}s) infinite both; }
 #p13.cur[data-s="0"]:not(.live) .wB .w2 { animation-delay: calc(var(--lag) + ${T / 2 + 0.22}s); }
-#p13.cur[data-s="0"]:not(.live) .sk .fA .halo { animation: p13halo ${T}s linear var(--lag) infinite both; }
-#p13.cur[data-s="0"]:not(.live) .sk .fB .halo { animation: p13halo ${T}s linear calc(var(--lag) + ${T / 2}s) infinite both; }
+#p13.cur[data-s="0"]:not(.live) .sk .fA .halo { animation: p13halo ${T / 2}s linear var(--lag) infinite both; }
 
 /* S1 时间线（毫秒，从按键起算）：问题 1 在 600 展开 → 弹窗 750、光标 950–1950、点「允许」1850、弹窗收 2100；
    问题 2 在 2500 → 视野 2650、手 3100、取景框 3450；问题 3 在 4300 → 骨架 4500、指尖 4800、
-   食指点 5500（M 键亮一下）、中指点 6800（W 键亮着不灭） */
+   食指点 5500（M 键亮一下）→ 手平移到 W（6250）→ 食指再点 6800（W 键亮着不灭） */
 #p13.play1.cur[data-s="2"] .cam .c-led.on { animation: p13onS 160ms linear 2150ms both; }
 #p13.play1.cur[data-s="2"] .cam .c-halo { animation: p13halo0S 560ms ease-out 2150ms both; }
 #p13.play1.cur[data-s="2"] .pop { animation: p13popIn 260ms var(--ez-out) 750ms both, p13popOut 220ms var(--ez-out) 2100ms forwards; }
@@ -394,11 +399,11 @@ ${cells}`;
 #p13.play1.cur[data-s="2"] .sk .jt circle { animation: p13popS 300ms var(--ez-out) 4650ms both; }
 #p13.play1.cur[data-s="2"] .sk .tip { animation: p13popS 380ms var(--ez-out) 4800ms both; }
 #p13.play1.cur[data-s="2"] .sk .halo { animation: p13popH 380ms var(--ez-out) 4800ms both; }
-#p13.play1.cur[data-s="2"] .hand .fA { animation: p13tap1 420ms ease-in-out 5500ms both; }
 #p13.play1.cur[data-s="2"] .kA { animation: p13keyBlink 1100ms linear 5640ms both; }
 #p13.play1.cur[data-s="2"] .wA circle { animation: p13wave1 800ms var(--ez-out) 5640ms both; }
 #p13.play1.cur[data-s="2"] .wA .w2 { animation-delay: 5860ms; }
-#p13.play1.cur[data-s="2"] .hand .fB { animation: p13tap1 420ms ease-in-out 6800ms both; }
+#p13.play1.cur[data-s="2"] .hand .fA { animation: p13tap1 420ms ease-in-out 5500ms both, p13tap1 420ms ease-in-out 6800ms forwards; }
+#p13.play1.cur[data-s="2"] .st .hmv { animation: p13mvS 480ms cubic-bezier(.5, 0, .3, 1) 6250ms backwards; }
 #p13.play1.cur[data-s="2"] .kB { animation: p13keyOn 500ms linear 6940ms both; }
 #p13.play1.cur[data-s="2"] .wB circle { animation: p13wave1 800ms var(--ez-out) 6940ms both; }
 #p13.play1.cur[data-s="2"] .wB .w2 { animation-delay: 7160ms; }
@@ -421,7 +426,7 @@ ${cells}`;
 #p13.play2.cur[data-s="3"] .c2 .wv circle { animation: p13wave1 800ms var(--ez-out) 3480ms both; }
 #p13.play2.cur[data-s="3"] .c2 .wv .w2 { animation-delay: 3700ms; }
 #p13.play2.cur[data-s="3"] .c2 .sk .fA .halo { animation: p13halo1 700ms linear 3400ms both; }
-#p13.play2.cur[data-s="3"] .c3 .hand .fA { animation: p13tap1 420ms ease-in-out 4100ms both, p13tap1 420ms ease-in-out 5800ms both; }
+#p13.play2.cur[data-s="3"] .c3 .hand .fA { animation: p13tap1 420ms ease-in-out 4100ms both, p13tap1 420ms ease-in-out 5800ms forwards; }
 #p13.play2.cur[data-s="3"] .c3 .lit.r { animation: p13keyBlink 1000ms linear 4240ms both; }
 #p13.play2.cur[data-s="3"] .c3 .frm { animation: p13frm 600ms var(--ez-out) 5050ms both; }
 #p13.play2.cur[data-s="3"] .c3 .lit.g { animation: p13keyOn 500ms linear 5940ms both; }
@@ -430,13 +435,13 @@ ${cells}`;
 `;
 
   /* ---------- v16 S1 拆三层（用户：「我就想增加一个分层图，每个产品案例都是」）：stack.js 五块层，样子同 P12 S1。老内容包在 .o13 里，这一步淡掉 ----------
-     按钮（Piano、双指弹奏、喇叭、设置、「按琴键上的字符弹奏」「空格 · 延音」，都是 2.0 截图里有的）｜摄像头画面（扇形视野 + 手的骨架点）｜琴键（2.0 的截图）
+     按钮（Piano、单指弹奏（v21 单指版，原来是「双指弹奏」）、喇叭、设置、「按琴键上的字符弹奏」「空格 · 延音」，都是 2.0 截图里有的）｜摄像头画面（扇形视野 + 手的骨架点）｜琴键（2.0 的截图）
      ——括成前端层；交互层：允许摄像头、隔空一点（S2 里演的就是这两下）；数据层，小名字「手的位置」：手上的骨架点 → 映射到琴键（S2 第三问的答案）
      v18（用户：「数据层应该还是音色啥的，和试音盒1是一样的，交互层是操作方式，包括3.0」）：数据层改成「音色」，画法同 P12 S1（一个钢琴音的波形 + 键位 Z→C … M→B）；
      交互层加小名字「操作方式」 */
   const SW13 = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
   const U13 = `<div class="u13"><span class="u13-t">Piano</span>
-<span class="u13-dz"><svg viewBox="0 0 24 24" ${SW13} stroke-width="1.8"><path d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5M12.2 10V4a1.6 1.6 0 0 1 3.2 0v6M15.4 10.5V7a1.6 1.6 0 0 1 3.2 0v6.5c0 4-2.8 7-6.8 7h-.8c-2.2 0-3.6-.8-5-2.4L3.6 15a1.6 1.6 0 0 1 2.3-2.2L9 15.5"/></svg>双指弹奏</span>
+<span class="u13-dz"><svg viewBox="0 0 24 24" ${SW13} stroke-width="1.8"><path d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5M12.2 10V4a1.6 1.6 0 0 1 3.2 0v6M15.4 10.5V7a1.6 1.6 0 0 1 3.2 0v6.5c0 4-2.8 7-6.8 7h-.8c-2.2 0-3.6-.8-5-2.4L3.6 15a1.6 1.6 0 0 1 2.3-2.2L9 15.5"/></svg>单指弹奏</span>
 <span class="u13-ic" style="right:118px"><svg viewBox="0 0 26 26" ${SW13} stroke-width="1.6"><path d="M3 9.8h4.4L13.8 5v16l-6.4-4.8H3z"/><path d="M17.2 8.9a5.8 5.8 0 010 8.2M20.7 5.5a10.1 10.1 0 010 15"/></svg></span>
 <span class="u13-ic" style="right:38px"><svg viewBox="0 0 24 24" ${SW13} stroke-width="1.6"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span>
 <span class="u13-h">按琴键上的字符弹奏</span><span class="u13-p"><i></i>空格 · 延音</span></div>`;
@@ -500,7 +505,7 @@ ${MAP13.map(([k, n], i) => `<rect class="sk-ln2 sk-fill" x="${84 + i * 124}" y="
 `;
 
   Deck.page({
-    id: 'p13', mod: 2, short: '隔空弹奏', title: '试音盒 2.0：隔空弹奏', states: 4, theme: 'ink',
+    id: 'p13', mod: 2, short: '隔空弹奏', title: '试音盒 2.0：隔空弹奏', states: 4, lift: [0, -20, -40, -12], fit: [.9, .88, 1, 1], theme: 'ink',
     steps: ['加摄像头', '拆三层', '三个问题', '怼它改'],
     html: '<div class="o13">' + html + '</div>' + H13_STK, css: css + CSS13,
     mount(root, api) {
@@ -533,7 +538,7 @@ ${MAP13.map(([k, n], i) => `<rect class="sk-ln2 sk-fill" x="${84 + i * 124}" y="
       const clearT = () => { timers.forEach(clearTimeout); timers = []; };
       const setQ = (k) => {
         qas.forEach((el, i) => { el.classList.toggle('seen', i <= k); el.classList.toggle('cur', i === k); });
-        nds.forEach((el, i) => el.classList.toggle('lit', k >= 0 && i <= k + 1));
+        nds.forEach((el, i) => { el.classList.toggle('shown', i <= Math.max(k + 1, 0)); el.classList.toggle('lit', k >= 0 && i <= k + 1); });
         segs.forEach((el, i) => el.classList.toggle('lit', i <= k));
       };
       // 光点只在三问都出来以后流（流程线整条亮了才流）

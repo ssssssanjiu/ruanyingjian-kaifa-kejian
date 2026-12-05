@@ -7,7 +7,8 @@
       机器人和 Mac 之间光点来回跑：问题过去，Mac 屏幕亮黄（豆包在答），回答回来，机器人外圈荡开一圈（念出来）。
       最后一句：黄章「一把配对钥匙」+「把手机、机器人、电脑串起来」（下面刷黄线）。
    S1 拿钥匙 / S2 接通 / S3 问豆包：左边三步清单，讲到哪步哪步打开（编号块亮成纸白底墨黑字），别的收成一行；
-      右边深色窗口是截图位（待给），中间的黄色小图标会动：S1 钥匙晃一下、S2 链子扣上、S3 声波在跳。点左边哪一步就跳到哪一步。 */
+      右边深色窗口里是动效小图（v20）：S1 小程序点「复制」→ 打码的钥匙飞进剪贴板 →「已复制」；S2 AI 助手收到「带我接通豆包」→ 三步依次打勾 → 黄线接上豆包 →「已连接」；
+      S3 你问 → 机器人外圈亮 → 光点跑到 Mac、屏幕亮黄 → 跑回来 → 机器人念出回答。窗口下面一行小字「待给：真截图」。点左边哪一步就跳到哪一步。 */
 (() => {
   const MOJI = 'assets/cases/moji/front.jpg';
   const SV = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
@@ -19,8 +20,6 @@
 
   const ICO = {
     key: '<g class="p24-ky"><circle cx="16" cy="24" r="8"/><circle cx="16" cy="24" r="2.5"/><path d="M24 24h18M36 24v6M41 24v5"/></g>',
-    link: '<path class="p24-la" d="M20 28a7 7 0 0 0 10 0l7-7a7 7 0 0 0-10-10l-2 2"/><path class="p24-lb" d="M28 20a7 7 0 0 0-10 0l-7 7a7 7 0 0 0 10 10l2-2"/>',
-    talk: '<path d="M10 12h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 6v-6h-4a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><path class="p24-tv" d="M16 23v2M21 20v8M26 18v12M31 21v6"/>',
   };
   const ic = (k, s) => `<svg viewBox="0 0 48 48" width="${s}" height="${s}" ${SV} stroke-width="2.6" aria-hidden="true">${ICO[k]}</svg>`;
 
@@ -38,6 +37,59 @@
     <rect x="18" y="12" width="84" height="56" rx="6" fill="none" stroke="${PAPER}" stroke-width="3.4"/>
     <path d="M6 80h108l-8 8H14z" fill="none" stroke="${PAPER}" stroke-width="3" stroke-linejoin="round"/>
     <path class="p24-txt" d="M34 32h52M34 42h40M34 52h46" fill="none" stroke="${INK}" stroke-width="4.4" stroke-linecap="round"/>
+  </svg>`;
+
+  // ---------- 右边窗口里的三幅动效小图（632×394，跟着讲到的那步换） ----------
+  // S1 拿钥匙：手机小程序里点「复制」→ 钥匙（打码）飞进剪贴板 →「已复制」
+  const SCN1 = `<svg viewBox="0 0 632 394" width="632" height="394" aria-hidden="true">
+    <rect x="74" y="24" width="196" height="346" rx="30" class="ln"/>
+    <path d="M150 44h44" class="ln"/>
+    <text x="96" y="94" class="t-s">MCP 服务配置</text>
+    <rect x="96" y="110" width="152" height="46" rx="9" class="ln2"/>
+    <text x="110" y="139" class="t-m">wss://</text>
+    <rect class="a1-mk" x="178" y="125" width="58" height="16" rx="8"/>
+    <g class="a1-btn"><rect x="96" y="174" width="152" height="42" rx="21" class="fy"/><text x="172" y="202" class="t-b ink" text-anchor="middle">复制</text></g>
+    <rect x="96" y="244" width="152" height="10" rx="5" class="fd"/><rect x="96" y="268" width="108" height="10" rx="5" class="fd"/><rect x="96" y="292" width="128" height="10" rx="5" class="fd"/>
+    <circle class="a1-tap" cx="172" cy="195" r="24"/>
+    <rect x="392" y="86" width="166" height="214" rx="16" class="ln"/>
+    <rect x="440" y="74" width="70" height="26" rx="8" class="lnp"/>
+    <rect x="414" y="236" width="122" height="10" rx="5" class="fd"/><rect x="414" y="260" width="88" height="10" rx="5" class="fd"/>
+    <g class="a1-got"><rect x="410" y="168" width="130" height="44" rx="9" class="lny"/><text x="422" y="196" class="t-m">wss://</text><rect x="488" y="182" width="40" height="16" rx="8" class="a1-mk"/></g>
+    <g class="a1-tok"><rect x="-38" y="-20" width="76" height="40" rx="20" class="tokb"/><g transform="translate(-24 -16) scale(.68)" class="tokk"><circle cx="16" cy="24" r="8"/><circle cx="16" cy="24" r="2.5"/><path d="M24 24h18M36 24v6M41 24v5"/></g></g>
+    <g class="a1-ok"><rect x="415" y="320" width="120" height="40" rx="20" class="lny tokb"/><path d="M437 340l7 7 13-14" class="cky"/><text x="466" y="347" class="t-s fgc">已复制</text></g>
+  </svg>`;
+  // S2 接通：电脑上的 AI 助手收到「带我接通豆包」→ 一步一步打勾 → 线接上豆包 →「已连接」
+  const SCN2 = `<svg viewBox="0 0 632 394" width="632" height="394" aria-hidden="true"><g transform="translate(0 34)">
+    <rect x="36" y="16" width="352" height="240" rx="12" class="ln"/>
+    <path d="M16 270h392l-16 14H32z" class="ln"/>
+    <text x="58" y="50" class="t-s">AI 编程助手</text><path d="M58 64h308" class="ln2"/>
+    <g class="a2-u"><rect x="204" y="80" width="164" height="38" rx="12" class="lny"/><text x="286" y="105" class="t-s fgc" text-anchor="middle">带我接通豆包</text></g>
+    ${['打开连接网页', '贴入配对钥匙', '连上豆包'].map((t, k) => `<g class="a2-r a2-r${k + 1}"><circle cx="70" cy="${148 + k * 36}" r="11" class="fy"/><path d="M64 ${148 + k * 36}l4 4 8-8" class="cki"/><text x="92" y="${155 + k * 36}" class="t-s fgc">${t}</text></g>`).join('')}
+    <path d="M392 136H476" class="dsh"/>
+    <path class="a2-ln" d="M392 136H476"/>
+    <circle class="a2-rg" cx="532" cy="136" r="54"/>
+    <circle cx="532" cy="136" r="54" class="ln"/>
+    <text x="532" y="146" class="t-b fgc" text-anchor="middle">豆包</text>
+    <g class="a2-st"><rect x="472" y="214" width="120" height="38" rx="19" class="lny"/><circle cx="494" cy="233" r="6" class="fy"/><text x="508" y="240" class="t-s fgc">已连接</text></g>
+  </g></svg>`;
+  // S3 问豆包：你问 → 机器人外圈亮（在听）→ 光点跑到 Mac → 屏幕亮黄（豆包在答）→ 跑回来 → 机器人念出回答
+  const SCN3 = `<svg viewBox="0 0 632 394" width="632" height="394" aria-hidden="true">
+    <defs><clipPath id="p24rc"><circle cx="150" cy="200" r="70"/></clipPath></defs>
+    <g class="a3-q"><rect x="34" y="22" width="320" height="50" rx="14" class="lnp"/><path d="M118 72l12 14 10-14" class="lnp tail"/><text x="194" y="55" class="t-q fgc" text-anchor="middle">问豆包，一年有几个季节？</text></g>
+    <circle class="a3-lr" cx="150" cy="200" r="70"/>
+    <image href="${MOJI}" x="50" y="106" width="189" height="189" clip-path="url(#p24rc)" preserveAspectRatio="xMidYMid slice"/>
+    <circle cx="150" cy="200" r="70" class="ln"/>
+    <path d="M232 200H418" class="dsh"/>
+    <circle class="a3-go" cx="232" cy="200" r="8"/><circle class="a3-bk" cx="418" cy="200" r="8"/>
+    <rect class="a3-mf" x="437" y="157" width="126" height="78" rx="4"/>
+    <path class="a3-mt" d="M456 180h86M456 196h62M456 212h74"/>
+    <rect x="432" y="152" width="136" height="88" rx="8" class="ln"/>
+    <path d="M420 252h160l-10 10H430z" class="ln"/>
+    <text x="500" y="296" class="t-s" text-anchor="middle">Mac 上的豆包</text>
+    <g class="a3-a"><rect x="40" y="314" width="352" height="50" rx="14" class="fy"/>
+      ${[0, 1, 2, 3].map((k) => `<path class="a3-wv" style="animation-delay:${k * 110}ms" d="M${66 + k * 10} ${331 + (k % 2) * 3}v${16 - (k % 2) * 6}"/>`).join('')}
+      <text x="118" y="347" class="t-q ink">四个季节：春、夏、秋、冬</text></g>
+    <circle class="a3-sr" cx="150" cy="200" r="70"/>
   </svg>`;
 
   // 三步清单：[标题, 几行说明]；第 2 步下面带学生包的复制链接
@@ -80,11 +132,12 @@ ${STEPS.map(([t, lines, warn, cp], i) => `<div class="p24-st p24-st${i + 1}" dat
   <div class="p24-sd">${lines.map((l) => `<p>${l}</p>`).join('')}${warn ? `<p class="p24-warn">${warn}</p>` : ''}${cp ? '<div class="p24-cp"></div>' : ''}</div>
 </div>`).join('\n')}
 <div class="p24-win" data-in="1" style="--i:2">
-  <div class="p24-wb"><i></i><i></i><i></i><span></span></div>
-  <div class="p24-wp p24-wp1"><i class="p24-wi">${ic('key', 64)}</i><span class="todo">待给：小程序截图（钥匙打码）</span></div>
-  <div class="p24-wp p24-wp2"><i class="p24-wi">${ic('link', 64)}</i><span class="todo">待给：连接网页截图</span></div>
-  <div class="p24-wp p24-wp3"><i class="p24-wi">${ic('talk', 64)}</i><span class="todo">待给：真机演示</span></div>
-</div>`;
+  <div class="p24-wb"><i></i><i></i><i></i><span class="p24-wl p24-wl1">手机 · 赛博灵宠小程序</span><span class="p24-wl p24-wl2">电脑 · AI 编程助手</span><span class="p24-wl p24-wl3">机器人 · 问豆包</span></div>
+  <div class="p24-wp p24-wp1">${SCN1}</div>
+  <div class="p24-wp p24-wp2">${SCN2}</div>
+  <div class="p24-wp p24-wp3">${SCN3}</div>
+</div>
+<p class="p24-td" data-in="1" style="--i:3"><span class="todo p24-td1">待给：小程序截图（钥匙打码）</span><span class="todo p24-td2">待给：连接网页截图</span><span class="todo p24-td3">待给：真机演示</span></p>`;
 
   const css = `
 #p24 .p24-cred { position: absolute; right: 72px; top: 818px; margin: 0; font-size: 20px; line-height: 28px; color: var(--mute); transition-duration: 300ms; }
@@ -164,31 +217,96 @@ ${[1, 2, 3].map((s) => `#p24[data-s="${s}"] .p24-st${s} .p24-n { opacity: 1; bac
 #p24:not(.back):not(.instant)[data-s="${s}"] .p24-st${s} .p24-n { animation: p24pop 460ms cubic-bezier(.3,1.4,.5,1) 180ms; }`).join('\n')}
 @keyframes p24pop { 45% { scale: 1.2; rotate: -6deg; } }
 #p24 .p24-st:hover .p24-stt { opacity: 1; }
-/* 截图位：深色窗口（截图没给，不画假界面），中间一个黄色线描小图标 */
+/* 右边：深色窗口里放动效小图（截图还没给，先用线描讲清楚这一步在干嘛）；窗口条上的字跟着步子换 */
 #p24 .p24-win { position: absolute; left: 872px; top: 266px; width: 632px; height: 440px; box-sizing: border-box; border-radius: 18px; background: var(--panel); border: 1px solid var(--line-2); box-shadow: inset 0 1px 0 rgba(244, 242, 236, .06); overflow: hidden; transition-duration: 600ms; transition-timing-function: var(--ez-out); }
 #p24 .p24-win:not(.on) { translate: 70px 0; rotate: 4deg; }
-#p24 .p24-wb { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 16px; border-bottom: 1px solid var(--line-2); background: var(--panel-2); }
+#p24 .p24-wb { position: relative; height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 16px; border-bottom: 1px solid var(--line-2); background: var(--panel-2); }
 #p24 .p24-wb i { width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--line-2); }
 #p24 .p24-wb i:first-child { background: var(--yel); border-color: var(--yel); }
-#p24 .p24-wb span { flex: 1; height: 22px; margin-left: 12px; border-radius: 11px; background: var(--blk); border: 1px solid var(--line); }
-#p24 .p24-wp { position: absolute; left: 0; right: 0; top: 46px; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(244, 242, 236, .028) 14px 28px); opacity: 0; transition: opacity 300ms var(--ez-out); }
-#p24 .p24-wi { display: flex; font-style: normal; color: var(--yel); }
-#p24 .p24-wi svg { overflow: visible; }
-#p24 .p24-wp .todo { margin: 0; }
-#p24[data-s="1"] .p24-wp1, #p24[data-s="2"] .p24-wp2, #p24[data-s="3"] .p24-wp3 { opacity: 1; }
-/* S1 钥匙晃；S2 链子扣上、松开；S3 声波跳 */
-#p24 .p24-wi .p24-ky, #p24 .p24-la, #p24 .p24-lb, #p24 .p24-tv { transform-box: fill-box; transform-origin: 50% 50%; }
-#p24.cur[data-s="1"] .p24-wp1 .p24-ky { transform-origin: 30% 50%; animation: p24ky 2.4s ease-in-out 900ms infinite; }
-#p24.cur[data-s="2"] .p24-la { animation: p24la 2.8s cubic-bezier(.5, 0, .3, 1) 900ms infinite; }
-#p24.cur[data-s="2"] .p24-lb { animation: p24lb 2.8s cubic-bezier(.5, 0, .3, 1) 900ms infinite; }
-@keyframes p24la { 0%, 100% { translate: 0 0; } 35%, 60% { translate: 5px -5px; } }
-@keyframes p24lb { 0%, 100% { translate: 0 0; } 35%, 60% { translate: -5px 5px; } }
-#p24.cur[data-s="3"] .p24-tv { animation: p24tv 620ms ease-in-out 700ms infinite alternate; }
+#p24 .p24-wl { position: absolute; left: 96px; top: 0; line-height: 46px; font-size: 20px; color: var(--fg-2); white-space: nowrap; opacity: 0; translate: 0 6px; transition: opacity 300ms var(--ez-out), translate 300ms var(--ez-out); }
+#p24 .p24-wp { position: absolute; left: 0; top: 46px; width: 632px; height: 394px; opacity: 0; transition: opacity 300ms var(--ez-out); }
+#p24 .p24-wp svg { display: block; overflow: visible; }
+#p24[data-s="1"] .p24-wp1, #p24[data-s="2"] .p24-wp2, #p24[data-s="3"] .p24-wp3 { opacity: 1; transition-delay: 120ms; }
+#p24[data-s="1"] .p24-wl1, #p24[data-s="2"] .p24-wl2, #p24[data-s="3"] .p24-wl3 { opacity: 1; translate: 0 0; transition-delay: 120ms; }
+#p24 .p24-td { position: absolute; left: 872px; top: 726px; width: 632px; height: 34px; margin: 0; }
+#p24 .p24-td .todo { position: absolute; right: 0; top: 0; margin: 0; opacity: 0; transition: opacity 300ms; }
+#p24[data-s="1"] .p24-td1, #p24[data-s="2"] .p24-td2, #p24[data-s="3"] .p24-td3 { opacity: 1; }
+/* 线描零件 */
+#p24 .p24-wp .ln { fill: none; stroke: var(--fg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#p24 .p24-wp .ln2 { fill: none; stroke: var(--line-2); stroke-width: 2; }
+#p24 .p24-wp .lnp { fill: var(--panel); stroke: var(--fg); stroke-width: 2.4; stroke-linejoin: round; }
+#p24 .p24-wp .lnp.tail { stroke-linecap: round; }
+#p24 .p24-wp .lny { fill: var(--panel-2); stroke: var(--yel); stroke-width: 2; }
+#p24 .p24-wp .dsh { fill: none; stroke: var(--line-2); stroke-width: 2.4; stroke-dasharray: 6 8; stroke-linecap: round; }
+#p24 .p24-wp .fy { fill: var(--yel); }
+#p24 .p24-wp .fd { fill: rgba(244, 242, 236, .16); }
+#p24 .p24-wp .a1-mk { fill: rgba(244, 242, 236, .32); }
+#p24 .p24-wp .cky { fill: none; stroke: var(--yel); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#p24 .p24-wp .cki { fill: none; stroke: var(--blk); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#p24 .p24-wp .tokb { fill: var(--blk); stroke: var(--yel); stroke-width: 2; }
+#p24 .p24-wp .tokk { fill: none; stroke: var(--yel); stroke-width: 3.6; stroke-linecap: round; }
+#p24 .p24-wp text { font-family: inherit; fill: var(--fg-2); }
+#p24 .p24-wp .t-s { font-size: 19px; }
+#p24 .p24-wp .t-q { font-size: 21px; font-weight: 600; }
+#p24 .p24-wp .t-b { font-size: 24px; font-weight: 700; }
+#p24 .p24-wp .t-m { font: 600 17px var(--k-mono); fill: var(--yel); }
+#p24 .p24-wp .fgc { fill: var(--fg); }
+#p24 .p24-wp .ink { fill: var(--blk); }
+#p24 .a1-tap, #p24 .a2-rg, #p24 .a3-lr, #p24 .a3-sr { fill: none; stroke: var(--yel); stroke-width: 3; opacity: 0; }
+#p24 .a1-tok { opacity: 0; translate: 207px 133px; }
+#p24 .a3-go, #p24 .a3-bk { fill: var(--yel); opacity: 0; filter: drop-shadow(0 0 6px rgba(245, 196, 0, .9)); }
+#p24 .a2-ln { fill: none; stroke: var(--yel); stroke-width: 3.4; stroke-linecap: round; }
+#p24 .a3-mf { fill: var(--yel); }
+#p24 .a3-mt { fill: none; stroke: var(--blk); stroke-width: 5; stroke-linecap: round; }
+#p24 .a3-wv { fill: none; stroke: var(--blk); stroke-width: 4; stroke-linecap: round; }
+/* 会缩放的零件按自己中心缩；钥匙小块画在原点，用 translate 搬位置 */
+#p24 .a1-btn, #p24 .a1-tap, #p24 .a2-rg, #p24 .a3-lr, #p24 .a3-sr, #p24 .a3-wv { transform-box: fill-box; transform-origin: 50% 50%; }
+#p24 .a2-ln { transform-box: fill-box; transform-origin: 0 50%; }
+/* 动起来：只在当前页、讲到这一步时循环；没在动时停在「做完了」那一帧 */
+#p24.cur[data-s="1"] .a1-btn { animation: a1btn 6s ease-in-out 600ms infinite both; }
+#p24.cur[data-s="1"] .a1-tap { animation: a1tap 6s ease-out 600ms infinite both; }
+#p24.cur[data-s="1"] .a1-tok { animation: a1tok 6s linear 600ms infinite both; }
+#p24.cur[data-s="1"] .a1-got { animation: a1got 6s linear 600ms infinite both; }
+#p24.cur[data-s="1"] .a1-ok { animation: a1ok 6s ease-out 600ms infinite both; }
+@keyframes a1btn { 0%, 12%, 20%, 100% { scale: 1; } 15% { scale: .92; } }
+@keyframes a1tap { 0%, 12% { opacity: 0; scale: .6; } 14% { opacity: .95; scale: .8; } 26%, 100% { opacity: 0; scale: 1.5; } }
+@keyframes a1tok { 0%, 17% { opacity: 0; translate: 207px 133px; scale: .6; } 21% { opacity: 1; translate: 207px 133px; scale: 1; animation-timing-function: cubic-bezier(.5, 0, .3, 1); } 46% { opacity: 1; translate: 475px 190px; scale: 1; } 50%, 100% { opacity: 0; translate: 475px 190px; scale: .7; } }
+@keyframes a1got { 0%, 46% { opacity: 0; } 50%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes a1ok { 0%, 52% { opacity: 0; translate: 0 10px; } 57%, 90% { opacity: 1; translate: 0 0; } 96%, 100% { opacity: 0; translate: 0 0; } }
+#p24.cur[data-s="2"] .a2-u { animation: a2u 7s ease-out 600ms infinite both; }
+#p24.cur[data-s="2"] .a2-r1 { animation: a2r1 7s ease-out 600ms infinite both; }
+#p24.cur[data-s="2"] .a2-r2 { animation: a2r2 7s ease-out 600ms infinite both; }
+#p24.cur[data-s="2"] .a2-r3 { animation: a2r3 7s ease-out 600ms infinite both; }
+#p24.cur[data-s="2"] .a2-ln { animation: a2ln 7s cubic-bezier(.5, 0, .3, 1) 600ms infinite both; }
+#p24.cur[data-s="2"] .a2-rg { animation: a2rg 7s ease-out 600ms infinite both; }
+#p24.cur[data-s="2"] .a2-st { animation: a2st 7s ease-out 600ms infinite both; }
+@keyframes a2u { 0%, 3% { opacity: 0; translate: 0 10px; } 8%, 92% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes a2r1 { 0%, 17% { opacity: 0; translate: -12px 0; } 22%, 92% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes a2r2 { 0%, 29% { opacity: 0; translate: -12px 0; } 34%, 92% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes a2r3 { 0%, 41% { opacity: 0; translate: -12px 0; } 46%, 92% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes a2ln { 0%, 50% { opacity: 1; scale: 0 1; } 60%, 92% { opacity: 1; scale: 1 1; } 97%, 100% { opacity: 0; scale: 1 1; } }
+@keyframes a2rg { 0%, 59% { opacity: 0; scale: 1; } 61% { opacity: .95; scale: 1; } 74%, 100% { opacity: 0; scale: 1.35; } }
+@keyframes a2st { 0%, 61% { opacity: 0; translate: 0 10px; } 66%, 92% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 0; } }
+#p24.cur[data-s="3"] .a3-q { animation: a3q 7s ease-out 600ms infinite both; }
+#p24.cur[data-s="3"] .a3-lr { animation: a3lr 7s ease-out 600ms infinite both; }
+#p24.cur[data-s="3"] .a3-go { animation: a3go 7s linear 600ms infinite both; }
+#p24.cur[data-s="3"] .a3-bk { animation: a3bk 7s linear 600ms infinite both; }
+#p24.cur[data-s="3"] .a3-mf, #p24.cur[data-s="3"] .a3-mt { animation: a3mf 7s linear 600ms infinite both; }
+#p24.cur[data-s="3"] .a3-a { animation: a3a 7s ease-out 600ms infinite both; }
+#p24.cur[data-s="3"] .a3-sr { animation: a3sr 7s ease-out 600ms infinite both; }
+#p24.cur[data-s="3"] .a3-wv { animation: p24tv 420ms ease-in-out infinite alternate; }
+@keyframes a3q { 0%, 1% { opacity: 0; translate: 0 10px; } 6%, 92% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes a3lr { 0%, 6% { opacity: 0; scale: 1; } 8% { opacity: .95; scale: 1; } 20%, 100% { opacity: 0; scale: 1.3; } }
+@keyframes a3go { 0%, 18% { opacity: 0; translate: 0 0; } 20% { opacity: 1; translate: 0 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); } 34% { opacity: 1; translate: 186px 0; } 36%, 100% { opacity: 0; translate: 186px 0; } }
+@keyframes a3bk { 0%, 60% { opacity: 0; translate: 0 0; } 62% { opacity: 1; translate: 0 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); } 76% { opacity: 1; translate: -186px 0; } 78%, 100% { opacity: 0; translate: -186px 0; } }
+@keyframes a3mf { 0%, 35% { opacity: 0; } 40%, 90% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes a3a { 0%, 77% { opacity: 0; translate: 0 10px; } 82%, 92% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes a3sr { 0%, 77% { opacity: 0; scale: 1; } 79% { opacity: .95; scale: 1; } 92%, 100% { opacity: 0; scale: 1.35; } }
 @keyframes p24tv { from { scale: 1 .4; } to { scale: 1 1; } }
 `;
 
   Deck.page({
-    id: 'p24', mod: 3, short: '接豆包', title: '案例二：手机、机器人、电脑串起来', states: 4, theme: 'ink',
+    id: 'p24', mod: 3, short: '接豆包', title: '案例二：手机、机器人、电脑串起来', states: 4, fit: [.92, 1, 1, 1], theme: 'ink',
     steps: ['怎么串', '拿钥匙', '接通', '问豆包'],
     html, css,
     mount(root, api) {

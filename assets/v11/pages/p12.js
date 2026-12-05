@@ -646,7 +646,7 @@ ${H_GIT}${H_HUB}${H_DEP}
 `;
 
   Deck.page({
-    id: 'p12', mod: 2, short: '四步法', title: '四步法：键盘试音盒 1.0', states: 11, lift: [0, 0, 35, 35, 35, 0, 35, 0, 0, 0, 0], theme: 'ink',
+    id: 'p12', mod: 2, short: '四步法', title: '四步法：键盘试音盒 1.0', states: 11, lift: [0, 0, 35, 35, 35, 0, 35, 0, 0, 0, 0], fit: [.9, .88, 1, 1, 1, .86, 1, .86, .86, .86, .94], theme: 'ink',
     steps: ['试音盒', '拆三层', '想清楚', '做出来', '改到满意', 'HTML', '存好', 'Git', 'GitHub', '上线', '加功能'],
     html: H_PV + H_CHAIN + H_SH1 + H_SH2,
     css: CSS1 + CSS2,

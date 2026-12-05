@@ -288,7 +288,7 @@ ${ROWS3.map(([t, lines, kw], k) => `<div class="p25-row p25-r${k + 1}" data-in="
 `;
 
   Deck.page({
-    id: 'p25', mod: 3, short: '闪光灯', title: '案例三：闪光灯', states: 6, lift: [40, 0, 35, 25, 25, 15], theme: 'ink',
+    id: 'p25', mod: 3, short: '闪光灯', title: '案例三：闪光灯', states: 6, lift: [-7, 0, -20, -20, -20, -31], theme: 'ink',
     steps: ['介绍', '现场', '定位', '硬件', '同步', '自己玩'],
     html, css,
     mount(root, api) {

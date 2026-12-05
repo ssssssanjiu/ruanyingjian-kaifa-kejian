@@ -14,9 +14,9 @@
        两块之间一条线，黄色光点从代码流向检查单。左边下面「代码交给 AI」，右边下面「判断留给自己」盖章落下（落下时荡开一圈光，隔一会儿扫一道光）；
        最下面一句「判断好不好，就是今天的作业」，「今天的作业」下面刷一道黄线。
    v19（用户 2026-12-05）：原 S5「做一个产品，方向不限 + 六个关键词」整步删掉，后面往前挪一步。
-   S5–S8 怎么评，一条一条讲：左边评分单列出四条，纸白选条（反色叠上去，压住的字变黑）和连线跟着往下走；右边深色面板讲当前这一条，
-       每条配一个会动的小图：有意思 / 有用（星星闪、扳手拧）、好不好用（光标点按钮、荡开一圈）、流不流畅（光点顺着波浪滑过去）、
-       能不能发出去用（v19 替换「符不符合要求」：模型能不能调用、多端可不可以操作、互动强不强；三块小图依次打黄勾）。
+   S5–S8 作业怎么评（v20 用户 2026-12-05 改）：作业是「不限方向做一个产品」，主要看三点——模型能不能调用、能不能多端操作、能不能互动；说到底就是能不能上云、发出去给别人看。
+       左边：「作业：做一个产品」+ 黄框「方向不限」，下面三点（纸白选条反色叠上去，S6 起出来、跟着往下走），最下面一句「说到底：能不能上云，发出去给别人看」（刷黄线）。
+       右边深色面板讲当前这一条，配会动的小图：S5 产品 → 云 → 三个人依次亮；S6 问题发给模型、芯片亮、回答回来；S7 电脑 / 手机 / 平板同一个画面依次亮；S8 光标点按钮、冒出回应气泡。
    S9  交什么：一个链接、加、一张作品卡；一条线从「一张作品卡」连到右边甩进来的作品卡示例（键盘试音盒：黑卡、黄色内框，背后垫一张深灰卡）。
        v19 作品卡只放作品名和一段话的创作思路，不放链接、不放关键词（作品卡是一张图，链接点不了；链接另外交）。
    S10 作品卡怎么做：左边三步（拿到作品卡 skill → 用 AI 编程助手打开、说「帮我做作品卡」→ 回答几个问题，它写成一段话、存成图片）；
@@ -141,29 +141,42 @@
   const CHK = [150, 118, 170, 132];
   const checks = CHK.map((w, k) => `<div class="p26-jr" style="top:${54 + k * 34}px;--k:${k}"><svg class="p26-jb" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6"/><path pathLength="1" d="M6.5 12.5l3.8 3.8 7.4-8.2"/></svg><i class="p26-jl" style="width:${w}px"></i></div>`).join('');
 
-  /* ---------- S5–S8：四条评判标准（v19 原 S5 作业关键词删了，往前挪一步）。大字是问题，说明句小一号；每条配一个会动的小图（只画图，不加字） ---------- */
-  const CRIT = [
-    ['有意思，还是有用', ['作品有没有让人想玩的点，', '或者能解决一个实际问题？']],
-    ['好不好用', ['实际拿来用的时候，交互顺不顺手？']],
-    ['流不流畅', ['整个产品跑下来，有没有卡顿？']],
-    ['能不能发出去用', ['模型能不能调用？', '多端可不可以操作？', '互动强不强？']],   // v19 用户：说的是作品能不能发出去给人用
+  /* ---------- S5–S8：作业怎么评（v20 用户：不限方向做一个产品；主要看模型能不能调用、能不能多端操作、能不能互动，说到底就是能不能上云、发出去给别人看）。
+     S5 讲作业本身（右边：产品 → 云 → 别人），S6–S8 一条一条讲；每条配一个会动的小图（只画图，不加字） ---------- */
+  const CRIT = ['模型能不能调用', '能不能多端操作', '能不能互动'];
+  const EV = [
+    { h: '方向不限，做一个产品', p: ['游戏、工具、硬件小玩具都行，', '做完放到云上，别人打开就能用'] },
+    { h: '模型能不能调用', p: ['产品里真的接上了大模型，', '能问、能答、能生成'] },
+    { h: '能不能多端操作', p: ['电脑、手机都能打开，', '换一台设备照样能用'] },
+    { h: '能不能互动', p: ['别人能点、能玩、能跟它说话，', '不只是给自己看的一张图'] },
   ];
-  const WAVE = 'M12 55C32 15 62 15 82 55S132 95 152 55S202 15 222 55';
+  const CLOUD = 'M170 84h62a19 19 0 0 0 2-38a25 25 0 0 0-48-4a21 21 0 0 0-16 42z';
+  const PY = [22, 60, 98];
   const DI = [
-    // 有意思（星星闪）/ 有用（扳手拧）
-    `<path class="p26-d1s" d="M54 15C56.5 41 60 48 94 55C60 62 56.5 69 54 95C51.5 69 48 62 14 55C48 48 51.5 41 54 15Z"/>` +
-    `<path class="p26-d1s p26-d1t" d="M106 8C106.8 17 108 18.5 116 20C108 21.5 106.8 23 106 32C105.2 23 104 21.5 96 20C104 18.5 105.2 17 106 8Z"/>` +
-    `<path class="p26-d1v" d="M138 92L156 18"/>` +
-    `<g class="p26-d1w"><g transform="translate(172 18) scale(2.9)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></g>`,
-    // 好不好用：光标点按钮，荡开一圈
-    `<rect class="p26-d2f" x="16" y="30" width="140" height="50" rx="25"/><rect class="p26-d2b" x="16" y="30" width="140" height="50" rx="25"/>` +
-    `<rect class="p26-d2l" x="48" y="51" width="76" height="8" rx="4"/><circle class="p26-d2r" cx="128" cy="62" r="10"/>` +
-    `<g class="p26-d2c"><path d="M128 62V96L137 88L144 102L151 99L144 85H156Z"/></g>`,
-    // 流不流畅：光点顺着波浪匀速滑过去
-    `<path class="p26-d3t" d="${WAVE}"/><path class="p26-d3c" pathLength="1" d="${WAVE}"/><circle class="p26-d3a" cx="12" cy="55" r="5"/><circle class="p26-d3a" cx="222" cy="55" r="5"/>`,
-    // 能不能发出去用：三块（调模型 / 多端 / 互动）依次打上黄勾
-    ['api', 'dual', 'tap'].map((k, j) => { const x = 6 + j * 82; return `<rect class="p26-d4p" x="${x}" y="26" width="66" height="66" rx="16"/><g class="p26-d4i" transform="translate(${x + 12} 38) scale(.875)">${ICON[k]}</g>` +
-      `<g class="p26-d4y" style="--j:${j}"><circle cx="${x + 62}" cy="30" r="14"/><path d="M${x + 55} 30.5l5 5 9-9.5"/></g>`; }).join(''),
+    // 作业：产品 → 光点进云 → 分三路发给三个人，三个人依次亮起
+    `<rect class="p26-e-b" x="14" y="32" width="60" height="56" rx="12"/><g class="p26-e-i" transform="translate(22.4 38.4) scale(.9)">${ICON.skill}</g>` +
+    `<path class="p26-e-l" d="M80 60H154"/><path class="p26-e-cf" d="${CLOUD}"/><path class="p26-e-c" d="${CLOUD}"/>` +
+    PY.map((y) => `<path class="p26-e-l" d="M258 64L332 ${y}"/>`).join('') +
+    PY.map((y, k) => `<g style="--k:${k}"><circle class="p26-e-o" cx="352" cy="${y}" r="17"/><circle class="p26-e-h" cx="352" cy="${y}" r="17"/><g class="p26-e-me" transform="translate(${352 - 10.8} ${y - 10.8}) scale(.9)">${ME}</g></g>`).join('') +
+    `<circle class="p26-e-d p26-e0a" cx="80" cy="60" r="5"/>` +
+    PY.map((y) => `<circle class="p26-e-d p26-e0b" style="--tx:74px;--ty:${y - 64}px" cx="258" cy="64" r="5"/>`).join(''),
+    // 01 调模型：产品窗口发出一个问题 → 模型芯片亮一下 → 回答回来，窗口里出两行黄字
+    `<rect class="p26-e-b" x="10" y="14" width="150" height="92" rx="10"/><path class="p26-e-l2" d="M10 34H160"/><rect class="p26-e-in" x="24" y="46" width="108" height="16" rx="8"/>` +
+    `<rect class="p26-e1a" x="24" y="74" width="96" height="9" rx="4.5"/><rect class="p26-e1a" x="24" y="90" width="64" height="9" rx="4.5"/>` +
+    `<path class="p26-e-l" d="M166 50H284"/><path class="p26-e-l" d="M284 76H166"/>` +
+    `<rect class="p26-e1c" x="290" y="18" width="92" height="88" rx="20"/><rect class="p26-e-y" x="290" y="18" width="92" height="88" rx="20"/>` +
+    `<g class="p26-e1s"><g transform="translate(312 38) scale(2)">${SPARK}</g></g>` +
+    `<circle class="p26-e-d p26-e1q" cx="166" cy="50" r="5"/><circle class="p26-e-d p26-e1r" cx="284" cy="76" r="5"/>`,
+    // 02 多端：电脑、手机、平板，同一个画面依次亮起来
+    `<rect class="p26-e-b" x="22" y="12" width="136" height="84" rx="7"/><path class="p26-e-b" d="M8 104h164l-10 9H18z"/><rect class="p26-e2s" style="--k:0" x="36" y="26" width="108" height="56" rx="5"/>` +
+    `<rect class="p26-e-b" x="214" y="14" width="52" height="96" rx="11"/><rect class="p26-e2s" style="--k:1" x="224" y="30" width="32" height="60" rx="5"/>` +
+    `<rect class="p26-e-b" x="306" y="10" width="104" height="100" rx="11"/><rect class="p26-e2s" style="--k:2" x="318" y="24" width="80" height="72" rx="5"/>` +
+    `<path class="p26-e-l" d="M180 60H206"/><path class="p26-e-l" d="M274 60H298"/>`,
+    // 03 互动：光标点按钮、荡开一圈 → 冒出一个回应气泡
+    `<rect class="p26-d2f" x="10" y="36" width="140" height="50" rx="25"/><rect class="p26-d2b" x="10" y="36" width="140" height="50" rx="25"/>` +
+    `<rect class="p26-d2l" x="42" y="57" width="76" height="8" rx="4"/><circle class="p26-d2r" cx="122" cy="68" r="10"/>` +
+    `<g class="p26-e3b"><path d="M206 14h170a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H232l-14 12v-12h-12a14 14 0 0 1-14-14V28a14 14 0 0 1 14-14z"/><rect class="p26-e3l" x="214" y="34" width="132" height="9" rx="4.5"/><rect class="p26-e3l" x="214" y="52" width="92" height="9" rx="4.5"/></g>` +
+    `<g class="p26-d2c"><path d="M122 68V102L131 94L138 108L145 105L138 91H150Z"/></g>`,
   ];
   // 示例作品卡（v19）：作品名 + 一段话的创作思路，不放链接（作品卡是一张图，链接点不了，另外交）。创作思路照 P12 四步法里试音盒 1.0 的说法
   const EX = { name: '键盘试音盒', idea: '想做一个打开就能弹的钢琴。先把声音做对，每个键的音色要像真钢琴；再定弹奏方式，点鼠标、按键盘都能弹；最后改样子，黑白键分开，挑一个喜欢的风格。' };
@@ -171,8 +184,8 @@
   const SKILL_ZIP = 'assets/v11/skill/zuopinka-skill.zip';
 
   Deck.page({
-    id: 'p26', mod: 3, short: '总结作业', title: '全课总结与作业', states: 11, lift: [-20, 28, 28, 28, 40, 60, 60, 60, 60, 30, 30], theme: 'ink',
-    steps: ['整条路', 'Vibe', '做软件', '玩硬件', '一句话', '有意思', '好用', '流畅', '发出去', '交什么', '作品卡'],
+    id: 'p26', mod: 3, short: '总结作业', title: '全课总结与作业', states: 11, lift: [20, 0, 0, 0, -8, -13, -13, -13, -13, -10, -10], fit: [1, 1, 1, 1, 1, 1, 1, 1, 1, .94, .94], theme: 'ink',
+    steps: ['整条路', 'Vibe', '做软件', '玩硬件', '一句话', '作业', '调模型', '多端', '互动', '交什么', '作品卡'],
     html: `
 <div class="p26-s0" data-out="1">${garland}${thumbs}</div>
 <div class="p26-rto" data-out="4"><div class="p26-rtw"><svg class="p26-fl" viewBox="0 0 1440 330" width="1440" height="330" aria-hidden="true"><path pathLength="1" d="${FLOW}"/></svg>${Route.html({ draw: [null, null, null, 0, 0], lit: [0, 0, 0, 0], end: 0, mini: 1 })}</div></div>
@@ -190,11 +203,12 @@
 
 <section class="p26-ev fx-fade" data-in="5" data-out="9">
   <div class="p26-lc" data-in="5">
-    <header class="p26-lh"><h2>怎么评</h2><span class="todo">待定</span></header>
-    <div class="p26-ls"><i class="p26-sel" data-in="5"></i>${CRIT.map(([q], i) => `<div class="p26-li"><i class="p26-no">0${i + 1}</i><b>${q}</b></div>`).join('')}</div>
+    <header class="p26-lh"><h2>作业：做一个产品</h2><span class="p26-any">方向不限</span></header>
+    <div class="p26-ls"><p class="p26-lk">主要看这三点</p><i class="p26-sel" data-in="6"></i>${CRIT.map((q, i) => `<div class="p26-li"><i class="p26-no">0${i + 1}</i><b>${q}</b></div>`).join('')}</div>
+    <div class="p26-lsum"><span>说到底</span><b><span class="p26-lsk">能不能上云，发出去给别人看<i class="p26-lsu"></i></span></b></div>
   </div>
-  <i class="p26-con" data-in="5"></i>
-  <div class="p26-dcw" data-in="5"><div class="p26-dc">${CRIT.map(([q, s], i) => `<div class="p26-df" data-at="${5 + i}-${5 + i}:p26-on"><b class="p26-dn">0${i + 1}</b><h3>${q}</h3><p>${s.map((l) => `<span>${l}</span>`).join('')}</p><svg class="p26-di p26-di${i + 1}" viewBox="0 0 240 110" width="240" height="110" aria-hidden="true">${DI[i]}</svg></div>`).join('')}</div></div>
+  <i class="p26-con" data-in="6"></i>
+  <div class="p26-dcw" data-in="5"><div class="p26-dc">${EV.map(({ h, p }, i) => `<div class="p26-df" data-at="${5 + i}-${5 + i}:p26-on">${i ? `<b class="p26-dn">0${i}</b>` : ''}<h3>${h}</h3><p>${p.map((l) => `<span>${l}</span>`).join('')}</p><svg class="p26-di p26-di${i}" viewBox="0 0 420 120" width="364" height="104" aria-hidden="true">${DI[i]}</svg></div>`).join('')}</div></div>
 </section>
 
 <section class="p26-sub fx-fade" data-in="9">
@@ -256,7 +270,7 @@
 /* 路线：Route 组件 1440×330，整体缩放。S0 在挂绳下面；S1–S3 是 route.js 的小地图（mini: 1），缩到底部；S4 起淡出 */
 #p26 .p26-rto { position: absolute; left: 0; top: 0; }
 #p26 .p26-rtw { position: absolute; left: 0; top: 0; width: 1440px; height: 330px; transform-origin: 0 0; translate: 113.7px 452.6px; scale: .9331; transition: translate 680ms var(--ez-out), scale 680ms var(--ez-out), opacity 420ms var(--ez); }
-#p26.s1 .p26-rtw { translate: 440px 712px; scale: .5; opacity: .55; }
+#p26.s1 .p26-rtw { translate: 440px 700px; scale: .5; opacity: .55; }
 /* 进页：第四段路 → 第四站变黄（外圈荡开）→ 最后一段 → 「产品」亮起、外圈荡开（背景、光晕只按时切换，不做过渡） */
 #p26 .rt-seg.p26-s3.on { transition-delay: 160ms; }
 #p26 .rt-seg.p26-s4.on { transition: stroke-dashoffset 420ms var(--ez) 840ms, opacity 200ms; }
@@ -280,7 +294,7 @@
 
 /* ---------- S1–S3：三块深色面板，一步一块 ---------- */
 #p26 .p26-tko { position: absolute; left: 0; top: 0; }
-#p26 .p26-tk { position: absolute; left: 96px; top: 188px; width: 1408px; height: 298px; display: grid; grid-template-columns: repeat(3, 432px); column-gap: 56px; }
+#p26 .p26-tk { position: absolute; left: 96px; top: 232px;   /* v21 188→232：标题和面板之间留够空 */ width: 1408px; height: 298px; display: grid; grid-template-columns: repeat(3, 432px); column-gap: 56px; }
 #p26 .p26-c { position: relative; isolation: isolate; height: 298px; transition-duration: 640ms; transition-timing-function: var(--ez-out); }
 #p26 .p26-c:not(.on) { translate: 0 80px !important; rotate: -2.5deg; }
 #p26 .p26-cf { position: relative; z-index: 1; height: 298px; padding: 16px; border: 1.5px solid var(--line-2); border-radius: 20px; background: var(--panel); box-shadow: inset 0 0 36px rgba(244, 242, 236, .04); opacity: .5; transition: translate 460ms var(--ez-out), opacity 360ms var(--ez), border-color 300ms, box-shadow 300ms; }
@@ -404,23 +418,29 @@
 #p26 .p26-sbu { position: absolute; left: -.04em; right: -.04em; bottom: -.06em; height: .16em; border-radius: 2px; background: var(--yel); transform-origin: 0 50%; }
 #p26.cur[data-s="4"]:not(.back) .p26-sbu { animation: p26grow 520ms var(--ez-out) 2100ms both; }
 
-/* ---------- S5–S8：评分单（不加卡，纸白选条用反色叠上去）+ 深色讲解面板 ---------- */
+/* ---------- S5–S8：作业怎么评。左边：作业 + 三点（纸白选条反色叠上去）+ 一句「说到底」；右边深色面板讲当前这一条 ---------- */
 #p26 .p26-ev { position: absolute; inset: 0; }
-#p26 .p26-lc { position: absolute; left: 96px; top: 276px; width: 560px; }
-#p26 .p26-lh { display: flex; align-items: center; height: 56px; padding: 0 14px; }
-#p26 .p26-lh h2 { margin: 0; font-size: 40px; line-height: 1.2; font-weight: 600; -webkit-text-stroke: .015em currentColor; }
-#p26 .p26-lh .todo { margin-left: 16px; }
+#p26 .p26-lc { position: absolute; left: 96px; top: 248px; width: 560px; }
+#p26 .p26-lh { display: flex; align-items: center; gap: 18px; height: 56px; padding: 0 14px; }
+#p26 .p26-lh h2 { margin: 0; font-size: 40px; line-height: 1.2; font-weight: 600; -webkit-text-stroke: .015em currentColor; white-space: nowrap; }
+#p26 .p26-any { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border: 1.5px solid var(--yel); border-radius: 19px; color: var(--yel); font-size: 22px; font-weight: 600; white-space: nowrap; }
 #p26 .p26-ls { position: relative; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-2); }
+#p26 .p26-lk { margin: 0; height: 40px; padding: 0 14px; font-size: 22px; line-height: 32px; color: var(--mute); }
 #p26 .p26-li { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; height: 76px; padding: 0 14px; }
 #p26 .p26-li b { font-size: 30px; line-height: 1.2; font-weight: 600; white-space: nowrap; }
-#p26 .p26-sel { position: absolute; z-index: 2; left: 0; right: 0; top: 20px; height: 64px; border-radius: 14px; background: var(--paper); mix-blend-mode: difference; transform-origin: 0 50%; transition: opacity 120ms linear 420ms, scale 520ms var(--ez-out) 420ms, translate 480ms var(--ez-out); }
+#p26 .p26-sel { position: absolute; z-index: 2; left: 0; right: 0; top: 60px; height: 64px; border-radius: 14px; background: var(--paper); mix-blend-mode: difference; transform-origin: 0 50%; transition: opacity 120ms linear 300ms, scale 520ms var(--ez-out) 300ms, translate 480ms var(--ez-out); }
 #p26 .p26-sel:not(.on) { translate: none !important; scale: 0 1; }
-#p26 .p26-con { position: absolute; left: 666px; top: 397.75px; width: 78px; height: 2.5px; background: var(--rule); transform-origin: 0 50%; transition: opacity 80ms linear 700ms, scale 380ms var(--ez-out) 700ms, translate 480ms var(--ez-out); }
+#p26 .p26-lsum { margin-top: 22px; padding: 22px 14px 0; border-top: 1px dashed var(--line-2); display: flex; flex-direction: column; gap: 6px; }
+#p26 .p26-lsum > span { font-size: 22px; line-height: 32px; color: var(--mute); }
+#p26 .p26-lsum b { font-size: 30px; line-height: 44px; font-weight: 600; -webkit-text-stroke: .012em currentColor; white-space: nowrap; }
+#p26 .p26-lsk { position: relative; display: inline-block; }
+#p26 .p26-lsu { position: absolute; left: -.04em; right: -.04em; bottom: -.04em; height: .16em; border-radius: 2px; background: var(--yel); transform-origin: 0 50%; }
+#p26.cur[data-s="5"]:not(.back) .p26-lsu { animation: p26grow 520ms var(--ez-out) 1100ms both; }
+#p26 .p26-con { position: absolute; left: 666px; top: 409.75px; width: 78px; height: 2.5px; background: var(--rule); transform-origin: 0 50%; transition: opacity 80ms linear 560ms, scale 380ms var(--ez-out) 560ms, translate 480ms var(--ez-out); }
 #p26 .p26-con:not(.on) { translate: none !important; scale: 0 1; }
-#p26.s6 .p26-sel, #p26.s6 .p26-con { translate: 0 76px; }
-#p26.s7 .p26-sel, #p26.s7 .p26-con { translate: 0 152px; }
-#p26.s8 .p26-sel, #p26.s8 .p26-con { translate: 0 228px; }
-#p26 .p26-dcw { position: absolute; left: 744px; top: 276px; width: 760px; height: 438px; transition-duration: 680ms; transition-timing-function: var(--ez-out); }
+#p26.s7 .p26-sel, #p26.s7 .p26-con { translate: 0 76px; }
+#p26.s8 .p26-sel, #p26.s8 .p26-con { translate: 0 152px; }
+#p26 .p26-dcw { position: absolute; left: 744px; top: 248px; width: 760px; height: 472px; transition-duration: 680ms; transition-timing-function: var(--ez-out); }
 #p26 .p26-dcw.on { transition-delay: 160ms; }
 #p26 .p26-dcw:not(.on) { translate: 140px 0 !important; rotate: 6deg; }
 #p26 .p26-dc { position: relative; height: 100%; border: 1.5px solid var(--line-2); border-radius: 22px; background: var(--panel); box-shadow: inset 0 0 40px rgba(244, 242, 236, .04); overflow: hidden; }
@@ -430,42 +450,62 @@
 #p26 .p26-df h3 { margin: 0; font-size: 52px; line-height: 1.2; font-weight: 600; -webkit-text-stroke: .015em currentColor; white-space: nowrap; }
 #p26 .p26-df p { margin: 26px 0 0; font-size: 32px; line-height: 1.5; font-weight: 500; color: var(--fg-2); }
 #p26 .p26-df p span { display: block; white-space: nowrap; }
-/* 每条一个小图：只在讲到这一条、本页是当前页时动；不动的时候停在画好的样子 */
-#p26 .p26-di { position: absolute; left: 56px; top: 282px; overflow: visible; }
-#p26 .p26-di4 { top: 320px; }   /* 04 有三行字，小图往下让一让 */
-#p26 .p26-d1s { fill: none; stroke: var(--yel); stroke-width: 2.5; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 50%; }
-#p26 .p26-d1v { stroke: var(--line-2); stroke-width: 2; stroke-linecap: round; }
-#p26 .p26-d1w path { fill: none; stroke: var(--yel); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-#p26 .p26-d1w { transform-box: fill-box; transform-origin: 72% 28%; }
-#p26.cur .p26-df.p26-on .p26-d1s { animation: p26tw 1800ms ease-in-out 500ms infinite; }
-#p26.cur .p26-df.p26-on .p26-d1t { animation-delay: 1100ms; }
-#p26.cur .p26-df.p26-on .p26-d1w { animation: p26wr 1800ms ease-in-out 800ms infinite; }
-@keyframes p26wr { 0%, 100% { rotate: 0deg; } 35% { rotate: -16deg; } 60% { rotate: 4deg; } }
+/* 每条一个小图：只在讲到这一条、本页是当前页时动；不动的时候停在「做完了」的样子 */
+#p26 .p26-di { position: absolute; left: 56px; top: 300px; overflow: visible; }
+#p26 .p26-e-b { fill: none; stroke: var(--rule); stroke-width: 2; stroke-linejoin: round; }
+#p26 .p26-e-l { fill: none; stroke: var(--line-2); stroke-width: 2.2; stroke-dasharray: 5 7; stroke-linecap: round; }
+#p26 .p26-e-l2 { fill: none; stroke: var(--line); stroke-width: 1.5; }
+#p26 .p26-e-i, #p26 .p26-e1s { fill: none; stroke: var(--yel); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#p26 .p26-e1s path { vector-effect: non-scaling-stroke; }
+#p26 .p26-e-c { fill: none; stroke: var(--rule); stroke-width: 2.2; stroke-linejoin: round; }
+#p26 .p26-e-cf { fill: rgba(245, 196, 0, .24); opacity: 0; }
+#p26 .p26-e-o { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
+#p26 .p26-e-h { fill: none; stroke: var(--yel); stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(245, 196, 0, .7)); }
+#p26 .p26-e-me { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#p26 .p26-e-d { fill: var(--yel); opacity: 0; filter: drop-shadow(0 0 6px rgba(245, 196, 0, .9)); }
+#p26 .p26-e-in { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
+#p26 .p26-e1a { fill: var(--yel); transform-box: fill-box; transform-origin: 0 50%; }
+#p26 .p26-e1c { fill: rgba(245, 196, 0, .18); opacity: 0; }
+#p26 .p26-e-y { fill: none; stroke: var(--yel); stroke-width: 2.2; }
+#p26 .p26-e1s { transform-box: fill-box; transform-origin: 50% 50%; }
+#p26 .p26-e2s { fill: var(--yel); transform-box: fill-box; transform-origin: 50% 50%; }
+#p26 .p26-e3b { transform-box: fill-box; transform-origin: 10% 100%; }
+#p26 .p26-e3b path { fill: var(--panel-2); stroke: var(--yel); stroke-width: 2; stroke-linejoin: round; }
+#p26 .p26-e3l { fill: rgba(244, 242, 236, .5); }
+#p26.cur .p26-df.p26-on .p26-e0a { animation: p26e0a 3600ms linear 400ms infinite both; }
+#p26.cur .p26-df.p26-on .p26-e-cf { animation: p26e0c 3600ms linear 400ms infinite both; }
+#p26.cur .p26-df.p26-on .p26-e0b { animation: p26e0b 3600ms linear 400ms infinite both; }
+#p26.cur .p26-df.p26-on .p26-e-h { animation: p26e0h 3600ms linear 400ms infinite both; animation-delay: calc(400ms + var(--k) * 90ms); }
+@keyframes p26e0a { 0%, 3% { opacity: 0; translate: 0 0; } 5% { opacity: 1; translate: 0 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); } 28% { opacity: 1; translate: 74px 0; } 30%, 100% { opacity: 0; translate: 74px 0; } }
+@keyframes p26e0c { 0%, 28% { opacity: 0; } 32%, 44% { opacity: 1; } 54%, 100% { opacity: 0; } }
+@keyframes p26e0b { 0%, 38% { opacity: 0; translate: 0 0; } 40% { opacity: 1; translate: 0 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); } 62% { opacity: 1; translate: var(--tx) var(--ty); } 64%, 100% { opacity: 0; translate: var(--tx) var(--ty); } }
+@keyframes p26e0h { 0%, 62% { opacity: 0; } 66%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+#p26.cur .p26-df.p26-on .p26-e1q { animation: p26e1q 3600ms linear 400ms infinite both; }
+#p26.cur .p26-df.p26-on .p26-e1c { animation: p26e1c 3600ms linear 400ms infinite both; }
+#p26.cur .p26-df.p26-on .p26-e1s { animation: p26e1s 3600ms ease-in-out 400ms infinite both; }
+#p26.cur .p26-df.p26-on .p26-e1r { animation: p26e1r 3600ms linear 400ms infinite both; }
+#p26.cur .p26-df.p26-on .p26-e1a { animation: p26e1a 3600ms var(--ez-out) 400ms infinite both; }
+@keyframes p26e1q { 0%, 3% { opacity: 0; translate: 0 0; } 5% { opacity: 1; translate: 0 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); } 26% { opacity: 1; translate: 118px 0; } 28%, 100% { opacity: 0; translate: 118px 0; } }
+@keyframes p26e1c { 0%, 26% { opacity: 0; } 30%, 50% { opacity: 1; } 58%, 100% { opacity: 0; } }
+@keyframes p26e1s { 0%, 27%, 52%, 100% { scale: 1; rotate: 0deg; } 38% { scale: 1.18; rotate: 12deg; } }
+@keyframes p26e1r { 0%, 50% { opacity: 0; translate: 0 0; } 52% { opacity: 1; translate: 0 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); } 73% { opacity: 1; translate: -118px 0; } 75%, 100% { opacity: 0; translate: -118px 0; } }
+@keyframes p26e1a { 0%, 74% { opacity: 0; scale: 0 1; } 82%, 92% { opacity: 1; scale: 1 1; } 97%, 100% { opacity: 0; scale: 1 1; } }
+#p26.cur .p26-df.p26-on .p26-e2s { animation: p26e2s 3600ms var(--ez-out) infinite both; animation-delay: calc(400ms + var(--k) * 520ms); }
+@keyframes p26e2s { 0% { opacity: 0; scale: .7; } 8%, 70% { opacity: 1; scale: 1; } 78%, 100% { opacity: 0; scale: 1; } }
 #p26 .p26-d2b { fill: none; stroke: var(--rule); stroke-width: 2; }
 #p26 .p26-d2f { fill: var(--yel); opacity: 0; }
 #p26 .p26-d2l { fill: rgba(244, 242, 236, .5); }
 #p26 .p26-d2r { fill: none; stroke: var(--yel); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
 #p26 .p26-d2c path { fill: var(--panel); stroke: var(--rule); stroke-width: 2; stroke-linejoin: round; }
 #p26 .p26-d2c { transform-box: fill-box; transform-origin: 0 0; }
-#p26.cur .p26-df.p26-on .p26-d2c { animation: p26cur 2400ms var(--ez) 400ms infinite both; }
-#p26.cur .p26-df.p26-on .p26-d2r { animation: p26rip 2400ms ease-out 400ms infinite; }
-#p26.cur .p26-df.p26-on .p26-d2f { animation: p26fl 2400ms ease-out 400ms infinite; }
+#p26.cur .p26-df.p26-on .p26-d2c { animation: p26cur 2800ms var(--ez) 400ms infinite both; }
+#p26.cur .p26-df.p26-on .p26-d2r { animation: p26rip 2800ms ease-out 400ms infinite; }
+#p26.cur .p26-df.p26-on .p26-d2f { animation: p26fl 2800ms ease-out 400ms infinite; }
+#p26.cur .p26-df.p26-on .p26-e3b { animation: p26e3b 2800ms var(--ez-out) 400ms infinite both; }
 @keyframes p26cur { 0% { translate: 30px 24px; scale: 1; } 30% { translate: 0 0; scale: 1; } 36% { translate: 0 0; scale: .86; } 44% { translate: 0 0; scale: 1; } 76% { translate: 0 0; scale: 1; } 100% { translate: 30px 24px; scale: 1; } }
 @keyframes p26rip { 0%, 35% { opacity: 0; scale: 1; } 37% { opacity: .95; scale: 1; } 72%, 100% { opacity: 0; scale: 3.6; } }
 @keyframes p26fl { 0%, 35% { opacity: 0; } 38% { opacity: .22; } 62%, 100% { opacity: 0; } }
-#p26 .p26-d3t { fill: none; stroke: var(--line-2); stroke-width: 2.5; stroke-linecap: round; }
-#p26 .p26-d3c { fill: none; stroke: var(--yel); stroke-width: 5; stroke-linecap: round; stroke-dasharray: .07 1.2; stroke-dashoffset: .07; opacity: 0; filter: drop-shadow(0 0 6px rgba(245, 196, 0, .9)); }
-#p26 .p26-d3a { fill: var(--rule); }
-#p26.cur .p26-df.p26-on .p26-d3c { animation: p26d3 2400ms linear 400ms infinite; }
-@keyframes p26d3 { 0% { stroke-dashoffset: .07; opacity: 1; } 85% { stroke-dashoffset: -1; opacity: 1; } 85.1%, 100% { stroke-dashoffset: -1; opacity: 0; } }
-#p26 .p26-d4p { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
-#p26 .p26-d4i { fill: none; stroke: var(--yel); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-#p26 .p26-d4y circle { fill: var(--yel); filter: drop-shadow(0 0 8px rgba(245, 196, 0, .45)); }
-#p26 .p26-d4y path { fill: none; stroke: var(--blk); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-#p26 .p26-d4y { transform-box: fill-box; transform-origin: 50% 50%; }
-#p26.cur .p26-df.p26-on .p26-d4y { animation: p26pl 3200ms var(--ez-out) calc(500ms + var(--j) * 420ms) infinite both; }
-#p26.cur.back .p26-df.p26-on .p26-d4y { animation-delay: calc(var(--j) * 420ms - 900ms); }
-@keyframes p26pl { 0% { opacity: 0; scale: .6; } 8% { opacity: 1; scale: 1; } 90% { opacity: 1; scale: 1; } 96%, 100% { opacity: 0; scale: 1; } }
+@keyframes p26e3b { 0%, 40% { opacity: 0; scale: .6; } 48%, 86% { opacity: 1; scale: 1; } 94%, 100% { opacity: 0; scale: 1; } }
 
 /* ---------- S9–S10：交什么 + 作品卡 ---------- */
 #p26 .p26-sub { position: absolute; inset: 0; }

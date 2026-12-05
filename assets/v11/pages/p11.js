@@ -382,7 +382,7 @@ ${sprCss}
 `;
 
   Deck.page({
-    id: 'p11', mod: 2, short: '江湖有拍', title: '江湖有拍：先改一个别人的作品', states: 5, theme: 'ink',
+    id: 'p11', mod: 2, short: '江湖有拍', title: '江湖有拍：先改一个别人的作品', states: 5, lift: [0, 0, 0, -20, -47], fit: [.88, .92, .85, 1, 1], theme: 'ink',
     steps: ['玩一把', '擂台界面', '分层拆开', '三步实操', '开始动手'],
     html, css,
     mount(root, api) {

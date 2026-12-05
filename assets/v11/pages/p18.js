@@ -7,7 +7,9 @@
      S4 线索栏「传感器」「主控」之间挂一个 ES8311 括号，两路信号点来回跑；S6 从天线画虚线到「大模型」云，虚线一直往上流；S7 小圆屏换成笑脸。
    S8 「固件」旁边出问号，循环箭头从线索栏飞进 ESP32-C5，落定后一直慢慢转；答案是这一屏唯一的主卡（纸色底、黄投影）；四组都打勾。
    S9 一道黄色扫光扫过观察卡，照片换成线描图（黑底黄线，黄框编号签），观察卡缩小，和左边的字一起上下居中；左边逐行出，「嵌入式」盖章。= P19 S0。
-   线描图和几何数据挂在 window.F18 上，P19 照抄同一份，保证接龙一模一样（S9 的位置也在 F18.S9 里）。 */
+   S10 定义（v20 用户「14、15 页传感器、主控、执行器讲了两遍……合并」：原 P19「什么是嵌入式」并进来，P19 整页删掉，
+      它的全家福那一步也不要了）：观察卡缩到左边，右边定义主卡 + 空调 / 洗衣机 / 智能插座三个例子（原 P19 S1）。
+   线描图和几何数据挂在 window.F18 上（原来给 P19 接龙用；P19 删了，留着不碍事）。 */
 (() => {
   /* ---------- 观察卡和照片坐标 ---------- */
   const VX = 660, VY = 244, VW = 868, VH = 548, BW = 2;        // 观察卡（外框）
@@ -142,9 +144,21 @@
 
   const BAR = Kit4.bar({ names: 'formal', at: ['3-3:lit 4:done', '5-5:lit 6:done', '7-7:lit 8:done', '8-8:lit 8:done'] });
 
+  /* ---------- S10 定义 + 三个例子（v20 从原 P19 S1 搬过来：P19「什么是嵌入式」并进这一页） ---------- */
+  const DL = 'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+  const CL = 740, DT = 332, DH = 102, ET = DT + DH + 40;   // 定义主卡的左、顶、高；例子面板的顶
+  const V10 = { k: .62, x: r1(96 - (VX + VW * (1 - .62))), y: 346 - VY };   // 观察卡缩到左边：左上角落在 (96, 346)（卡按右上角缩放）
+  const I120 = (b, c) => `<svg class="ec-s ${c}" viewBox="0 0 120 90" width="120" height="90" ${DL}>${b}</svg>`;
+  const EC = [
+    { t: '空调', d: '只管控温 <span class="nm"><b class="a">28</b><b class="b">26</b></span>°', ic: I120('<rect x="10" y="10" width="100" height="36" rx="8"/><path d="M20 38h80"/><rect x="80" y="18" width="20" height="11" rx="2"/><path class="air" d="M34 56c5 6-5 10 0 18M60 56c5 6-5 10 0 18M86 56c5 6-5 10 0 18"/>', 'e-ac') },
+    { t: '洗衣机', d: '只管洗衣', ic: I120('<rect x="32" y="3" width="56" height="84" rx="8"/><path d="M32 19h56"/><circle cx="42" cy="11" r="2.5"/><circle cx="60" cy="53" r="21"/><g class="drum"><circle cx="60" cy="53" r="12"/><path d="M60 41v7M51 60l5-4M69 60l-5-4"/></g>', 'e-wm') },
+    { t: '智能插座', d: '只管通断', ic: I120('<rect x="36" y="6" width="48" height="62" rx="12"/><path d="M52 22v12M68 22v12"/><circle class="led" cx="60" cy="52" r="5.5"/><path d="M60 68v16"/>', 'e-pg') },
+  ];
+  const exHTML = EC.map((c, i) => `<div class="ec" data-in="10" style="--i:${5 + i * 4};left:${CL + i * 270}px"><i class="ec-i">${c.ic}</i><b class="ec-t">${c.t}</b><span class="ec-d">${c.d}</span></div>`).join('');
+
   Deck.page({
-    id: 'p18', mod: 3, short: '拆机', title: '硬件拆机', states: 10, chain: true, theme: 'ink',
-    steps: ['整机', '三样', '主板', '麦克风', '翻译官', '大脑', '天线', '脸和嘴巴', '固件', '嵌入式'],
+    id: 'p18', mod: 3, short: '拆机', title: '硬件拆机：什么是嵌入式', states: 11, chain: true, theme: 'ink',
+    steps: ['整机', '三样', '主板', '麦克风', '翻译官', '大脑', '天线', '脸和嘴巴', '固件', '嵌入式', '定义'],
     html: `
 ${BAR}
 <svg class="brk" data-in="4" data-out="5" viewBox="0 0 1600 900" aria-hidden="true"><path class="draw" pathLength="1" d="M248 200V216H616V200"/></svg>
@@ -189,12 +203,14 @@ ${cardsHTML}
   <div class="ans"><b>它就住在主控芯片里</b><span>你看不见它，<br>但它决定了什么时候做什么</span></div>
 </div>
 
-<div class="l9">
+<div class="l9" data-out="10">
   <p class="s9a" data-in="9" style="--i:4">往里一看：没有 Windows，也没有手机桌面</p>
   <p class="s9a" data-in="9" style="--i:8">只有一块指甲盖大的芯片，带着麦克风、喇叭和屏幕</p>
   <i class="s9r" data-in="9" style="--i:12"></i>
   <p class="s9b" data-in="9" style="--i:14">这种藏在设备里、专门干一件事的<br>小计算机系统，叫<b class="stp fx-stamp" data-in="9" style="--i:22">嵌入式</b></p>
-</div>`,
+</div>
+<p class="def" data-in="10" style="--i:2">藏在设备里、专门干一件事的计算机系统</p>
+${exHTML}`,
     css: `
 /* ---------- 线索栏下的括号（S4）：ES8311 挂在「传感器」和「主控」之间 ---------- */
 #p18 .brk { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; pointer-events: none; overflow: visible; }
@@ -225,6 +241,7 @@ ${cardsHTML}
 #p18 .vw { position: absolute; left: ${VX}px; top: ${VY}px; width: ${VW}px; height: ${VH}px; border: ${BW}px solid rgba(244, 242, 236, .22); border-radius: 22px; background: var(--panel); overflow: hidden; transform-origin: 100% 0; transition: translate 760ms var(--ez-out), scale 760ms var(--ez-out); }
 #p18.s2:not(.s3) .vw { translate: ${r1(800 - (VX + VW / 2))}px 0; }
 #p18.s9 .vw { scale: ${S9K}; translate: 0 ${S9Y}px; }
+#p18.s10 .vw { scale: ${V10.k}; translate: ${V10.x}px ${V10.y}px; }
 #p18 .v3d { position: absolute; inset: 0; opacity: 0; transition: opacity 600ms, scale 900ms var(--ez-io); transform-origin: 54% 52%; }
 #p18 .v3d.ready { opacity: 1; }
 #p18.s2 .v3d { opacity: 0; scale: 2.4; }
@@ -274,6 +291,7 @@ ${cardsHTML}
 #p18 .la-tags { position: absolute; inset: 0; pointer-events: none; }
 #p18 .la-n { position: absolute; translate: -50% -50%; box-sizing: border-box; height: 34px; padding: 0 9px; border-radius: 6px; border: 1.5px solid var(--yel); background: var(--panel); color: var(--yel); font: 700 25px/31px var(--k-mono); opacity: 0; scale: .6; transition: opacity 260ms, scale 360ms cubic-bezier(.3,1.5,.5,1); }
 #p18.s9 .la-n { opacity: 1; scale: 1; transition-delay: 900ms; }
+#p18.s10 .la-n { opacity: 0; scale: .6; transition-delay: 0s !important; }
 #p18.s9 .la-n:nth-child(2) { transition-delay: 990ms; } #p18.s9 .la-n:nth-child(3) { transition-delay: 1080ms; } #p18.s9 .la-n:nth-child(4) { transition-delay: 1170ms; } #p18.s9 .la-n:nth-child(5) { transition-delay: 1260ms; }
 /* S9 往前翻进来：一道黄色扫光从左扫到右，照片在它身后换成线描（只动 translate / opacity） */
 #p18 .scan { position: absolute; left: 0; top: 0; width: 160px; height: 100%; translate: -200px 0; opacity: 0; pointer-events: none; z-index: 4;
@@ -358,6 +376,30 @@ ${cardsHTML}
 #p18 .stp { display: inline-block; margin: 0 12px 0 10px; padding: 0 14px 4px; border-radius: 10px; background: var(--yel); color: var(--blk); outline: 2px solid var(--yel); outline-offset: 4px; font-size: 50px; line-height: 1.25; rotate: -4deg; -webkit-text-stroke: .02em currentColor; }
 #p18 .stp:not(.on) { rotate: -14deg; scale: 1.6; }
 
+/* ---------- S10 定义：定义句 = 这一屏唯一的主卡；下面三个例子是深灰面板（v20 从原 P19 S1 搬来） ---------- */
+#p18 .def { position: absolute; left: ${CL}px; top: ${DT}px; width: 788px; height: ${DH}px; margin: 0; box-sizing: border-box; display: flex; align-items: center; padding: 0 34px; border-radius: 20px; background: var(--card); color: var(--card-fg); box-shadow: var(--card-shadow); font-size: 38px; line-height: 1.3; font-weight: 600; -webkit-text-stroke: .014em currentColor; white-space: nowrap; }
+#p18 .ec { position: absolute; top: ${ET}px; width: 248px; height: 232px; box-sizing: border-box; padding: 18px 20px 20px; border: 1px solid var(--line-2); border-radius: 18px; background: var(--panel); box-shadow: inset 0 0 30px rgba(244, 242, 236, .04); display: flex; flex-direction: column; align-items: center; transition-duration: 520ms; transition-timing-function: var(--ez-out); }
+#p18 .ec:not(.on) { translate: 0 40px !important; rotate: 3deg; }
+#p18 .ec-i { display: block; height: 90px; color: var(--fg); font-style: normal; }
+#p18 .ec-t { margin-top: 14px; font-size: 30px; line-height: 1.25; font-weight: 600; }
+#p18 .ec-d { margin-top: 6px; font-size: 28px; line-height: 1.35; color: var(--fg-2); white-space: nowrap; }
+#p18 .nm { display: inline-grid; font-family: var(--k-latin); font-weight: 600; color: var(--fg); }
+#p18 .nm b { grid-area: 1 / 1; font-weight: inherit; }
+#p18 .nm .a { opacity: 0; }
+#p18 .ec-s .air { color: var(--yel); }
+#p18 .ec-s .led { fill: none; color: var(--yel); }
+#p18 .ec-s .drum { transform-box: fill-box; transform-origin: center; color: var(--yel); }
+#p18.anim[data-s="10"] .nm .a { animation: p18n1 900ms var(--ez) 1300ms both; }
+#p18.anim[data-s="10"] .nm .b { animation: p18n2 900ms var(--ez) 1300ms both; }
+@keyframes p18n1 { 0%, 55% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -14px; } }
+@keyframes p18n2 { 0%, 50% { opacity: 0; translate: 0 14px; } 100% { opacity: 1; translate: 0 0; } }
+#p18.cur[data-s="10"] .e-ac .air { animation: p18air 2.4s ease-in-out infinite; }
+@keyframes p18air { 0%, 100% { opacity: .35; translate: 0 -3px; } 50% { opacity: 1; translate: 0 3px; } }
+#p18.cur[data-s="10"] .e-wm .drum { animation: p18spin 6s linear infinite; }
+#p18.anim.cur[data-s="10"] .e-wm .drum { animation: p18spin 1200ms var(--ez-io) 1700ms 1 both, p18spin 6s linear 2900ms infinite; }
+#p18.cur[data-s="10"] .e-pg .led { animation: p18led 2.4s ease infinite; }
+#p18.anim.cur[data-s="10"] .e-pg .led { animation: p18led 2.4s ease 2200ms infinite; }
+@keyframes p18led { 0%, 100% { fill: rgba(245, 196, 0, 0); } 20%, 60% { fill: var(--yel); } }
 #p18.back .l1-r, #p18.back .l1-i .draw, #p18.back .la-n, #p18.back .vp, #p18.back .vp .draw, #p18.back .l8 .ans, #p18.back .k4bar .k4-ok, #p18.back .k4bar .k4-loop, #p18.back .hs, #p18.back .s9r { transition-delay: 0s !important; }
 `,
     mount(root, api) {
