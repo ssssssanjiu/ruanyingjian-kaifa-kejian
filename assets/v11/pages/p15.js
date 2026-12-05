@@ -1,4 +1,7 @@
-/* P15 手机端延伸案例【手机延伸】黑底主题（ink，v12）。只用黑、纸白、黄；不用白卡，手机是深色机身 + 半透明纸白描边。
+/* P15 作业方向参考：手机端案例【作业参考】黑底主题（ink，v12）。
+   v21（用户 2026-12-05「11 应该是作业方向参考，写一下可参考案例，也可发散创意」）：标题改「作业方向参考：手机端案例」；
+      S0 两部手机上面加一句「作业可以参考这两个案例，也可以发散你自己的创意」（后半句刷黄线），手机 540→460、整排往下挪，标题下面留够空。
+   原注：只用黑、纸白、黄；不用白卡，手机是深色机身 + 半透明纸白描边。
    v16（用户：「这张图去掉」）：去掉了 S2 说一句（API + TTS），原 S3、S4 → S2、S3；4 个状态。
    v14（用户：「所有的产品都要按照数据层、交互层、前端层去分……手机桌宠和手机吉他也要按这个去拆」「图3和图4、图5去掉」）：
    去掉了 原 S1 右边的三条 + 待给（基于现成模板 / 生成动效动作 / 帮你完成一些事）、原 S2 接 API 的讲解、原 S4 火山引擎四步；5 个状态：
@@ -26,10 +29,10 @@
   /* ---------- 版面（画布 1600×900；页头 y 28–124，内容 y 160–860） ---------- */
   const PW = 280, PH = 568;          // 桌宠手机（竖）原大
   const GW = 900, GH = 462;          // 吉他手机（横）原大：屏幕 876×438，和录屏一样是 2:1
-  const ROW_H = 540, SLOT = 300, GAP = 140, ROW_Y = 450, TAG_Y = 778;  // S0 一排：两部手机放大、居中，名牌在下面
+  const ROW_H = 460, SLOT = 300, GAP = 140, ROW_Y = 512, TAG_Y = 796;   // v21 手机 540→460、往下挪：上面让给「作业可以参考……」一句  // S0 一排：两部手机放大、居中，名牌在下面
   const TILT = [-2.5, 2, -1.4, 2.2];
-  const DK_W = 210, DK_H = 52, DK_G = 24, DK_Y = 818;                  // S1–S3 底部案例签
-  const PET_AT = [null, { x: 236, y: 460 }, null, null];   // S1 桌宠在左，右边是分层图
+  const DK_W = 210, DK_H = 52, DK_G = 24, DK_Y = 836;                  // S1–S3 底部案例签
+  const PET_AT = [null, { x: 236, y: 460, k: .9 }, null, null];   // S1 桌宠在左，右边是分层图
   const GT_AT = [null, null, { x: 546, y: 460, k: 1 }, { x: 560, y: 470, k: .5, o: 0 }];   // S3 吉他淡出，换成分层图
   const NS = 4;
 
@@ -44,7 +47,7 @@
   const pad2 = (n) => String(n).padStart(2, '0');
   function posPhone(i, s) {
     if (s === 0) { const f = fit(i, ROW_H); return { x: cx0(i), y: ROW_Y, k: f.k, r: f.r + TILT[i % TILT.length], o: 1 }; }
-    if (i === big(s)) return i === iGt ? { r: 0, o: 1, ...GT_AT[s] } : { ...PET_AT[s], k: 1, r: 0, o: 1 };
+    if (i === big(s)) return i === iGt ? { r: 0, o: 1, ...GT_AT[s] } : { k: 1, ...PET_AT[s], r: 0, o: 1 };
     const f = fit(i, 40); return { x: dkL(i) + 28, y: DK_Y, k: f.k, r: f.r, o: 0 };   // 缩进自己那张签的编号块里
   }
   let posCSS = '';
@@ -101,7 +104,7 @@ ${ST4.map(([k, t, v], i) => { const y = 132 + i * 196; return `${SKI(PI[k], 30, 
       { sub: '按钮', html: PET_UI },
       { sub: '角色', html: `<img class="pt-dog" src="${IMG}pet_poster.jpg" width="480" height="954" alt="柯基披萨" draggable="false">` },
       { sub: '背景', html: `<img class="pt-bg" src="${IMG}pet_poster.jpg" width="480" height="954" alt="" draggable="false">` },
-      { cls: 'sk-dots', html: PET_IX },
+      { sub: '操作方式', cls: 'sk-dots', html: PET_IX },
       { sub: '状态', cls: 'sk-solid', html: PET_DA },
     ],
     fe: [0, 1, 2], ix: 3, da: 4, first: '先做', then: '再做',
@@ -123,7 +126,7 @@ ${GT_SONG.map(([n, c], i) => `<rect class="sk-ln2" x="${220 + i * 110}" y="350" 
     planes: [
       { sub: '和弦键', html: `<div class="gt-cr" style="left:0;width:432px;background-position:0 0"></div>` },
       { sub: '琴弦', html: `<div class="gt-cr" style="left:436px;width:588px;background-position:-436px 0"></div>` },
-      { cls: 'sk-dots', html: GT_IX },
+      { sub: '操作方式', cls: 'sk-dots', html: GT_IX },
       { sub: '和弦和谱', cls: 'sk-solid', html: GT_DA },
     ],
     fe: [0, 1], ix: 2, da: 3, first: '先做', then: '再做',
@@ -135,6 +138,8 @@ ${CASES.map((c, i) => `<div class="cs${c.key === 'pet' ? ' cs-pet' : c.key === '
 </div>
 <div class="nm-w" style="left:${cx0(i)}px;top:${TAG_Y}px"><span class="nm" data-in="0" style="--i:${i + 2}"><i>${pad2(i + 1)}</i>${c.name}</span></div>
 <${goOf(c) != null ? 'button type="button"' : 'div'} class="dk" data-c="${i}"${goOf(c) != null ? ` data-go="${goOf(c)}"` : ''} data-in="1" style="left:${dkL(i)}px;--i:${i + 3}"><i class="dk-n">${pad2(i + 1)}</i><span class="dk-t">${c.name}</span></${goOf(c) != null ? 'button' : 'div'}>`).join('')}
+
+<p class="p15-ref" data-in="0" data-out="1">作业可以参考这两个案例，<span class="p15-hl">也可以发散你自己的创意</span></p>
 
 ${PET_STK}
 
@@ -149,7 +154,7 @@ ${PET_STK}
 ${GT_STK}`;
 
   const css = `
-#p15 .pg-b { overflow: hidden; }
+#p15 .pg-b { overflow: hidden; bottom: calc(-1 * var(--lift, 0px)); }   /* v18：内容层往上提多少，裁切框就往下补多少，裁切边一直在画布底边，底部的两张签不被裁 */
 #p15 .en { font-family: var(--k-latin); }
 
 /* ---------- 案例手机：原大放好，中心对准 (0,0)，各状态用 translate/scale/rotate 摆位 ---------- */
@@ -174,6 +179,11 @@ ${GT_STK}`;
 #p15.cur[data-s="0"] .glw { animation: p15br 3.2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.6s); }
 #p15.cur[data-s="0"] .fz { animation: p15fz 2.8s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.4s); }
 
+/* S0 上面一句：作业方向参考（后半句黄线从左往右刷出来） */
+#p15 .p15-ref { position: absolute; left: 0; right: 0; top: 200px; margin: 0; text-align: center; font-size: 36px; line-height: 52px; font-weight: 600; -webkit-text-stroke: .012em currentColor; color: var(--fg); white-space: nowrap; }
+#p15 .p15-hl { position: relative; color: var(--yel); }
+#p15 .p15-hl::after { content: ''; position: absolute; left: -.04em; right: -.04em; bottom: -.12em; height: .14em; border-radius: 2px; background: var(--yel); transform-origin: 0 50%; scale: 0 1; transition: scale 520ms var(--ez-out); }
+#p15 .p15-ref.on .p15-hl::after { scale: 1 1; transition-delay: 700ms; }
 /* S0 名牌：黄色编号块 + 纸白名字，直接放在黑底上；离开 S0 往下退 */
 #p15 .nm-w { position: absolute; width: 0; height: 0; z-index: 5; transition: opacity 220ms linear, translate 420ms var(--ez-out); }
 #p15:not([data-s="0"]) .nm-w { opacity: 0; translate: 0 24px; pointer-events: none; }
@@ -182,6 +192,10 @@ ${GT_STK}`;
 
 /* S1–S3 底部案例签：细框；讲到哪个，哪个盖一层纸白（字换墨黑，编号块换成黑底黄字） */
 #p15 .dk { position: absolute; top: ${DK_Y - DK_H / 2}px; z-index: 5; width: ${DK_W}px; height: ${DK_H}px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 6px; border: 1.5px solid var(--line-2); border-radius: 12px; background: var(--blk); color: var(--fg); font: 600 24px/1 var(--k-cjk); white-space: nowrap; isolation: isolate; transition-duration: 360ms; transition-timing-function: var(--ez-out); transition-delay: calc(120ms + var(--i) * 70ms); }
+/* v18（用户：「图3、图4的按钮，底部对齐，稍微均匀一点」）：整页按步上下挪（v21 用户「标题和内容要有间距」：lift 改成 -40 / -20 / -40，内容往下放），两张签用 var(--lift) 补回来，每一步都停在同一个底部位置 */
+#p15 .dk.on { translate: 0 var(--lift, 0px); }
+#p15 .dk:not(.on) { translate: 0 calc(var(--lift, 0px) + 24px); }
+#p15 .dk { transition-property: opacity, translate, scale, rotate; transition-duration: 360ms, 560ms, 360ms, 360ms; transition-timing-function: var(--ez-out), var(--ez-io), var(--ez-out), var(--ez-out); transition-delay: calc(120ms + var(--i) * 70ms), 0s, 0s, 0s; }
 #p15 .dk::before { content: ''; position: absolute; inset: -1.5px; z-index: -1; border-radius: 12px; background: var(--paper); opacity: 0; transition: opacity 300ms; }
 #p15 .dk-t { transition: color 300ms; }
 #p15 .dk-n { flex: none; width: 36px; height: 36px; border-radius: 8px; background: var(--yel); color: var(--blk); display: grid; place-items: center; font: 700 20px/1 var(--k-mono); font-style: normal; transition: background-color 300ms, color 300ms; }
@@ -229,8 +243,8 @@ ${[1, 2, 3].map((s) => `#p15[data-s="${s}"] .dk[data-c="${big(s)}"] .dk-n`).join
 ${posCSS}`;
 
   Deck.page({
-    id: 'p15', mod: 2, short: '手机延伸', title: '手机端延伸案例', states: NS, lift: [0, 24, 90, 24], theme: 'ink',
-    steps: ['两个案例', '桌宠三层', '手机吉他', '吉他三层'],
+    id: 'p15', mod: 2, short: '作业参考', title: '作业方向参考：手机端案例', states: NS, lift: [0, -40, -20, -40], theme: 'ink',
+    steps: ['可参考案例', '桌宠三层', '手机吉他', '吉他三层'],
     html, css,
     mount(root, api) {
       const $ = (s) => root.querySelector(s);

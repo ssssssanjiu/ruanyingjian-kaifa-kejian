@@ -1,6 +1,7 @@
 /* P03 创作，不止这些（首页大包装）。
    S0 「还记得它们吗？」，五个图标一排浮上来（间隔 80ms）、之后轻轻浮动，名字的位置先只有一条短线。顶上一束很淡的舞台光（和 P02 同一束），光里浮尘往上飘。
       右下角首屏那只白色小机器人（home-bot.js）只从底边探出小半个头（190px、压暗一点，不抢图标）：先东张西望，再看着图标。自己会眨眼、偶尔走神，点它会挤眼。
+   S0–S1 问话下面、图标下面一颗小胶囊「课堂回顾小互动」（v20 用户要的入口）：点了新标签页打开老虎机（地址 = Deck.LUCKY_URL，和课件顶栏「课堂小互动」同一个）。
    S1 出名字：进 S1 先出第一个；点哪个图标出哪个；按下一步按顺序出下一个还没出的。五个都出了再按才进 S2。
       名字从下往上淡入，图标放大到 1.08 再回去；小机器人每出一个名字换个表情（惊讶 / 开心 / 挤眼轮着来），不蹦。
       （S1 里的这几下是页内拦下来的，不占引擎的状态号）
@@ -77,6 +78,7 @@
 <div class="h03-dust" data-in="0" data-out="2" aria-hidden="true">${dust}</div>
 <div class="h03-all">
   <p class="h03-q" data-in="0" data-out="2">还记得它们吗？</p>
+  <a class="h03-go" data-in="0" data-out="2" href="${(window.Deck && Deck.LUCKY_URL) || 'https://lucky-class-picker-m7q4.xiawa220.chatgpt.site/'}" target="_blank" rel="noopener" data-ix><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="15" height="14" rx="3"/><path d="M7.5 10v6M10.5 10v6M13.5 10v6"/><path d="M18 11h1.5a1.5 1.5 0 0 0 1.5-1.5V5"/><circle cx="21" cy="4" r="1.6" fill="currentColor"/></svg><span>课堂回顾小互动</span><i aria-hidden="true">→</i></a>
   <p class="h03-h fx-left" data-in="2">我们做出了</p>
   <div class="h03-row">${tiles}</div>
   <svg class="h03-ln" viewBox="0 0 1600 900" aria-hidden="true">${lines}</svg>
@@ -102,6 +104,14 @@ ${BOT}
 
 /* S0 问话 + 一排图标 */
 #p03 .h03-q { position: absolute; left: 0; right: 0; top: 262px; margin: 0; text-align: center; font-size: 48px; line-height: 1.2; font-weight: 600; -webkit-text-stroke: .015em currentColor; }
+/* S0–S1 小入口「课堂回顾小互动」：问话和图标下面一颗细框胶囊，点开新标签页打开老虎机（和课件顶栏「课堂小互动」同一个） */
+#p03 .h03-go { position: absolute; left: 800px; top: 690px; translate: -50% 0; display: inline-flex; align-items: center; gap: 10px; height: 50px; box-sizing: border-box; padding: 0 22px 0 18px; border: 1.5px solid var(--yel); border-radius: 25px; background: var(--blk); color: var(--yel); font-size: 22px; font-weight: 600; text-decoration: none; white-space: nowrap; transition-duration: 420ms; transition-delay: 520ms; transition-timing-function: var(--ez-out); }
+#p03 .h03-go:not(.on) { translate: -50% 16px; }
+#p03 .h03-go span { color: var(--fg); }
+#p03 .h03-go i { font-style: normal; transition: translate 200ms var(--ez-out); }
+#p03 .h03-go:hover { background: var(--yel); color: var(--blk); }
+#p03 .h03-go:hover span { color: var(--blk); }
+#p03 .h03-go:hover i { translate: 4px 0; }
 #p03 .h03-row { position: absolute; left: 130px; top: 380px; width: 1340px; height: 240px; transform-origin: 670px 0; transition: translate 620ms var(--ez-io), scale 620ms var(--ez-io); }
 #p03.s2 .h03-row { translate: 0 -200px; scale: .68; }
 #p03 .h03-t { position: absolute; top: 0; width: 150px; height: 150px; padding: 0; border: 2px solid var(--line-2); border-radius: 34px; background: #fff padding-box; overflow: hidden; cursor: pointer; transition-duration: 460ms; transition-timing-function: var(--ez-out); transition-delay: calc(var(--i) * 80ms); }

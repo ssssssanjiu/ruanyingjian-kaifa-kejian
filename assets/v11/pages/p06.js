@@ -39,7 +39,7 @@
   const glyph = (k) => `<span class="gl g${k}" data-at="${ACT[k]}:act" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40">${GLYPH[k]}</svg></span>`;
 
   Deck.page({
-    id: 'p06', mod: 1, short: '是什么', title: '是什么：拆开看这两个词', states: 5, lift: 35, chain: false, theme: 'ink',
+    id: 'p06', mod: 1, short: '是什么', title: '是什么：拆开看这两个词', states: 5, lift: -8, chain: false, theme: 'ink',
     steps: ['拆开看', 'Vibe', 'Coding', '编程', '摆烂式'],
     html: `
 ${[0, 1, 2].map((k) => `<i class="rb r${k + 1}" data-in="0" style="--i:${k}"></i>`).join('')}

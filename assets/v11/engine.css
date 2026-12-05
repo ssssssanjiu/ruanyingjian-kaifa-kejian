@@ -30,7 +30,7 @@ a { color: inherit; text-decoration: none; }
 .toc { width: var(--toc-w); flex: none; background: #0a0908; border-right: 1px solid var(--line); display: flex; flex-direction: column; transition: margin-left 260ms var(--ez); z-index: 5; }
 .shell.toc-off .toc { margin-left: calc(var(--toc-w) * -1); }
 .toc-h { padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
-.toc-home { font-size: 13px; color: var(--fg-2); }
+.toc-home { display: inline-block; font-size: 20px; line-height: 1; color: var(--fg-2); text-decoration: none; }
 .toc-home:hover { color: var(--gold); }
 .toc-title { font-size: 18px; font-weight: 600; margin-top: 8px; }
 .toc-list { flex: 1; overflow-y: auto; padding: 8px 0 24px; scrollbar-width: thin; }
@@ -41,7 +41,7 @@ a { color: inherit; text-decoration: none; }
 .toc-i:hover { color: var(--fg); background: rgba(255, 255, 255, .03); }
 .toc-i.cur { color: var(--gold); border-left-color: var(--gold); background: var(--gold-dim); }
 .toc-i.cur b { color: var(--gold); }
-.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .bar { height: 46px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--line); background: #080706; z-index: 4; }
 .bar .b { flex: none; white-space: nowrap; height: 30px; padding: 0 12px; border-radius: 6px; font-size: 13px; color: var(--fg-2); border: 1px solid var(--line-2); }
 .bar .b:hover { color: var(--fg); border-color: var(--fg-2); }
@@ -50,6 +50,14 @@ a { color: inherit; text-decoration: none; }
 .tab:hover { color: var(--fg); }
 .tab.cur { color: #111; background: var(--gold); font-weight: 600; }
 .bar .sp { flex: 1; }
+/* 课堂小互动入口（原幸运点名，全屏左边）：开着时黄底，和当前模块标签一个样子 */
+.bar .b-lucky.on { color: #111; background: var(--gold); border-color: var(--gold); font-weight: 600; }
+/* 课堂小互动面板：盖住顶栏下面的舞台，顶栏留着（按钮在那儿收起） */
+.lucky { position: absolute; left: 0; right: 0; top: 46px; bottom: 0; z-index: 6; background: var(--blk); opacity: 0; visibility: hidden; transition: opacity 200ms, visibility 0s 200ms; }
+.lucky.on { opacity: 1; visibility: visible; transition: opacity 200ms; }
+.lucky iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+.lucky-wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--mute); }
+.lucky.ready .lucky-wait { display: none; }
 .count { flex: none; white-space: nowrap; font-family: var(--k-latin); font-size: 13px; color: var(--mute); min-width: 150px; text-align: right; }
 /* 窗口窄的时候：模块标签只留「模块一 / 二 / 三」，不折行 */
 @media (max-width: 900px) { .tab .tn { display: none; } .count { min-width: 0; } }
@@ -72,7 +80,8 @@ a { color: inherit; text-decoration: none; }
 .pg [data-out].off { transition-delay: 0s; }
 .pg-b { position: absolute; inset: 0; }
 /* 整页内容往上提（Deck.page 的 lift，v12）：只挪内容层，页头不动；换步时滑过去。贴底的整块面板在页里自己用 var(--lift) 补回来 */
-.pg.lifted > .pg-b { translate: 0 calc(-1 * var(--lift, 0px)); transition: translate 560ms var(--ez-io), opacity var(--t-rise) var(--ez); }
+/* fit（v21）：内容层按步缩一点，绕 (800, 520)；和 lift 一起滑过去 */
+.pg.lifted > .pg-b { translate: 0 calc(-1 * var(--lift, 0px)); scale: var(--fit, 1); transform-origin: 800px 520px; transition: translate 560ms var(--ez-io), scale 560ms var(--ez-io), opacity var(--t-rise) var(--ez); }
 
 /* ---------- 页面主题：dark（默认，黑底金字）/ paper（纸白黑字）/ yellow（品牌黄黑字）。Deck.page({ theme: 'paper' }) ---------- */
 .pg.t-dark { background: var(--bg); }

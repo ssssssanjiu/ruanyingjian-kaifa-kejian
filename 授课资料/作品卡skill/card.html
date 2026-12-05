@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品卡</title>
+<!-- 作品卡模板（《软硬件开发》课）。AI 助手只改下面 card-data 里的 name 和 idea 两个值；别的不用动。
+     左边是卡片（就是导出的图，缩小显示），右边可以直接改字，点「存成图片」下载 1080×1440 的 PNG。不联网、不保存任何内容。 -->
+<script id="card-data" type="application/json">
+{
+  "name": "键盘试音盒",
+  "idea": "想做一个打开就能弹的钢琴。先把声音做对，每个键的音色要像真钢琴；再定弹奏方式，点鼠标、按键盘都能弹；最后改样子，黑白键分开，挑一个喜欢的风格。"
+}
+</script>
+<style>
+  :root { --blk: #0B0B0D; --fg: #F4F2EC; --fg2: rgba(244, 242, 236, .72); --mute: #8E8B83; --line: rgba(244, 242, 236, .24); --yel: #F5C400; --panel: #17171A; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--blk); color: var(--fg); font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; }
+  main { min-height: 100vh; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 56px; padding: 48px 32px; }
+  canvas { width: 450px; height: 600px; border-radius: 24px; box-shadow: 0 0 0 1.5px var(--line), 0 30px 80px rgba(0, 0, 0, .5); }
+  .side { width: 420px; display: flex; flex-direction: column; gap: 18px; }
+  h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.3; font-weight: 600; }
+  label { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; font-weight: 600; color: var(--fg2); }
+  label em { font-style: normal; font-weight: 400; font-size: 15px; color: var(--mute); }
+  label em.over { color: var(--yel); }
+  input, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--fg); font: inherit; font-size: 20px; line-height: 1.55; outline: none; }
+  textarea { min-height: 220px; resize: vertical; }
+  input:focus, textarea:focus { border-color: var(--yel); box-shadow: 0 0 0 4px rgba(245, 196, 0, .16); }
+  button { height: 56px; border: 0; border-radius: 14px; background: var(--yel); color: var(--blk); font: inherit; font-size: 22px; font-weight: 600; cursor: pointer; }
+  button:hover { box-shadow: 0 0 24px rgba(245, 196, 0, .35); }
+  .tip { margin: 0; font-size: 15px; line-height: 1.6; color: var(--mute); }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="card" width="1080" height="1440" aria-label="作品卡预览"></canvas>
+  <div class="side">
+    <h1>作品卡</h1>
+    <label for="name">作品名<em id="nc"></em></label>
+    <input id="name" maxlength="20" autocomplete="off" spellcheck="false">
+    <label for="idea">创作思路（一段话）<em id="ic"></em></label>
+    <textarea id="idea" spellcheck="false"></textarea>
+    <button type="button" id="save">存成图片</button>
+    <p class="tip">作品卡上不放链接：作品链接交作业时另外贴。改右边的字，左边的卡会跟着变。</p>
+  </div>
+</main>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('card-data').textContent);
+  const CJK = '"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif';
+  const C = { blk: '#0B0B0D', fg: '#F4F2EC', fg2: 'rgba(244,242,236,.8)', mute: '#8E8B83', ph: 'rgba(244,242,236,.28)', cut: 'rgba(244,242,236,.22)', yel: '#F5C400' };
+  const NAME_MAX = 12, IDEA_MAX = 140;
+  const K = 2.4, X0 = 34, X1 = 416, Y1 = 566, CW = X1 - X0;   // 画布按 450×600 的卡来画，×2.4 = 1080×1440
+  const cv = document.getElementById('card'), g = cv.getContext('2d');
+  const $name = document.getElementById('name'), $idea = document.getElementById('idea');
+  const NO_START = /[，。、；：！？）」』》,.;:!?)\]…%]/;
+
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const text = (t, x, y, font, color) => { g.font = font; g.fillStyle = color; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, x, y); };
+  const spaced = (on) => { if ('letterSpacing' in g) g.letterSpacing = on ? '2.8px' : '0px'; };
+  // 中文按字断行：标点不放行首（挂到上一行末尾）；英文单词尽量不拆
+  function wrap(t, font, maxW) {
+    g.font = font;
+    const out = []; let cur = '';
+    const tokens = t.match(/[A-Za-z0-9.+\-_/]+|\s+|[\s\S]/gu) || [];
+    for (const tk of tokens) {
+      if (/^\s+$/.test(tk) && !cur) continue;
+      if (g.measureText(cur + tk).width <= maxW || !cur || NO_START.test(tk)) { cur += tk; continue; }
+      out.push(cur.trimEnd()); cur = /^\s+$/.test(tk) ? '' : tk;
+    }
+    if (cur) out.push(cur.trimEnd());
+    return out;
+  }
+  function draw(d) {
+    g.setTransform(K, 0, 0, K, 0, 0);
+    g.fillStyle = C.blk; g.fillRect(0, 0, 450, 600);
+    rr(12, 12, 426, 576, 16); g.lineWidth = 2; g.strokeStyle = C.yel; g.stroke();   // 黄色内框
+    spaced(true); text('作品卡', X0, 51, `400 20px ${CJK}`, C.mute); spaced(false);
+    // 作品名：一行放得下用 52px，放不下用 40px，最多两行
+    const name = d.name.trim() || '作品名';
+    let np = 52, nl = [name];
+    g.font = `700 52px ${CJK}`;
+    if (g.measureText(name).width > CW) { np = 40; nl = wrap(name, `700 40px ${CJK}`, CW).slice(0, 2); }
+    let y = 94;
+    nl.forEach((l) => { text(l, X0, y + np * .58, `700 ${np}px ${CJK}`, d.name.trim() ? C.fg : C.ph); y += np * 1.15; });
+    y += 26;
+    g.save(); g.setLineDash([6, 6]); g.strokeStyle = C.cut; g.lineWidth = 2; g.beginPath(); g.moveTo(0, y); g.lineTo(450, y); g.stroke(); g.restore();
+    y += 22;
+    spaced(true); text('创作思路', X0, y + 14, `400 20px ${CJK}`, C.mute); spaced(false);
+    y += 28 + 12;
+    const idea = d.idea.trim().replace(/\s*\n+\s*/g, '');
+    const lines = idea ? wrap(idea, `400 27px ${CJK}`, CW) : ['用一段话写：想做什么、怎么做出来、最满意哪里'];
+    const lh = 27 * 1.6, fit = Math.floor((Y1 - y) / lh);
+    lines.slice(0, fit).forEach((l, i) => {
+      const last = i === fit - 1 && lines.length > fit;
+      text(last ? l.slice(0, -1) + '…' : l, X0, y + lh / 2, `400 27px ${CJK}`, idea ? C.fg2 : C.ph); y += lh;
+    });
+    return lines.length > fit;
+  }
+  const count = (el, v, max) => { const n = Array.from(v.trim()).length; el.textContent = n > max ? `${n} 字，字太多了，最多 ${max}` : `${n} / ${max}`; el.classList.toggle('over', n > max); };
+  function render() {
+    const d = { name: $name.value, idea: $idea.value };
+    const over = draw(d);
+    count(document.getElementById('nc'), d.name, NAME_MAX);
+    count(document.getElementById('ic'), d.idea, IDEA_MAX);
+    if (over) document.getElementById('ic').textContent += '（卡上放不下了）';
+  }
+  $name.value = DATA.name || ''; $idea.value = DATA.idea || '';
+  $name.addEventListener('input', render); $idea.addEventListener('input', render);
+  render();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+  document.getElementById('save').addEventListener('click', () => {
+    render();
+    cv.toBlob((b) => {
+      if (!b) return;
+      const u = URL.createObjectURL(b), a = document.createElement('a');
+      a.href = u; a.download = `作品卡-${($name.value.trim() || '作品').replace(/[\\/:*?"<>|]/g, '')}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 4000);
+    }, 'image/png');
+  });
+})();
+</script>
+</body>
+</html>

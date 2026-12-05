@@ -55,7 +55,7 @@
 </div>`).join('');
 
   Deck.page({
-    id: 'p09', mod: 2, short: '分类', title: '分类', states: 5, lift: 45, theme: 'ink',
+    id: 'p09', mod: 2, short: '分类', title: '分类', states: 5, lift: -4, theme: 'ink',
     steps: ['移动端', '桌面', 'Web', '嵌入式', '服务端'],
     html: `
 <p class="t9-def" data-in="3" data-out="4"><b>嵌入式</b>藏在设备里、专门干一件事的小电脑</p>

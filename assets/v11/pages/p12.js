@@ -11,18 +11,23 @@
       轨道是纸白线，走过的一段换成黄线，黄线上一道光一直往前流；当前一步的节点是黄的，外面一圈黄光往外扩；走完的节点纸白底墨黑字
       打开的那一步：深色面板（细线框）从节点下面长出来，节拍逐个出；下面一个黄色「避坑」章 + 一句话，直接排在黑底上
    S5 弹窗（深色面板）：Codex 最后交给你什么（HTML 网页 / Mac App，两个窗口都画成深色）
-   S6 打开 04 存好、上线（「存档」「放上 GitHub」「用 Vercel 或 GitHub Pages 发布」三块能点，黄框）
+   S6 打开 04 存好、上线（「存档」「放上 GitHub」「用 Vercel 或腾讯云发布」三块能点，黄框）
    S7–S9 专题弹窗（右上角 存档 → 上云 → 上线）：S7 Git 是什么｜S8 GitHub 是什么｜
-      S9 上线和部署（GitHub + Vercel；Vercel 下面一句「或 GitHub Pages」，不另编步骤）
+      S9 上线和部署（GitHub + Vercel；Vercel 下面一句「或腾讯云」，不另编步骤）
    v16（用户：「大冰老师的 github 也去掉，我们团队的 github 也去掉」）：去掉了原 S9–S11（大冰主页、仓库、团队 GitHub），原 S12、S13 → S9、S10
    S10 回到四步线（整条线上移），04 后面出「一个网址」，黄线伸出页面；网址往下落出试音盒 1.0 的浏览器窗（这一屏的主卡），
       左边一句：在 1.0 上加功能，下一页就是 2.0
    线上两步之间放「交出去的东西」：想法 → 能跑的试音盒 → 改好的试音盒 → 一个网址；点两个试音盒能放大弹。
    Esc：放大的试音盒先关；S5 回 S4；S7–S9 回 S10。
    复杂的进场动画挂在 #p12.go[data-s="N"] 下，只在往前走进这个状态时播；倒回、直接打开都是终点画面。循环的光只在本页是当前页时跑。
+   v18（用户：「四步法的逻辑…串联的不明确，比如说出你要什么：数据层要音色，交互层要弹奏方式」）：层的那几行不再单独排一行，
+      而是从对应的那一拍下面挂出来（一根竖线 + 拐角）：01 挂在「说出你要什么」下面（数据层 · 音色、交互层 · 弹奏方式），右边黄括线 +「先做：声音要对」；
+      03 挂在「说感受」下面（前端层 · 样子），右边括线 +「再做：好看」——和 S1 拆三层里的「先做 / 再做」对上
+   v17：试音盒窗口标题栏右边加「新标签页打开」，点了在新标签页打开线上版钢琴（PIANO_URL，用户给的）；放大的试音盒上也有
  */
 (() => {
   const SHOT = 'assets/v11/img/shots/piano_v1.jpg', ICON = 'assets/v11/img/p12/app_icon.png';
+  const PIANO_URL = 'https://vibecoding-piano.xiawa220.chatgpt.site/';   // 线上版钢琴（用户给的）
 
   /* ---------- 线描图标（24 格，描边 2，圆头圆角） ---------- */
   const SW = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
@@ -52,6 +57,7 @@
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     doc: '<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/>',
     arr: '<path d="M4 12h15"/><path d="M14 7l5 5-5 5"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   };
   const g = (k, s = 24, cls = '') => `<svg class="ic ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" ${SW} aria-hidden="true">${G[k]}</svg>`;
   const TICK = '<svg class="ok-ic" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#F5C400"/><path d="M19 33l9 9 17-19" fill="none" stroke="#0B0B0D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -108,14 +114,14 @@ ${PZ_MAP.map(([k, n], i) => `<rect class="sk-ln2 sk-fill" x="${84 + i * 124}" y=
       { sub: '按钮', html: PZ_UI },
       { sub: '琴键', html: `<img class="pz-k" src="${PZ}piano_keys.jpg" width="968" height="248" alt="琴键" draggable="false">` },
       { sub: '琴身', html: `<img class="pz-c" src="${PZ}piano_cabinet.jpg" width="1024" height="683" alt="琴身" draggable="false"><i class="pz-slot"></i>` },
-      { cls: 'sk-dots', html: PZ_IX },
+      { sub: '弹奏方式', cls: 'sk-dots', html: PZ_IX },   // v18：交互层也有小名字；和 S2「想清楚」里的「交互层 · 弹奏方式」同一个词
       { sub: '音色', cls: 'sk-solid', html: PZ_DA },
     ],
     fe: [0, 1, 2], ix: 3, da: 4, first: '先做：声音要对', then: '再做：好看',
   }) : '';
 
   /* ---------- S0：试音盒铺满，能弹；S1 起收起来，点线上的两个试音盒可以再放大 ---------- */
-  const H_PV = `<i class="pv-gl" aria-hidden="true"></i><div class="pv" data-ix><div class="pv-bar"><i></i><i></i><i></i></div><iframe class="pv-if" data-src="assets/cases/piano.html" title="键盘试音盒 1.0" allow="autoplay"></iframe></div>
+  const H_PV = `<i class="pv-gl" aria-hidden="true"></i><div class="pv" data-ix><div class="pv-bar"><i></i><i></i><i></i><a class="pv-ext" href="${PIANO_URL}" target="_blank" rel="noopener" title="在新标签页里弹">${g('ext', 18)}<span>新标签页打开</span></a></div><iframe class="pv-if" data-src="assets/cases/piano.html" title="键盘试音盒 1.0" allow="autoplay"></iframe></div>
 <div class="cap0" data-out="1"><p class="c0-k"><span>键盘试音盒<i class="ul"></i></span></p><p class="c0-l">一个钢琴桌面工具</p><p class="c0-l">点鼠标、按键盘都能弹</p><div class="c0-ic"><span>${g('mouse', 28)}</span><span>${g('kbd', 30)}</span></div></div>
 ${H_STK}
 <div class="zm-bd" data-ix title="点一下关闭"></div><button class="zm-x" title="关闭（Esc）">${g('x', 24)}</button>`;
@@ -124,12 +130,12 @@ ${H_STK}
   const Y = 400, X0 = 160, XL = 1640;
   const NX = [160, 520, 880, 1240], TX = [340, 700, 1060, 1420];
   const ACT = ['2-2', '3-3', '4-5', '6-9'], DONE = [3, 4, 6, 10], TO = [2, 3, 4, 6];
-  // 发布那一格：用 Vercel 或 GitHub Pages 发布（两个小胶囊，两种都行）
-  const PUB = '<span>用</span><i class="alt">Vercel</i><span class="or">或</span><i class="alt">GitHub Pages</i><span>发布</span>';
+  // 发布那一格：用 Vercel 或腾讯云发布（两个小胶囊，两种都行）
+  const PUB = '<span>用</span><i class="alt">Vercel</i><span class="or">或</span><i class="alt">腾讯云</i><span>发布</span>';
   const STEPS = [
-    { n: '01', t: '想清楚', bt: [['chat', '说出你要什么'], ['ask', '让 AI 反问你']], l: 72, ly: [['da', '音色', '像真钢琴'], ['ix', '弹奏方式', '点鼠标、按键盘']], bk: '<b>一次别要太多：</b>第一个项目不超过 3 个功能' },
+    { n: '01', t: '想清楚', bt: [['chat', '说出你要什么'], ['ask', '让 AI 反问你']], l: 72, ly: [['da', '音色', '像真钢琴'], ['ix', '弹奏方式', '点鼠标、按键盘']], lyAt: 0, tag: ['ty', '先做：声音要对'], bkY: 738, bk: '<b>一次别要太多：</b>第一个项目不超过 3 个功能' },
     { n: '02', t: '做出来', bt: [['cards', '让 AI 给两三个方案'], ['play', '挑一个马上跑']], l: 150, bk: '<b>AI 会写错，正常：</b>改两三轮是常态' },
-    { n: '03', t: '改到满意', bt: [['eye', '看效果'], ['chat', '说感受'], ['loop', '再看']], l: 360, op: 5, ly: [['fe', '样子', '黑白键分开，再挑风格']], bk: '<b>别死磕一个问题：</b>同一处改 5 次还不对，<br>就把上下文复制到新对话里，重新说' },
+    { n: '03', t: '改到满意', bt: [['eye', '看效果'], ['chat', '说感受'], ['loop', '再看']], l: 360, op: 5, ly: [['fe', '样子', '黑白键分开，再挑风格']], lyAt: 1, tag: ['to', '再做：好看'], bkY: 704, bk: '<b>别死磕一个问题：</b>同一处改 5 次还不对，<br>就把上下文复制到新对话里，重新说' },
     { n: '04', t: '存好、上线', bt: [['save', '存档', 7], ['cloud', '放上 GitHub', 8], ['globe', PUB, 9]], l: 400, bk: '<b>存档、上云、上线，</b>三个词要分清' },
   ];
   const TOK = [{ t: '想法', ic: 'bulb', at: 3 }, { t: '能跑的试音盒', ic: 'play', at: 4, pv: 1 }, { t: '改好的试音盒', ic: 'okc', at: 6, pv: 1 }, { t: '一个网址', ic: 'link', at: 10 }];
@@ -138,14 +144,21 @@ ${H_STK}
   const beat = ([ic, t, go], j) => go
     ? `<button class="bt lk" data-go="${go}" style="--j:${j}" title="点开讲">${g(ic, 30)}${lab(t)}</button>`
     : `<span class="bt" style="--j:${j}">${g(ic, 30)}${lab(t)}</span>`;
+  // 01、03 面板里层的那几行：从第 lyAt 拍下面挂出来（--ind = 那一拍离面板左边多远，mount 里按真实排版再量一次），右边括线 + 先做 / 再做
+  const lyTree = (s) => {
+    const j0 = s.bt.length + (s.op ? 1.5 : 0);
+    return `<div class="cd-ly" data-lyat="${s.lyAt}" style="--ind:${s.lyAt ? 216 : 0}px"><div class="ly-rs"><i class="ly-tr" style="--j:${j0}"></i>` +
+      s.ly.map(([lk, t, d], j) => `<span class="ly" style="--j:${j0 + .4 + j * .6}">${window.STK ? STK.icon(lk, 28) : ''}<em>${STK.NAME[lk]} ·</em>${t}：${d}</span>`).join('') +
+      `</div><i class="ly-bk" style="--j:${j0 + .4 + s.ly.length * .6}"></i><span class="ly-tg ${s.tag[0]}" style="--j:${j0 + .6 + s.ly.length * .6}">${s.tag[1]}</span></div>`;
+  };
   const H_CHAIN = `<div class="chn">
 <svg class="ch-sv" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true"><path class="ch-base fx-fade" data-in="2" d="M${X0} ${Y}H${NX[3]}"/><path class="ch-pr" pathLength="1" d="M${X0} ${Y}H${XL}"/><path class="ch-hd fx-fade" data-in="10" d="M1541 ${Y - 14}l15 14-15 14"/></svg>
 <i class="flow" aria-hidden="true"></i>
 ${STEPS.map((s, k) => `<p class="nt fx-fade" data-in="2" data-at="${ACT[k]}:act" style="left:${NX[k]}px;--i:${k + 1}"><span>${s.t}<i class="ul"></i></span></p>
 <button class="nd fx-pop" data-in="2" data-at="${ACT[k]}:act ${DONE[k]}:dn" data-to="${TO[k]}" style="left:${NX[k]}px;--i:${k + 1}" title="打开这一步"><span class="nd-in"><i class="d0"></i><i class="d1"></i><i class="d2"></i><b>${s.n}</b></span></button>`).join('\n')}
 ${TOK.map((t, k) => `<${t.pv ? 'button' : 'span'} class="tk${t.pv ? ' tk-pv' : ''}" data-in="${t.at}" style="left:${TX[k]}px;--dx:${TX[k] - NX[k]}px"${t.pv ? ' title="放大，弹一弹"' : ''}>${g(t.ic, 25)}<span>${t.t}</span></${t.pv ? 'button' : 'span'}>`).join('\n')}
-${STEPS.map((s, k) => `<div class="cd" data-at="${ACT[k]}:open" style="left:${s.l}px;--nx:${NX[k] - s.l}px"><i class="cd-ln"></i><div class="cd-r"><div class="bts">${s.bt.map((b, j) => (j ? ARW(j) : '') + beat(b, j)).join('')}</div>${s.op ? `<i class="cd-sep" style="--j:3"></i><button class="opn" data-go="${s.op}" style="--j:3.5" title="点开看">${g('code', 26)}<span>HTML / Mac App</span>${g('expand', 20, 'ex')}</button>` : ''}</div>${s.ly ? `<div class="cd-ly">${s.ly.map(([lk, t, d], j) => `<span class="ly" style="--j:${s.bt.length + (s.op ? 1.5 : 0) + j * .6}">${window.STK ? STK.icon(lk, 28) : ''}<em>${STK.NAME[lk]} ·</em>${t}：${d}</span>`).join('')}</div>` : ''}</div>
-<p class="bk" data-at="${ACT[k]}:open" style="left:${s.l + 26}px${s.ly ? ';top:716px' : ''}"><em>避坑</em><span>${s.bk}</span></p>`).join('\n')}
+${STEPS.map((s, k) => `<div class="cd" data-at="${ACT[k]}:open" style="left:${s.l}px;--nx:${NX[k] - s.l}px"><i class="cd-ln"></i><div class="cd-r"><div class="bts">${s.bt.map((b, j) => (j ? ARW(j) : '') + beat(b, j)).join('')}</div>${s.op ? `<i class="cd-sep" style="--j:3"></i><button class="opn" data-go="${s.op}" style="--j:3.5" title="点开看">${g('code', 26)}<span>HTML / Mac App</span>${g('expand', 20, 'ex')}</button>` : ''}</div>${s.ly ? lyTree(s) : ''}</div>
+<p class="bk" data-at="${ACT[k]}:open" style="left:${s.l + 26}px${s.bkY ? `;top:${s.bkY}px` : ''}"><em>避坑</em><span>${s.bk}</span></p>`).join('\n')}
 </div>
 <p class="end-t" data-in="10">在 1.0 上加功能，<br>下一页就是 <span class="v2">2.0</span></p>
 <i class="fin-st" data-in="10" aria-hidden="true"></i>
@@ -189,7 +202,7 @@ ${[['1', '只有白键', 200], ['2', '加了黑键', 450], ['3', '加了录音�
 <span class="fly f7a">${FOLDER}</span><span class="fly f7b">${FOLDER}</span>
 </div>`;
 
-  /* ---------- S11：上线和部署：本地文件 → 推到 GitHub → Vercel 自动发布（或 GitHub Pages）→ 得到一个网址 → 朋友的手机点开 ---------- */
+  /* ---------- S11：上线和部署：本地文件 → 推到 GitHub → Vercel 自动发布（或腾讯云）→ 得到一个网址 → 朋友的手机点开 ---------- */
   const DX = [196, 494, 792, 1090, 1388];
   const H_DEP = `<div class="scr sdp" data-at="9:show">
 <h2 class="st">上线和部署</h2>
@@ -201,7 +214,7 @@ ${[['1', '只有白键', 200], ['2', '加了黑键', 450], ['3', '加了录音�
 <div class="dp dpd"><div class="url">${g('lock', 22)}<i></i><i></i></div></div>
 <div class="dp dpe"><div class="phn"><div class="phn-s"><img src="${SHOT}" alt=""><i class="hb"></i><i class="tap"></i></div></div><span class="okst">${TICK}</span></div>
 ${['本地文件', '推到 GitHub', 'Vercel 自动发布', '得到一个网址', '朋友的手机点开'].map((t, k) => `<p class="dl dl${k}" style="left:${DX[k]}px;--k:${k}">${t}</p>`).join('')}
-<p class="dl-n" style="left:${DX[2]}px">或 GitHub Pages</p>
+<p class="dl-n" style="left:${DX[2]}px">或腾讯云</p>
 <span class="fly f11">${FOLDER}</span>
 </div>`;
 
@@ -237,7 +250,9 @@ ${H_GIT}${H_HUB}${H_DEP}
 #p12 .pv { position: absolute; left: 72px; top: 172px; width: 960px; height: 676px; z-index: 2; border-radius: 18px; overflow: hidden; background: var(--panel); box-shadow: 0 0 0 1.5px var(--line-2), 0 30px 80px rgba(0, 0, 0, .5); transform-origin: 0 0; transition: opacity 340ms linear, translate 600ms var(--ez-out), scale 600ms var(--ez-out); }
 #p12 .pv-bar { height: 36px; display: flex; align-items: center; gap: 9px; padding: 0 16px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
 #p12 .pv-bar i { width: 12px; height: 12px; border-radius: 50%; background: rgba(244, 242, 236, .28); }
-#p12 .pv-bar i:last-child { background: var(--yel); }
+#p12 .pv-bar i:nth-of-type(3) { background: var(--yel); }
+#p12 .pv-ext { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 13px; border-radius: 8px; font-size: 17px; font-weight: 600; line-height: 1; color: var(--yel); border: 1.5px solid rgba(245, 196, 0, .55); text-decoration: none; transition: color 160ms, background 160ms, border-color 160ms; }
+#p12 .pv-ext:hover { color: #111; background: var(--yel); border-color: var(--yel); }
 #p12 .pv-if { display: block; width: 960px; height: 640px; border: 0; background: #0d0b0a; }
 #p12.s2 .pv { opacity: 0; translate: 0 60px; scale: .94; pointer-events: none; }
 #p12.zoom .pv { opacity: 1; translate: 128px -145px; scale: 1.25; pointer-events: auto; z-index: 7; }
@@ -328,17 +343,24 @@ ${H_GIT}${H_HUB}${H_DEP}
 #p12 .bt .alt { display: inline-flex; align-items: center; height: 44px; padding: 0 12px; border: 1.5px solid var(--line-2); border-radius: 10px; font: 600 28px/1 var(--k-latin); font-style: normal; color: var(--fg); }
 #p12 .bt .or { font-size: 28px; color: var(--fg-2); }
 #p12 .ba, #p12 .ba svg { display: block; color: var(--fg-2); }
-#p12 .cd .bt, #p12 .cd .ba, #p12 .cd .opn, #p12 .cd-sep, #p12 .cd .ly { opacity: 0; translate: 0 14px; transition: opacity 140ms linear, translate 200ms var(--ez-out); }
-#p12 .cd.open .bt, #p12 .cd.open .ba, #p12 .cd.open .opn, #p12 .cd.open .cd-sep, #p12 .cd.open .ly { opacity: 1; translate: 0 0; transition: opacity 260ms linear, translate 440ms var(--ez-out); transition-delay: calc(860ms + var(--j) * 150ms); }
+#p12 .cd .bt, #p12 .cd .ba, #p12 .cd .opn, #p12 .cd-sep, #p12 .cd .ly, #p12 .ly-tr, #p12 .ly-bk, #p12 .ly-tg { opacity: 0; translate: 0 14px; transition: opacity 140ms linear, translate 200ms var(--ez-out); }
+#p12 .cd.open .bt, #p12 .cd.open .ba, #p12 .cd.open .opn, #p12 .cd.open .cd-sep, #p12 .cd.open .ly, #p12 .cd.open .ly-tr, #p12 .cd.open .ly-bk, #p12 .cd.open .ly-tg { opacity: 1; translate: 0 0; transition: opacity 260ms linear, translate 440ms var(--ez-out); transition-delay: calc(860ms + var(--j) * 150ms); }
 #p12 .bt.lk { border-color: var(--yel); padding: 0 18px 0 14px; cursor: pointer; }
 #p12 .bt.lk:hover, #p12 .opn:hover { background: rgba(245, 196, 0, .12); }
 #p12 .bt.lk::after, #p12 .opn::after { content: ''; position: absolute; inset: -8px; border-radius: 20px; border: 2px solid var(--yel); opacity: 0; pointer-events: none; }
 #p12.cur[data-s="6"] .bt.lk::after { animation: p12ping 2s var(--ez-out) infinite; animation-delay: calc(1900ms + var(--j) * 300ms); }
 #p12.cur[data-s="4"] .opn::after { animation: p12ping 2s var(--ez-out) 1.9s infinite; }
-/* 01、03 面板下面一行：这一步要说清楚的是哪一层 */
+/* 01、03 面板：这一步要说清楚的是哪几层，从对应的那一拍下面挂出来（竖线 + 拐角），右边括线 + 先做 / 再做 */
 #p12 .cd-r { display: flex; align-items: center; gap: 12px; }
-#p12 .cd-ly { display: flex; align-items: center; gap: 44px; margin-top: 20px; padding: 20px 12px 0; border-top: 1px solid var(--line-2); }
-#p12 .ly { display: inline-flex; align-items: center; gap: 10px; font: 600 28px/1 var(--k-cjk); color: var(--fg); white-space: nowrap; }
+#p12 .cd-ly { display: flex; align-items: center; gap: 0; margin-top: 4px; padding: 14px 12px 0 calc(var(--ind) + 70px); }
+#p12 .ly-rs { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+#p12 .ly-tr { position: absolute; left: -42px; top: -20px; bottom: 18px; width: 2px; border-radius: 1px; background: var(--fg-2); translate: none !important; }
+#p12 .ly { position: relative; height: 36px; display: inline-flex; align-items: center; gap: 10px; font: 600 28px/1 var(--k-cjk); color: var(--fg); white-space: nowrap; }
+#p12 .ly::before { content: ''; position: absolute; left: -42px; top: 50%; width: 30px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--fg-2); }
+#p12 .ly-bk { align-self: stretch; flex: none; width: 14px; margin: 4px 0 4px 26px; border: 2.5px solid var(--yel); border-left: 0; border-radius: 0 6px 6px 0; translate: none !important; }
+#p12 .ly-tg { flex: none; display: inline-flex; align-items: center; height: 40px; margin-left: 14px; padding: 0 14px; border-radius: 10px; font: 600 22px/1 var(--k-cjk); white-space: nowrap; }
+#p12 .ly-tg.ty { background: var(--yel); color: var(--blk); }
+#p12 .ly-tg.to { border: 2px solid var(--fg-2); color: var(--fg); }
 #p12 .ly .stk-li { flex: none; color: var(--yel); }
 #p12 .ly em { font-style: normal; font-weight: 500; font-size: 24px; color: var(--fg-2); margin-right: 2px; }
 #p12 .cd-sep { width: 1px; height: 64px; flex: none; margin: 0 6px; background: var(--line-2); }
@@ -624,13 +646,19 @@ ${H_GIT}${H_HUB}${H_DEP}
 `;
 
   Deck.page({
-    id: 'p12', mod: 2, short: '四步法', title: '四步法：键盘试音盒 1.0', states: 11, lift: [0, 0, 35, 35, 35, 0, 35, 0, 0, 0, 0], theme: 'ink',
+    id: 'p12', mod: 2, short: '四步法', title: '四步法：键盘试音盒 1.0', states: 11, lift: [0, 0, 35, 35, 35, 0, 35, 0, 0, 0, 0], fit: [.9, .88, 1, 1, 1, .86, 1, .86, .86, .86, .94], theme: 'ink',
     steps: ['试音盒', '拆三层', '想清楚', '做出来', '改到满意', 'HTML', '存好', 'Git', 'GitHub', '上线', '加功能'],
     html: H_PV + H_CHAIN + H_SH1 + H_SH2,
     css: CSS1 + CSS2,
     mount(root, api) {
       const $ = (s) => root.querySelector(s), $$ = (s) => Array.from(root.querySelectorAll(s));
       const sg = $('.sg'), sh1 = $('.sh1'), sh2 = $('.sh2'), opn = $('.opn'), lk = $$('.bt.lk');
+      // 层的那几行挂在第 lyAt 拍下面：按真实排版量出那一拍离面板内容左边多远（字体加载完再量一次）
+      const lyInd = () => $$('.cd-ly[data-lyat]').forEach((ly) => {
+        const bts = ly.parentElement.querySelector('.bts'), b = bts && bts.querySelectorAll('.bt')[+ly.dataset.lyat];
+        if (b) ly.style.setProperty('--ind', `${b.offsetLeft - bts.offsetLeft}px`);
+      });
+      lyInd(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(lyInd);
       let zoom = false;
       const setZoom = (v) => { zoom = !!v; root.classList.toggle('zoom', zoom); };
       $$('.tk-pv').forEach((b) => b.addEventListener('click', () => setZoom(true)));

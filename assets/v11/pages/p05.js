@@ -32,7 +32,7 @@
   const roll = (d, i) => `<span class="dg" style="--v:${10 + +d};--i:${i}"><span class="st">${'01234567890123456789'.split('').map((c) => `<b>${c}</b>`).join('')}</span></span>`;
 
   Deck.page({
-    id: 'p05', mod: 1, short: '起源', title: '起源：一个词为什么突然流行', states: 5, theme: 'ink',
+    id: 'p05', mod: 1, short: '起源', title: '起源：一个词为什么突然流行', states: 5, lift: [0, 0, -34, -34, -34], theme: 'ink',
     steps: ['时间', '原话', '意思', '出圈'],
     chapter: { no: '一', title: 'Vibe Coding', sub: '一种新的写程序的方式' },
     html: `

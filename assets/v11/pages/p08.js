@@ -124,7 +124,7 @@ ${NAMES.map((n, i) => `<div class="d-row${i === NAMES.length - 1 ? ' z' : ''}" s
 </div>`;
 
   Deck.page({
-    id: 'p08', mod: 2, short: '定义', title: '破冰与定义', states: 5, lift: [30, 30, 30, 30, 0], theme: 'ink',
+    id: 'p08', mod: 2, short: '定义', title: '破冰与定义', states: 5, lift: [-13, -13, -13, -13, -59], theme: 'ink',
     steps: ['问题', '都是', '定义', '特点'],
     chapter: { no: '二', title: '软件是什么', sub: '摸不着的那一半' },
     html: `

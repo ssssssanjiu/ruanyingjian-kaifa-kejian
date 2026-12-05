@@ -86,11 +86,12 @@
   const JLS = `<svg class="jl-svg" viewBox="0 0 1600 900" width="1600" height="900" aria-hidden="true">
   ${LY.map((y, i) => `<circle class="jd" data-in="2" data-out="3" style="--i:${8 + i}" cx="${LX}" cy="${y}" r="6"/>`).join('')}
   ${[0, 1, 2, 4].map((i) => jd(`M${LX} ${LY[i]}H${LX + 54}`, 8 + i)).join('')}
-  ${jd(`M${LX} ${LY[3]}H${BX + 16}`, 11)}
+  ${jd(`M${LX} ${LY[3]}H${LX + 54}`, 11)}
+  ${jd(`M${SUBX + 104 + 10} ${LY[3]}H${BX + 16}`, 13)}
   ${jd(`M${BX - 16} ${LY[0]}H${BX}V${LY[2]}H${BX - 16}M${BX - 16} ${LY[1]}H${BX}M${BX} ${MID}H${BX + 16}`, 12)}
   ${jd(`M${SUBX + 104 + 10} ${LY[4]}H${BX + 16}`, 13)}
 </svg>
-${[['物件', 0], ['角色', 1], ['擂台背景', 2], ['音频素材', 4]].map(([t, i]) => `<span class="js" data-in="2" data-out="3" style="--i:${8 + i};left:${SUBX}px;top:${LY[i]}px">${t}</span>`).join('')}
+${[['物件', 0], ['角色', 1], ['擂台背景', 2], ['操作方式', 3], ['音频素材', 4]].map(([t, i]) => `<span class="js" data-in="2" data-out="3" style="--i:${8 + i};left:${SUBX}px;top:${LY[i]}px">${t}</span>`).join('')}
 ${[['fe', '前端层', MID, 13], ['ix', '交互层', LY[3], 14], ['da', '数据层', LY[4], 15]].map(([k, t, y, i]) => `<b class="jm" data-in="2" data-out="3" style="--i:${i};left:${MX}px;top:${y}px">${li(k)}${t}</b>`).join('')}`;
 
   const STEPS = [
@@ -381,7 +382,7 @@ ${sprCss}
 `;
 
   Deck.page({
-    id: 'p11', mod: 2, short: '江湖有拍', title: '江湖有拍：先改一个别人的作品', states: 5, theme: 'ink',
+    id: 'p11', mod: 2, short: '江湖有拍', title: '江湖有拍：先改一个别人的作品', states: 5, lift: [0, 0, 0, -20, -47], fit: [.88, .92, .85, 1, 1], theme: 'ink',
     steps: ['玩一把', '擂台界面', '分层拆开', '三步实操', '开始动手'],
     html, css,
     mount(root, api) {

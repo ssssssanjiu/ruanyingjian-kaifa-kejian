@@ -23,7 +23,7 @@ html, body { height: auto; overflow: visible; overflow-x: clip; background: #000
 /* 进课件前盖的黄（盖在画布上，120ms） */
 .h-go { position: absolute; inset: 0; z-index: 40; background: var(--yel); opacity: 0; pointer-events: none; transition: opacity 120ms linear; }
 .h-go.on { opacity: 1; }
-/* 深链（#p02–#p04，比如课件「← 回大包装」）：舞台滚到位之前先刷成目标页的底色。P02–P04 是黑底（ink），P04 最后一屏是黄 */
+/* 深链（#p02–#p04）：舞台滚到位之前先刷成目标页的底色。P02–P04 是黑底（ink），P04 最后一屏是黄 */
 .h-deep body { background: var(--blk); }
 .h-deep-y body { background: var(--yel); }
 .h-deep .cp-hero, .h-deep .h-nav { visibility: hidden; }

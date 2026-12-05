@@ -5,7 +5,8 @@
    S2 手机缩到顶部正中（两层仍分开），表格浮上来（不用卡：纸白表头线 + 细分隔线，直接排在黑底上）：表头 + 第一行；行旁小动画：代码点阵在飘 / 芯片落下停住。
    S3 第二行（表格底线跟着往下走）；小动画：文件换成新版本 / 小产线「打样」亮黄灯，零件绕回起点重走一遍。
    S4 第三行，字大一号；硬件格三组词带耳朵、芯片、喇叭，软件格带循环箭头，细框圆圈里的黄色线描图标依次弹出（和线索栏胶囊同一套样子）。
-   S5 手机退场，前两行降到 25%；第三行的四个图标依次飞到顶部，排成线索栏（Kit4.bar，y 150–198，和 P18 S0 接龙），下面一句。 */
+   S5 手机退场；第三行的四个图标依次飞到顶部，排成线索栏（Kit4.bar，正式名字，y 150–198，和 P18 S0 接龙），中间一句。
+      v20：表头和前两行整块退场，只留第三行的字，表格往上提到那句话下面（原来前两行降到 25%、句子贴着线索栏，太挤）。 */
 (() => {
   /* ---------- 斜放的手机：本地坐标 → 等轴投影 ---------- */
   const PW = 232, PH = 464, PR = 38, PT = 20;      // 机身宽、高、圆角、厚度（本地单位）
@@ -85,7 +86,7 @@
 </div>`;
 
   Deck.page({
-    id: 'p17', mod: 3, short: '软硬区别', title: '软件和硬件的区别', states: 6, theme: 'ink',
+    id: 'p17', mod: 3, short: '软硬区别', title: '软件和硬件的区别', states: 6, lift: [0, -64, -22, -22, -22, 0], fit: [1, 1, 1, 1, .92, 1], theme: 'ink',
     steps: ['一体两面', '形态', '修改方式', '各自职责', '线索栏'],
     chapter: { no: '三', title: '硬件是什么', sub: '摸得着的那一半' },
     html: `
@@ -109,7 +110,7 @@
 <p class="one" data-in="1" data-out="2">同一个东西，软件和硬件各一半</p>
 <p class="one o2" data-in="1" data-out="2">手机是硬件，手机里的 App 是软件</p>
 ${table}
-${Kit4.bar({ barCls: 'p17bar' })}
+${Kit4.bar({ names: 'formal', barCls: 'p17bar' })}
 <p class="go" data-in="5" style="--i:5">带着这四个词，看看一台真机器的里面</p>`,
     css: `
 /* ---------- 手机：深色机身 + 纸白描边（设备不算卡片）；屏幕那一层是墨黑玻璃，纸白描边 ---------- */
@@ -170,6 +171,11 @@ ${Kit4.bar({ barCls: 'p17bar' })}
 #p17.s2 .tb { translate: 0 ${GY[2]}px; }
 #p17.s3 .tb { translate: 0 ${GY[3]}px; }
 #p17.s4 .tb { translate: 0 0; }
+/* v20（用户：「最后的动效之后，太拥挤了」）：S5 表头和前两行整块退场，只留第三行的字，整张表往上提到句子下面；句子离线索栏远一点 */
+#p17.s5 .tb { translate: 0 -120px; }
+#p17 .th, #p17 .r1, #p17 .r2 { transition: opacity 360ms var(--ez); }
+#p17.s5 .th, #p17.s5 .r1, #p17.s5 .r2 { opacity: 0 !important; pointer-events: none; }
+#p17.s5 .r3 { border-top-color: var(--rule); }
 #p17 .tr { position: relative; display: grid; grid-template-columns: 196px 604px 640px; align-items: stretch; }
 #p17 .tr > span { position: relative; display: flex; align-items: center; padding: 0 14px 0 28px; }
 #p17 .tr > span + span { border-left: 1px solid var(--line); }
@@ -240,7 +246,7 @@ ${Kit4.bar({ barCls: 'p17bar' })}
 /* ---------- S5：线索栏 ---------- */
 #p17 .p17bar { opacity: 0; pointer-events: none; }
 #p17.s5 .p17bar { opacity: 1; }
-#p17 .go { position: absolute; left: 0; right: 0; top: 240px; margin: 0; text-align: center; font-size: 34px; line-height: 1.3; font-weight: 600; -webkit-text-stroke: .012em currentColor; }
+#p17 .go { position: absolute; left: 0; right: 0; top: 396px; margin: 0; text-align: center; font-size: 34px; line-height: 1.3; font-weight: 600; -webkit-text-stroke: .012em currentColor; }
 `,
     mount(root, api) {
       const $$ = (s) => [...root.querySelectorAll(s)];

@@ -302,7 +302,9 @@ ${[0, 1, 2, 3].map((i) => `#p14.play1.cur[data-s="2"] .r${i + 1} { --t: ${RT(i) 
 
   /* ---------- v16 S1 拆三层（用户：「我就想增加一个分层图，每个产品案例都是」）：stack.js 四块层，样子同 P12 S1。老内容包在 .o14 里，这一步淡掉 ----------
      层 1024×473（= 真机横屏截图 2532×1170 的比例）。按钮（Piano 掌上钢琴 3.0、喇叭、音域 C4 – C6、操作提示、延音，都是截图里有的）｜琴键（截图里截出来的那排键）
-     ——括成前端层；交互层：轻点弹奏、按住延长、横滑连奏（截图底下那行提示原话）；数据层，小名字「音域」：C4 到 C6 每个键的音 */
+     ——括成前端层；交互层：轻点弹奏、按住延长、横滑连奏（截图底下那行提示原话）；数据层，小名字「音域」：C4 到 C6 每个键的音
+     v18（用户：「数据层应该还是音色啥的，和试音盒1是一样的，交互层是操作方式，包括3.0」）：数据层小名字改「音色」，上面加和 1.0 一样的波形，
+     下面还是音域 C4–C6 那排键；交互层加小名字「操作方式」 */
   const H14 = 473;
   const U14 = `<div class="u14"><span class="u14-t">Piano</span><span class="u14-s">掌上钢琴 3.0</span>
 <span class="u14-v"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.8h4.4L13.8 5v16l-6.4-4.8H3z"/><path d="M17.2 8.9a5.8 5.8 0 010 8.2M20.7 5.5a10.1 10.1 0 010 15"/></svg></span>
@@ -314,16 +316,17 @@ ${[0, 1, 2].map((i) => `<rect class="sk-ln2 sk-fill" x="${700 + i * 92}" y="150"
 </svg>`;
   const NOTES = ['C4', 'D', 'E', 'F', 'G', 'A', 'B', 'C5', 'D', 'E', 'F', 'G', 'A', 'B', 'C6'];
   const DA14 = `<svg class="stk-g" viewBox="0 0 1024 ${H14}" width="1024" height="${H14}" aria-hidden="true">
-${NOTES.map((t, i) => { const hot = t.length > 1; return `<rect class="sk-ln2 ${hot ? 'sk-yf' : 'sk-fill'}" x="${40 + i * 64}" y="170" width="56" height="170" rx="10"/><text class="sk-k" x="${68 + i * 64}" y="${hot ? 310 : 312}" style="font-size:${hot ? 30 : 34}px${hot ? ';fill:var(--blk)' : ''}">${t}</text>`; }).join('')}
-<text x="512" y="430">音域 C4 – C6</text>
+<path class="sk-ln2" d="M60 112H964" opacity=".35"/><path class="sk-y" d="${STK.wave(60, 964, 112, 62)}" style="stroke-width:6"/>
+${NOTES.map((t, i) => { const hot = t.length > 1; return `<rect class="sk-ln2 ${hot ? 'sk-yf' : 'sk-fill'}" x="${40 + i * 64}" y="206" width="56" height="150" rx="10"/><text class="sk-k" x="${68 + i * 64}" y="${hot ? 330 : 332}" style="font-size:${hot ? 30 : 34}px${hot ? ';fill:var(--blk)' : ''}">${t}</text>`; }).join('')}
+<text x="512" y="436">音域 C4 – C6</text>
 </svg>`;
   const H14_STK = window.STK ? STK.html({
     at: 1, W: 1024, H: H14, s: .5, cx: 560, cy: [292, 407, 522, 637],
     planes: [
       { sub: '按钮', html: U14 },
       { sub: '琴键', html: `<div class="k14"></div>` },
-      { cls: 'sk-dots', html: IX14 },
-      { sub: '音域', cls: 'sk-solid', html: DA14 },
+      { sub: '操作方式', cls: 'sk-dots', html: IX14 },
+      { sub: '音色', cls: 'sk-solid', html: DA14 },
     ],
     fe: [0, 1], ix: 2, da: 3, first: '先做', then: '再做',
   }) : '';
@@ -345,7 +348,7 @@ ${NOTES.map((t, i) => { const hot = t.length > 1; return `<rect class="sk-ln2 ${
 `;
 
   Deck.page({
-    id: 'p14', mod: 2, short: '手机钢琴', title: '手机钢琴', states: 5, lift: [0, 0, 20, 30, 30], theme: 'ink',
+    id: 'p14', mod: 2, short: '手机钢琴', title: '手机钢琴', states: 5, lift: [-55, -55, -25, -25, -25], theme: 'ink',
     steps: ['一起弹', '拆三层', '对比', '硬件', '一个坑'],
     html: '<div class="o14">' + html + '</div>' + H14_STK, css: css + CSS14,
     mount(root, api) {
