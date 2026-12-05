@@ -9,6 +9,7 @@
 | 喵伴 · 从第一次开机开始 | https://miaoban-guide.vercel.app/ |
 | 飞书知识库 | https://my.feishu.cn/wiki/GmG2wnGZ7idl7FkBUtpctvg9nQc |
 | 江湖有拍 · 音频素材卡 | https://jianghu-audio-cards.vercel.app/ |
+| 幸运点名机 · 点名派对 | https://lucky-class-picker-m7q4.xiawa220.chatgpt.site/ |
 
 ## 文件夹内容
 
