@@ -6,7 +6,7 @@
      o.cx, o.cy  每块层中心在画布上的位置：cx 一个数，cy 从上到下一组
      o.planes    从上到下：{ sub: 右边的灰色小名字, html: 层里的内容（W×H 坐标）, cls: 额外 class }
      o.fe        前端层是哪几块（下标数组，连续的），右边一道括线收成「前端层」
-     o.ix        交互层是哪一块（没有小名字，线直接引到「交互层」）
+     o.ix        交互层是哪一块（v18：也可以有灰色小名字，如「操作方式」，样子同数据层；没有小名字时线直接引到「交互层」）
      o.da        数据层是哪一块（灰色小名字 + 线引到「数据层」）
      o.first / o.then   可选：交互层 + 数据层再括一道黄线「先做…」，前端层后面一个纸白框「再做…」
    散开：scale(s) rotateX(60deg) rotateZ(-40deg)，和 P11 一样的角度；层从整摞的中线往上下散开，错开出场，然后各自轻轻浮动。
@@ -105,7 +105,8 @@
     LY.forEach((y, i) => parts.push(`<circle class="sk-jd" ${inn} style="--i:${k + i}" cx="${LX.toFixed(1)}" cy="${y.toFixed(1)}" r="6"/>`));
     fe.forEach((i) => parts.push(jd(`M${LX} ${LY[i]}H${LX + 48}`, k + i)));
     parts.push(jd(`M${LX} ${LY[da]}H${LX + 48}`, k + da));
-    parts.push(jd(`M${LX} ${LY[ix]}H${BX + 16}`, k + ix));
+    if (subs[ix]) { parts.push(jd(`M${LX} ${LY[ix]}H${LX + 48}`, k + ix)); parts.push(jd(`M${SUBX + subs[ix].length * 28 + 12} ${LY[ix]}H${BX + 16}`, k + n)); }
+    else parts.push(jd(`M${LX} ${LY[ix]}H${BX + 16}`, k + ix));
     parts.push(jd(`M${BX - 14} ${LY[f0]}H${BX}V${LY[f1]}H${BX - 14}${fe.slice(1, -1).map((i) => `M${BX - 14} ${LY[i]}H${BX}`).join('')}M${BX} ${FM}H${BX + 16}`, k + n));
     parts.push(jd(`M${SUBX + subs[da].length * 28 + 12} ${LY[da]}H${BX + 16}`, k + n));
     // 可选：先做 / 再做
@@ -119,7 +120,7 @@
     if (o.then) tags += `<span class="stk-tg sk-to" ${inn} style="--i:${k + n + 3};left:${ML}px;top:${FM}px">${o.then}</span>`;
 
     const labels = `<svg class="stk-ls" viewBox="0 0 1600 900" width="1600" height="900" aria-hidden="true">${parts.join('')}</svg>` +
-      subs.map((t, i) => (t && i !== ix ? `<span class="stk-js" ${inn} style="--i:${k + i};left:${SUBX}px;top:${LY[i]}px">${t}</span>` : '')).join('') +
+      subs.map((t, i) => (t ? `<span class="stk-js" ${inn} style="--i:${k + i};left:${SUBX}px;top:${LY[i]}px">${t}</span>` : '')).join('') +
       [['fe', FM], ['ix', LY[ix]], ['da', LY[da]]].map(([key, y], j) => `<b class="stk-jm" ${inn} style="--i:${k + n + 1 + j};left:${MX}px;top:${y}px">${li(key)}${NAME[key]}</b>`).join('') + tags;
     return `<div class="stk${o.cls ? ' ' + o.cls : ''}">${planes}${labels}</div>`;
   }
@@ -130,5 +131,16 @@
   const tap = (x, y) => `<circle class="sk-rp" cx="${x}" cy="${y}" r="40"/><circle class="sk-rp sk-r2" cx="${x}" cy="${y}" r="40"/><circle class="sk-dot" cx="${x}" cy="${y}" r="14"/>${hand(x - 46, y + 2, 112)}`;
   const hold = (x, y) => `<circle class="sk-rg" cx="${x}" cy="${y}" r="54"/><circle class="sk-rgy" cx="${x}" cy="${y}" r="54" pathLength="1"/><circle class="sk-dot" cx="${x}" cy="${y}" r="14"/>${hand(x - 46, y + 2, 112)}`;
 
-  window.STK = { html, hand, tap, hold, NAME, icon: (k, sz = 30) => li(k).replace('width="30" height="30"', `width="${sz}" height="${sz}"`) };
+  /* 数据层「音色」：一个钢琴音的波形（琴槌一敲冲上去，几根弦的泛音一起慢慢衰减），同 P12 试音盒 1.0 那块；返回 path 的 d（层内坐标） */
+  const wave = (X0, X1, Y, A) => {
+    const N = 420; let d = '';
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, env = (1 - Math.exp(-t * 70)) * Math.exp(-t * 3.4);
+      const v = (Math.sin(2 * Math.PI * 9 * t) + .4 * Math.sin(2 * Math.PI * 18 * t + .6) + .18 * Math.sin(2 * Math.PI * 27 * t + 1.3)) / 1.5;
+      d += `${i ? 'L' : 'M'}${(X0 + (X1 - X0) * t).toFixed(1)} ${(Y - A * env * v).toFixed(1)}`;
+    }
+    return d;
+  };
+
+  window.STK = { html, hand, tap, hold, wave, NAME, icon: (k, sz = 30) => li(k).replace('width="30" height="30"', `width="${sz}" height="${sz}"`) };
 })();

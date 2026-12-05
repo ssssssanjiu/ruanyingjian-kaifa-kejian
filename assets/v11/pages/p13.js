@@ -431,7 +431,9 @@ ${cells}`;
 
   /* ---------- v16 S1 拆三层（用户：「我就想增加一个分层图，每个产品案例都是」）：stack.js 五块层，样子同 P12 S1。老内容包在 .o13 里，这一步淡掉 ----------
      按钮（Piano、双指弹奏、喇叭、设置、「按琴键上的字符弹奏」「空格 · 延音」，都是 2.0 截图里有的）｜摄像头画面（扇形视野 + 手的骨架点）｜琴键（2.0 的截图）
-     ——括成前端层；交互层：允许摄像头、隔空一点（S2 里演的就是这两下）；数据层，小名字「手的位置」：手上的骨架点 → 映射到琴键（S2 第三问的答案） */
+     ——括成前端层；交互层：允许摄像头、隔空一点（S2 里演的就是这两下）；数据层，小名字「手的位置」：手上的骨架点 → 映射到琴键（S2 第三问的答案）
+     v18（用户：「数据层应该还是音色啥的，和试音盒1是一样的，交互层是操作方式，包括3.0」）：数据层改成「音色」，画法同 P12 S1（一个钢琴音的波形 + 键位 Z→C … M→B）；
+     交互层加小名字「操作方式」 */
   const SW13 = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
   const U13 = `<div class="u13"><span class="u13-t">Piano</span>
 <span class="u13-dz"><svg viewBox="0 0 24 24" ${SW13} stroke-width="1.8"><path d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5M12.2 10V4a1.6 1.6 0 0 1 3.2 0v6M15.4 10.5V7a1.6 1.6 0 0 1 3.2 0v6.5c0 4-2.8 7-6.8 7h-.8c-2.2 0-3.6-.8-5-2.4L3.6 15a1.6 1.6 0 0 1 2.3-2.2L9 15.5"/></svg>双指弹奏</span>
@@ -455,10 +457,10 @@ ${HAND13(512, 470, 1.25)}</svg>`;
 <rect class="sk-ln2 sk-fill" x="620" y="470" width="220" height="40" rx="10" opacity=".7"/><rect class="sk-yf" x="706" y="470" width="48" height="40" rx="8"/>
 <path class="sk-arc" d="M730 330V454"/><path class="sk-y" d="M712 438l18 20 18-20"/><g class="sk-prs">${STK.hand(676, 226, 112)}</g><text x="730" y="590">隔空一点</text>
 </svg>`;
+  const MAP13 = [['Z', 'C'], ['X', 'D'], ['C', 'E'], ['V', 'F'], ['B', 'G'], ['N', 'A'], ['M', 'B']];
   const DA13 = `<svg class="stk-g" viewBox="0 0 1024 640" width="1024" height="640" aria-hidden="true">
-<g class="d13">${HAND13(250, 560, 1)}</g>
-<path class="sk-arc" d="M420 400H596"/><path class="sk-y" d="M580 382l20 18-20 18"/>
-${['Q', 'W', 'E'].map((k, i) => `<rect class="sk-ln2${i === 1 ? ' sk-yf' : ' sk-fill'}" x="${636 + i * 110}" y="320" width="96" height="170" rx="16"/><text class="sk-k" x="${684 + i * 110}" y="440" style="${i === 1 ? 'fill:var(--blk)' : ''}">${k}</text>`).join('')}
+<path class="sk-ln2" d="M90 346H934" opacity=".35"/><path class="sk-y" d="${STK.wave(90, 934, 346, 74)}" style="stroke-width:6"/>
+${MAP13.map(([k, n], i) => `<rect class="sk-ln2 sk-fill" x="${84 + i * 124}" y="452" width="112" height="160" rx="18"/><text class="sk-k sk-s" x="${140 + i * 124}" y="510">${k}</text><text class="sk-k" x="${140 + i * 124}" y="588" style="fill:var(--yel);font-size:68px">${n}</text>`).join('')}
 </svg>`;
   const H13_STK = window.STK ? STK.html({
     at: 1, W: 1024, H: 640, s: .46, cx: 540, cy: [264, 376, 466, 578, 698],
@@ -466,8 +468,8 @@ ${['Q', 'W', 'E'].map((k, i) => `<rect class="sk-ln2${i === 1 ? ' sk-yf' : ' sk-
       { sub: '按钮', html: U13 },
       { sub: '摄像头画面', html: CAM13 },
       { sub: '琴键', html: `<img class="k13" src="assets/v11/img/shots/piano_v2_camera.png" width="1024" height="640" alt="试音盒 2.0 的琴键" draggable="false">` },
-      { cls: 'sk-dots', html: IX13 },
-      { sub: '手的位置', cls: 'sk-solid', html: DA13 },
+      { sub: '操作方式', cls: 'sk-dots', html: IX13 },
+      { sub: '音色', cls: 'sk-solid', html: DA13 },
     ],
     fe: [0, 1, 2], ix: 3, da: 4, first: '先做', then: '再做',
   }) : '';
@@ -493,7 +495,7 @@ ${['Q', 'W', 'E'].map((k, i) => `<rect class="sk-ln2${i === 1 ? ' sk-yf' : ' sk-
 #p13 .h13-l { fill: none; stroke: var(--paper); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 #p13 .h13-d { fill: var(--yel); stroke: var(--blk); stroke-width: 3; }
 #p13 .h13-tip { fill: var(--yel); stroke: var(--paper); stroke-width: 4; }
-#p13 .d13 .h13-l { stroke: rgba(244, 242, 236, .7); stroke-width: 6; }
+
 #p13 .k13 { position: absolute; left: 0; top: 0; display: block; }
 `;
 

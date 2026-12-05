@@ -8,6 +8,7 @@
       三块依次滑进去叠好：前端（视觉）/ 联调（交互）/ 后端（数据和权限），每块是一行细框，左边是 P10 幕后图里的小图标（黄色线描：手机 / 一来一回 / 服务器），滑进来时图标亮一下；
       盒子右边一道括线把前端和后端连起来，光点在两头之间来回走。
    v12 删掉了原来的 S4 收尾（App 图标那一小块，用户 u06「这小块去掉」）。
+   v18（用户：「图5位置太靠上」）：S2、S3 整页往下挪 44（lift −44）：内容 y 222–710 → 266–754，上下留白一样（页头底 124，画布底 900）。
    v16：屏 11 去掉了 API、TTS 那张图（用户），手机桌宠的小签「接了 API 和 TTS」改成「会回你话」。
    只动 transform、opacity、stroke-dashoffset。 */
 (() => {
@@ -267,7 +268,7 @@
 #p16.back .th-fx, #p16.back .th-ring, #p16.back .lp-n, #p16.back .lp-n::before, #p16.back .lp-tr, #p16.back .lp-rot, #p16.back .lp-dot { animation-delay: 0s !important; }`;
 
   Deck.page({
-    id: 'p16', mod: 2, short: '软件总结', title: '软件篇总结', states: 4, lift: [60, 40, 0, 0], theme: 'ink',
+    id: 'p16', mod: 2, short: '软件总结', title: '软件篇总结', states: 4, lift: [60, 40, -44, -44], theme: 'ink',
     steps: ['路线图', '迭代路径', '握紧四步', '看懂结构'],
     html, css,
     mount(root) {

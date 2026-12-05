@@ -23,8 +23,8 @@
   const PAGES = [];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = (n) => String(n).padStart(2, '0');
-  // 课件页从「起源」开始编号：P05 显示 01，P26 显示 22（内部 id 和网址里的 #p05 不变）
-  const dn = (n) => pad(Math.max(0, n - 4));
+  // 课件页从「起源」开始按顺序编号：P05 显示 01，后面一页加一（v19 起按顺序数，删掉的页不占号；内部 id 和网址里的 #p05 不变）
+  const dn = (n) => pad(n < 5 ? 0 : PAGES.filter((q) => q.n >= 5 && q.n <= n).length);
   const $ = (s, r = document) => r.querySelector(s);
   let shell, canvas, view, tocList, tabsEl, countEl, progEl, lb;
   let idx = -1, cur = null, scale = 1, EMB = null;   // EMB：嵌在别的页面里（首页大包装）时的设置
@@ -316,8 +316,10 @@
   <aside class="toc" aria-label="目录"><header class="toc-h"><a class="toc-home" href="index.html">← 回大包装</a><div class="toc-title">软硬件开发</div></header><nav class="toc-list" id="tocList"></nav></aside>
   <div class="main">
     <div class="bar"><button class="b" id="bToc" title="目录（T）">目录</button><div class="tabs" id="tabs"></div><span class="sp"></span>
+      <button class="b b-lucky" id="bLucky" title="幸运点名（老虎机）" aria-expanded="false">幸运点名</button>
       <button class="b" id="bFull" title="全屏（F）">全屏</button><span class="count" id="count"></span></div>
     <div class="view" id="view"><div class="canvas" id="canvas"></div><div class="prog"><i id="prog"></i></div></div>
+    <div class="lucky" id="lucky" aria-label="幸运点名"><span class="lucky-wait">正在打开幸运点名…</span></div>
   </div></div><div class="lb" id="lb"></div>`;
     shell = $('#shell'); canvas = $('#canvas'); view = $('#view'); tocList = $('#tocList'); tabsEl = $('#tabs'); countEl = $('#count'); progEl = $('#prog'); lb = $('#lb');
     // 开场 P01–P04 只在大包装 index.html 里，课件目录不列（目录顶上有「← 回大包装」）
@@ -328,11 +330,31 @@
     }
     tocList.innerHTML = toc;
     tabsEl.innerHTML = MODS.slice(1).map((m) => `<a class="tab" data-m="${m.id}" href="#">${m.tab.replace(/^(\S+) (.+)$/, '$1<span class="tn"> $2</span>')}</a>`).join('');
-    tabsEl.addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (!t || +t.dataset.m === 0) return; e.preventDefault(); const q = PAGES.find((x) => x.mod === +t.dataset.m); if (q) go(q.n, 0); });
-    tocList.addEventListener('click', (e) => { const a = e.target.closest('.toc-i[data-n]'); if (!a) return; e.preventDefault(); go(+a.dataset.n, 0); });
+    tabsEl.addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (!t || +t.dataset.m === 0) return; e.preventDefault(); lucky(false); const q = PAGES.find((x) => x.mod === +t.dataset.m); if (q) go(q.n, 0); });
+    tocList.addEventListener('click', (e) => { const a = e.target.closest('.toc-i[data-n]'); if (!a) return; e.preventDefault(); lucky(false); go(+a.dataset.n, 0); });
     $('#bToc').onclick = () => shell.classList.toggle('toc-off');
     $('#bFull').onclick = full;
+    $('#bLucky').onclick = (e) => { lucky(); e.currentTarget.blur(); };
     lb.addEventListener('click', closeLB);
+  }
+  // 幸运点名（老虎机）：顶栏「幸运点名」打开，盖住舞台；再点一次（按钮变成「关闭点名」）或按 Esc 收起。
+  // 第一次打开才加载；收起只是藏起来，名单和转到一半的状态都还在。焦点在点名机里时 Esc 归它管，点顶栏按钮收起
+  const LUCKY_URL = 'https://lucky-class-picker-m7q4.xiawa220.chatgpt.site/';
+  let luckyFr = null;
+  function luckyOn() { const p = $('#lucky'); return !!(p && p.classList.contains('on')); }
+  function lucky(on) {
+    const p = $('#lucky'), b = $('#bLucky'); if (!p || !b) return;
+    if (on == null) on = !luckyOn();
+    if (on && !luckyFr) {
+      luckyFr = document.createElement('iframe');
+      luckyFr.title = '幸运点名'; luckyFr.allow = 'autoplay; fullscreen; clipboard-write';
+      luckyFr.addEventListener('load', () => { p.classList.add('ready'); if (luckyOn()) luckyFr.focus(); });
+      luckyFr.src = LUCKY_URL; p.appendChild(luckyFr);
+    }
+    p.classList.toggle('on', on); b.classList.toggle('on', on);
+    b.textContent = on ? '关闭点名' : '幸运点名'; b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on && p.classList.contains('ready')) luckyFr.focus();
+    if (!on && luckyFr && document.activeElement === luckyFr) luckyFr.blur();
   }
   // 嵌入模式：舞台放进 mount 里，不要目录和顶栏；舞台占满一屏，由宿主页面决定什么时候接管按键和滚轮
   function shellEmbed(mount) {
@@ -352,6 +374,8 @@
     document.addEventListener('keydown', (e) => {
       const t = e.target; if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) { if (e.key === 'Escape') t.blur(); return; }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      // 点名机开着时课件不翻页，只认 Esc 收起
+      if (luckyOn()) { if (e.key === 'Escape') { e.preventDefault(); lucky(false); } return; }
       if (EMB && !EMB.active()) return;
       const k = e.key;
       if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'ArrowDown') { e.preventDefault(); next(); }

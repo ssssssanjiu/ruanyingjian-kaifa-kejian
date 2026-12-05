@@ -2,10 +2,10 @@
    S0 = P18 S9：同一份线描图（window.F18）、同一段字，观察卡和字的位置都从 F18.S9 取，接龙无缝。
    S1 线描图缩到左边；右边定义句是这一屏唯一的主卡（纸色底、黄投影），下面三块深灰面板逐个出来：
       空调 28→26 / 洗衣机滚筒转一圈 / 智能插座灯亮一下；停在这一屏时，冷风、滚筒、指示灯一直轻轻动。
-   S2–S5 四件套：线索栏那一组变字成正式名字、亮起；右边一块深灰面板（负责什么 + 例子），主控那块是黄框、柔光慢慢呼吸；
+   S2–S5 四件套：线索栏那一组亮起（v19 起线索栏全程是正式名字，不再变字）；右边一块深灰面板（负责什么 + 例子），主控那块是黄框、柔光慢慢呼吸；
       面板下「Moji 里」标签，一条黄线连到左边线描图上圈出来的零件（线描图其余部分降暗）。S3 线和圈粗一号；S5 循环图光点一直转 + 动手。
    S6 全家福（Kit4.flow）：光点沿线一圈一圈地跑，圆屏出笑脸；底部一句。
-   S7 常见主控：Kit4.flow final + 线索栏收尾样子 = P20 S0。这一屏不加字：别的降暗，主控聚焦，八个常见主控的名字散在四周。 */
+   S7 常见主控：Kit4.flow final + 线索栏收尾样子 = P21 S0（v19 原 P20 删了）。这一屏不加字：别的降暗，主控聚焦，八个常见主控的名字散在四周。 */
 (() => {
   const F = window.F18;
   const r1 = (n) => Math.round(n * 10) / 10;
@@ -93,7 +93,7 @@
   ];
   const exHTML = EC.map((c, i) => `<div class="ec" data-in="1" data-out="2" style="--i:${5 + i * 4};left:${CL + i * 270}px"><i class="ec-i">${c.ic}</i><b class="ec-t">${c.t}</b><span class="ec-d">${c.d}</span></div>`).join('');
 
-  const BAR = Kit4.bar({ names: [2, 3, 4, 5], at: ['0:done 2-2:lit', '0:done 3-3:lit 7:lit2', '0:done 4-4:lit', '0:done 5-5:lit'] });
+  const BAR = Kit4.bar({ names: 'formal', at: ['0:done 2-2:lit', '0:done 3-3:lit 7:lit2', '0:done 4-4:lit', '0:done 5-5:lit'] });
   const lpX = F.lx(shC[0]), lpY = F.ly(shC[1]);
 
   Deck.page({
@@ -263,7 +263,7 @@ ${cardHTML}
   31.8% { transform: translate(682px, 0); } 43.5% { transform: translate(682px, -252px); } 55.3% { transform: translate(682px, 0); }
   75% { opacity: 1; } 77.3%, 100% { transform: translate(1152px, 0); opacity: 0; } }
 #p19 .cap { position: absolute; left: 0; right: 0; top: 752px; margin: 0; text-align: center; font-size: 30px; line-height: 40px; font-weight: 600; -webkit-text-stroke: .012em currentColor; }
-/* S7 主控亮起：和 Kit4.barFinal() 的 lit 一模一样（P20 S0 接龙） */
+/* S7 主控亮起：和 Kit4.barFinal() 的 lit 一模一样（P21 S0 接龙） */
 #p19 .k4.lit2 { background: var(--paper); border-color: var(--paper); color: var(--blk); box-shadow: 0 0 0 5px rgba(244, 242, 236, .08), 0 0 26px rgba(244, 242, 236, .2); }
 #p19 .k4.lit2 .k4-ic { color: var(--blk); }
 #p19 .k4.lit2 .tk-c { fill: var(--blk); } #p19 .k4.lit2 .tk-p { stroke: var(--yel); }

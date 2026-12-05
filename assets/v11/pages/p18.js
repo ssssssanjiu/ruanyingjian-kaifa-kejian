@@ -3,8 +3,8 @@
    S0 线索栏在顶部（接 P17）。左边一句；观察卡里 Moji 整机慢慢转（三维，可拖）。
    S1 整机爆炸散开；左边「里面就三样」，外壳 / 电路板 / 元器件三个黄色线描图标依次描边。
    S2 观察卡挪到正中，三维模型推近、淡出，主板实拍淡入；五个带号的圆点轻轻闪（点圆点直接跳到那一步）。
-   S3–S7 观察卡回到右边，依次点亮五个热区：零件画黄圈，其余地方压暗（聚光灯）；左边一块细框标注，纸白线连到零件；线索栏对应的那组亮起。
-     S4 线索栏「感知」「计算」之间挂一个 ES8311 括号，两路信号点来回跑；S6 从天线画虚线到「大模型」云，虚线一直往上流；S7 小圆屏换成笑脸。
+   S3–S7 观察卡回到右边，依次点亮五个热区：零件画黄圈，其余地方压暗（聚光灯）；左边一块细框标注，纸白线连到零件；线索栏对应的那组亮起；标注卡编号旁边写出属于哪一组（v19 线索栏全程用正式名字，和 P19 是同一条）。
+     S4 线索栏「传感器」「主控」之间挂一个 ES8311 括号，两路信号点来回跑；S6 从天线画虚线到「大模型」云，虚线一直往上流；S7 小圆屏换成笑脸。
    S8 「固件」旁边出问号，循环箭头从线索栏飞进 ESP32-C5，落定后一直慢慢转；答案是这一屏唯一的主卡（纸色底、黄投影）；四组都打勾。
    S9 一道黄色扫光扫过观察卡，照片换成线描图（黑底黄线，黄框编号签），观察卡缩小，和左边的字一起上下居中；左边逐行出，「嵌入式」盖章。= P19 S0。
    线描图和几何数据挂在 window.F18 上，P19 照抄同一份，保证接龙一模一样（S9 的位置也在 F18.S9 里）。 */
@@ -112,18 +112,18 @@
   ];
   // 卡高按内容算死（边框 + 上下留白 46 + 页眉 48 + 名字 + 10 + 每行 40.6），好让连线对准卡的中线
   const CARD = [
-    { t: '麦克风和 BOOT 键', m: '听声音、接按键的耳朵和开关', k: 'ear', h: 192 },
+    { t: '麦克风和 BOOT 键', m: '听声音、接按键的耳朵和开关', k: 'ear', g: 0, h: 192 },
     { t: 'ES8311 音频芯片', m: '处理声音信号的音频翻译官', h: 316, extra: esSvg },
-    { t: 'ESP32-C5 主控芯片', m: '整台机器的大脑', k: 'chip', h: 202, big: true },
+    { t: 'ESP32-C5 主控芯片', m: '整台机器的大脑', k: 'chip', g: 1, h: 202, big: true },
     { t: '板载天线（Wi-Fi 6）', m: '连上网<br>找云端大模型帮忙', h: 232 },
-    { t: '圆屏、喇叭、指示灯', m: '做表情、发声、闪灯的脸和嘴巴', face: true, h: 212 },
+    { t: '圆屏、喇叭、指示灯', m: '做表情、发声、闪灯的脸和嘴巴', face: true, g: 2, h: 212 },
   ];
   const DY = [0, 0, 0, 0, 0];
   const cardTop = (i) => r1(Math.max(232, Math.min(852 - CARD[i].h, LEAD[i].y - CARD[i].h / 2 + DY[i])));
   const cardsHTML = CARD.map((c, i) => {
     const s = i + 3;
     return `<div class="ac${c.big ? ' big' : ''}" data-in="${s}" data-out="${s + 1}" style="top:${cardTop(i)}px;height:${c.h}px">
-      <div class="ac-h"><i class="ac-n">0${i + 1}</i>${c.k ? `<i class="ac-k">${Kit4.icon(c.k, 30)}</i>` : ''}${c.face ? faceSvg : ''}</div>
+      <div class="ac-h"><span class="ac-l"><i class="ac-n">0${i + 1}</i>${c.g != null ? `<em class="ac-g">${Kit4.GROUPS[c.g].formal}</em>` : ''}</span>${c.k ? `<i class="ac-k">${Kit4.icon(c.k, 30)}</i>` : ''}${c.face ? faceSvg : ''}</div>
       <b class="ac-t">${c.t}</b><p class="ac-m">${c.m}</p>${c.extra ? `<div class="ac-x">${c.extra}</div>` : ''}</div>`;
   }).join('');
   const leadHTML = LEAD.map((l, i) => `<path class="draw" data-in="${i + 3}" data-out="${i + 4}" style="--i:3" pathLength="1" d="${l.d}"/>` +
@@ -140,7 +140,7 @@
   const dimSvg = HS.map((h, i) => `<path class="dm" data-at="${i + 3}-${i + 3}:on${i === 2 ? ' 8-8:on2' : ''}" fill-rule="evenodd" d="${CROP}${holes(h)}"/>`).join('');
   const dotsHTML = HS.map((h, i) => `<button class="hs" data-h="${i}" data-at="${i + 3}-${i + 3}:sel" style="left:${lx(h.dot[0])}px;top:${ly(h.dot[1])}px" aria-label="${h.name}"><i>${i + 1}</i><span class="hs-tip">${h.name}</span></button>`).join('');
 
-  const BAR = Kit4.bar({ at: ['3-3:lit 4:done', '5-5:lit 6:done', '7-7:lit 8:done', '8-8:lit 8:done'] });
+  const BAR = Kit4.bar({ names: 'formal', at: ['3-3:lit 4:done', '5-5:lit 6:done', '7-7:lit 8:done', '8-8:lit 8:done'] });
 
   Deck.page({
     id: 'p18', mod: 3, short: '拆机', title: '硬件拆机', states: 10, chain: true, theme: 'ink',
@@ -196,7 +196,7 @@ ${cardsHTML}
   <p class="s9b" data-in="9" style="--i:14">这种藏在设备里、专门干一件事的<br>小计算机系统，叫<b class="stp fx-stamp" data-in="9" style="--i:22">嵌入式</b></p>
 </div>`,
     css: `
-/* ---------- 线索栏下的括号（S4）：ES8311 挂在「感知」和「计算」之间 ---------- */
+/* ---------- 线索栏下的括号（S4）：ES8311 挂在「传感器」和「主控」之间 ---------- */
 #p18 .brk { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; pointer-events: none; overflow: visible; }
 #p18 .brk path { fill: none; stroke: var(--rule); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 #p18 .brk-t { position: absolute; left: 432px; top: 216px; translate: -50% -50%; height: 30px; padding: 0 12px; border-radius: 6px; background: var(--yel); color: var(--blk); font: 600 20px/30px var(--k-mono); letter-spacing: .04em; }
@@ -308,6 +308,9 @@ ${cardsHTML}
 #p18 .ac-h { display: flex; align-items: center; justify-content: space-between; height: 36px; margin-bottom: 12px; }
 #p18 .ac-h:has(.face) { height: 56px; }
 #p18 .ac-n { height: 32px; padding: 0 10px; border-radius: 6px; background: var(--yel); color: var(--blk); font: 700 20px/32px var(--k-mono); font-style: normal; letter-spacing: .06em; }
+/* v19 线索栏全程用正式名字：这张卡属于哪一组，编号旁边写出来（细框胶囊，和线索栏一样） */
+#p18 .ac-l { display: flex; align-items: center; gap: 14px; }
+#p18 .ac-g { height: 32px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid var(--line-2); border-radius: 999px; font: 500 20px/29px var(--k-latin); font-style: normal; color: var(--fg); white-space: nowrap; }
 #p18 .ac-k { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--yel); font-style: normal; }
 #p18 .ac-t { display: block; font-size: 34px; line-height: 1.25; font-weight: 600; -webkit-text-stroke: .012em currentColor; }
 #p18 .ac-m { margin: 10px 0 0; font-size: 28px; line-height: 1.45; color: var(--fg-2); }

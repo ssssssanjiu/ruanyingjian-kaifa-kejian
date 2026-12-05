@@ -101,7 +101,7 @@ ${ST4.map(([k, t, v], i) => { const y = 132 + i * 196; return `${SKI(PI[k], 30, 
       { sub: '按钮', html: PET_UI },
       { sub: '角色', html: `<img class="pt-dog" src="${IMG}pet_poster.jpg" width="480" height="954" alt="柯基披萨" draggable="false">` },
       { sub: '背景', html: `<img class="pt-bg" src="${IMG}pet_poster.jpg" width="480" height="954" alt="" draggable="false">` },
-      { cls: 'sk-dots', html: PET_IX },
+      { sub: '操作方式', cls: 'sk-dots', html: PET_IX },
       { sub: '状态', cls: 'sk-solid', html: PET_DA },
     ],
     fe: [0, 1, 2], ix: 3, da: 4, first: '先做', then: '再做',
@@ -123,7 +123,7 @@ ${GT_SONG.map(([n, c], i) => `<rect class="sk-ln2" x="${220 + i * 110}" y="350" 
     planes: [
       { sub: '和弦键', html: `<div class="gt-cr" style="left:0;width:432px;background-position:0 0"></div>` },
       { sub: '琴弦', html: `<div class="gt-cr" style="left:436px;width:588px;background-position:-436px 0"></div>` },
-      { cls: 'sk-dots', html: GT_IX },
+      { sub: '操作方式', cls: 'sk-dots', html: GT_IX },
       { sub: '和弦和谱', cls: 'sk-solid', html: GT_DA },
     ],
     fe: [0, 1], ix: 2, da: 3, first: '先做', then: '再做',
@@ -149,7 +149,7 @@ ${PET_STK}
 ${GT_STK}`;
 
   const css = `
-#p15 .pg-b { overflow: hidden; }
+#p15 .pg-b { overflow: hidden; bottom: calc(-1 * var(--lift, 0px)); }   /* v18：内容层往上提多少，裁切框就往下补多少，裁切边一直在画布底边，底部的两张签不被裁 */
 #p15 .en { font-family: var(--k-latin); }
 
 /* ---------- 案例手机：原大放好，中心对准 (0,0)，各状态用 translate/scale/rotate 摆位 ---------- */
@@ -182,6 +182,10 @@ ${GT_STK}`;
 
 /* S1–S3 底部案例签：细框；讲到哪个，哪个盖一层纸白（字换墨黑，编号块换成黑底黄字） */
 #p15 .dk { position: absolute; top: ${DK_Y - DK_H / 2}px; z-index: 5; width: ${DK_W}px; height: ${DK_H}px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 6px; border: 1.5px solid var(--line-2); border-radius: 12px; background: var(--blk); color: var(--fg); font: 600 24px/1 var(--k-cjk); white-space: nowrap; isolation: isolate; transition-duration: 360ms; transition-timing-function: var(--ez-out); transition-delay: calc(120ms + var(--i) * 70ms); }
+/* v18（用户：「图3、图4的按钮，底部对齐，稍微均匀一点」）：整页按步往上提（lift 24 / 90），两张签用 var(--lift) 补回来，每一步都停在同一个底部位置 */
+#p15 .dk.on { translate: 0 var(--lift, 0px); }
+#p15 .dk:not(.on) { translate: 0 calc(var(--lift, 0px) + 24px); }
+#p15 .dk { transition-property: opacity, translate, scale, rotate; transition-duration: 360ms, 560ms, 360ms, 360ms; transition-timing-function: var(--ez-out), var(--ez-io), var(--ez-out), var(--ez-out); transition-delay: calc(120ms + var(--i) * 70ms), 0s, 0s, 0s; }
 #p15 .dk::before { content: ''; position: absolute; inset: -1.5px; z-index: -1; border-radius: 12px; background: var(--paper); opacity: 0; transition: opacity 300ms; }
 #p15 .dk-t { transition: color 300ms; }
 #p15 .dk-n { flex: none; width: 36px; height: 36px; border-radius: 8px; background: var(--yel); color: var(--blk); display: grid; place-items: center; font: 700 20px/1 var(--k-mono); font-style: normal; transition: background-color 300ms, color 300ms; }
