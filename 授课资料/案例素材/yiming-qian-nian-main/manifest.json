@@ -1,0 +1,20 @@
+{
+  "name": "Yiming · A Thousand Echoes",
+  "short_name": "Yiming",
+  "description": "Explore bronze chime bells and play melodies. English and Chinese available.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./app/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171e1a",
+  "theme_color": "#171e1a",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
