@@ -78,7 +78,7 @@
 <div class="h03-dust" data-in="0" data-out="2" aria-hidden="true">${dust}</div>
 <div class="h03-all">
   <p class="h03-q" data-in="0" data-out="2">还记得它们吗？</p>
-  <a class="h03-go" data-in="0" data-out="2" href="${(window.Deck && Deck.LUCKY_URL) || 'https://lucky-class-picker-m7q4.xiawa220.chatgpt.site/'}" target="_blank" rel="noopener" data-ix><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="15" height="14" rx="3"/><path d="M7.5 10v6M10.5 10v6M13.5 10v6"/><path d="M18 11h1.5a1.5 1.5 0 0 0 1.5-1.5V5"/><circle cx="21" cy="4" r="1.6" fill="currentColor"/></svg><span>课堂回顾小互动</span><i aria-hidden="true">→</i></a>
+  <a class="h03-go" data-in="0" data-out="2" href="${(window.Deck && Deck.LUCKY_URL) || 'assets/v11/lucky.html'}" target="_blank" rel="noopener" data-ix><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="15" height="14" rx="3"/><path d="M7.5 10v6M10.5 10v6M13.5 10v6"/><path d="M18 11h1.5a1.5 1.5 0 0 0 1.5-1.5V5"/><circle cx="21" cy="4" r="1.6" fill="currentColor"/></svg><span>课堂回顾小互动</span><i aria-hidden="true">→</i></a>
   <p class="h03-h fx-left" data-in="2">我们做出了</p>
   <div class="h03-row">${tiles}</div>
   <svg class="h03-ln" viewBox="0 0 1600 900" aria-hidden="true">${lines}</svg>
