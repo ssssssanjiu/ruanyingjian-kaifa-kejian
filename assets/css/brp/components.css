@@ -1,0 +1,85 @@
+/* 通用组件（见 docs/DESIGN.md 第 4.1 节；活样本见 /styleguide/） */
+
+/* 按钮：主按钮右下角切角，呼应车身线条 */
+.c-btn {
+  --h: 44px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: var(--h); padding: 0 22px; font-weight: 650; font-size: 15px; white-space: nowrap;
+  background: var(--accent); color: var(--on-accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  transition: background var(--t-2) var(--ease-out), transform var(--t-2) var(--ease-out);
+}
+.c-btn:hover { background: var(--accent-hi); }
+.c-btn:active { transform: translateY(1px); }
+.c-btn .arr { font-family: var(--font-mono); transition: transform var(--t-2) var(--ease-out); }
+.c-btn:hover .arr { transform: translateX(3px); }
+.c-btn.is-line { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line-strong); clip-path: none; border-radius: var(--r-xs); }
+.c-btn.is-line:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
+.c-btn.is-ghost { background: transparent; color: var(--text); padding: 0 4px; clip-path: none; }
+.c-btn.is-ghost:hover { color: var(--accent); }
+.c-btn.is-sm { --h: 34px; padding: 0 14px; font-size: 13.5px; --cut: 7px; }
+.c-btn[disabled], .c-btn.is-disabled { opacity: .35; pointer-events: none; }
+
+/* 标签 */
+.c-tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; border: 1px solid var(--line-strong); color: var(--text-2); border-radius: var(--r-pill); padding: 3px 10px; white-space: nowrap; }
+.c-tag.is-accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+/* 课程状态 */
+.c-state { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+.c-state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-500); flex: none; }
+.c-state.is-live { color: var(--accent); }
+.c-state.is-live::before { background: var(--accent); box-shadow: 0 0 0 0 rgba(245, 196, 0, .6); animation: pulse 1.8s var(--ease-out) infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(245, 196, 0, .55); } 100% { box-shadow: 0 0 0 10px rgba(245, 196, 0, 0); } }
+
+/* 卡片 */
+.c-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); transition: border-color var(--t-2) var(--ease-out), transform var(--t-3) var(--ease-out); min-width: 0; }
+.c-card.is-hover:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.c-card.is-media { padding: 0; overflow: hidden; }
+.c-card.is-media .body { padding: var(--sp-5); }
+.c-glass { background: var(--glass); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); border: 1px solid var(--line); border-radius: var(--r-lg); }
+
+/* 仪表读数 */
+.c-hud { display: inline-flex; align-items: baseline; gap: 8px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--text-3); }
+.c-hud::before { content: ''; width: 18px; height: 1px; background: currentColor; align-self: center; }
+.c-hud b { font-family: var(--font-display); font-weight: 400; font-size: 2.2em; letter-spacing: .02em; color: var(--accent); line-height: 1; }
+
+/* 提示词 */
+.c-prompt { border: 1.5px solid var(--text); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+.c-prompt-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--ink-950); color: #fff; padding: 8px 8px 8px 16px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.c-prompt-h .copy { background: var(--accent); color: var(--on-accent); border-radius: var(--r-pill); padding: 4px 14px; font-weight: 700; font-size: 12.5px; letter-spacing: .04em; }
+.c-prompt pre { padding: 16px 18px; font-family: var(--font-mono); font-size: .9em; line-height: 1.75; white-space: pre-wrap; color: var(--text); }
+.c-prompt pre .fill { background: rgba(245, 196, 0, .32); border-radius: 3px; padding: 0 2px; }
+
+/* 提示框 */
+.c-callout { border-left: 3px solid var(--info); background: var(--surface-2); border-radius: 0 var(--r-md) var(--r-md) 0; padding: 12px 16px; color: var(--text); }
+.c-callout.is-warn { border-color: var(--warn); }
+.c-callout.is-ok { border-color: var(--ok); }
+.c-callout b:first-child { margin-right: 6px; }
+
+/* 占位 */
+.c-ph { border: 1.5px dashed var(--line-strong); border-radius: var(--r-md); background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(127, 127, 127, .07) 10px 20px); color: var(--text-2); padding: 16px 18px; display: grid; place-items: center; text-align: center; gap: 6px; min-height: 120px; }
+.c-ph::before { content: '占位'; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 1px 9px; color: var(--text-3); }
+
+/* 计时器 */
+.c-timer { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 26px; border: 1.5px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); }
+.c-timer .num { font-family: var(--font-display); font-size: 88px; line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.c-timer.is-last .num { color: var(--accent); }
+.c-timer.is-over { animation: flash .6s var(--ease-io) 3; }
+.c-timer .ctl { display: flex; gap: 8px; }
+.c-timer .ctl button { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 5px 14px; color: var(--text-2); }
+.c-timer .ctl button:hover { color: var(--text); border-color: var(--text); }
+@keyframes flash { 50% { background: var(--accent); color: var(--on-accent); } }
+
+/* 视频 */
+.c-video { position: relative; border-radius: var(--r-md); overflow: hidden; background: #000; aspect-ratio: 16 / 10; }
+.c-video video, .c-video img { width: 100%; height: 100%; object-fit: cover; }
+.c-video .play { position: absolute; inset: auto auto 14px 14px; display: inline-flex; gap: 8px; align-items: center; background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 6px 14px 6px 10px; font-size: 13px; color: #fff; }
+
+/* 提示气泡 */
+.c-tip { position: fixed; z-index: 90; pointer-events: none; background: var(--ink-950); color: #fff; font-size: 13px; padding: 6px 10px; border-radius: var(--r-sm); border: 1px solid var(--line); max-width: 260px; }
+
+/* 灯箱 */
+.c-lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(5, 5, 6, .92); display: grid; place-items: center; padding: 4vh 4vw; }
+.c-lightbox video { max-height: 88vh; width: auto; border-radius: var(--r-md); box-shadow: var(--shadow-pop); }
+.c-lightbox .x { position: absolute; top: 18px; right: 22px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .12em; color: var(--text-2); }
+

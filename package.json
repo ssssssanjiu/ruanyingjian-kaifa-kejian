@@ -1,0 +1,15 @@
+{
+  "name": "ruanyingjian-kaifa-kejian",
+  "private": true,
+  "version": "0.1.0",
+  "description": "《软硬件开发》课件：大首页 + 37 页课件 + 老虎机 + 沙漏",
+  "scripts": {
+    "bundle": "esbuild src/all.js --bundle --minify --format=iife --outfile=assets/js/three.bundle.js",
+    "bundle:home": "esbuild assets/js/main.js --bundle --minify --format=iife --alias:three=./assets/js/vendor/three-r169/three.module.min.js --alias:three/addons=./assets/js/vendor/three-r169/addons --outfile=assets/js/home-main.bundle.js && esbuild assets/js/pages.js --bundle --minify --format=iife --alias:three=./assets/js/vendor/three-r169/three.module.min.js --alias:three/addons=./assets/js/vendor/three-r169/addons --outfile=assets/js/home-pages.bundle.js",
+    "serve": "python3 build/serve.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  }
+}

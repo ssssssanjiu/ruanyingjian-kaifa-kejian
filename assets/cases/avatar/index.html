@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTRAIT 3D LAB — 真人 3D 立体手势物理互动</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=16" />
+</head>
+<body>
+  <div class="reg-mark reg-tl"></div>
+  <div class="reg-mark reg-tr"></div>
+  <div class="reg-mark reg-bl"></div>
+  <div class="reg-mark reg-br"></div>
+
+  <div id="stage-container" aria-label="真人 3D 立体手势互动舞台"></div>
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <header class="studio-header">
+    <div class="title-block">
+      <div class="kicker">
+        <span class="kicker-dot"></span>
+        <span>OPEN-SOURCE 3D DEPTH-ANYTHING V2 · MODNET 2K</span>
+      </div>
+      <h1 class="studio-title"><em>3D Avatar</em> 真人立体互动</h1>
+      <p class="studio-sub">
+        <strong>张掌连挥</strong>＝极速连扇（频率随手速同步加快）；<strong>握拳上下挥</strong>＝上勾拳 / 下锤拳；<strong>握拳直冲面门</strong>＝仰头暴击；<strong>悬停握拳</strong>＝锁定拖拽松手回弹。
+      </p>
+    </div>
+
+    <div class="top-controls">
+      <div class="segmented-bar" role="tablist" aria-label="人像管理">
+        <button class="seg-btn active" id="btn-default-real" type="button">默认原图真人 3D</button>
+        <button class="seg-btn accent-cta" id="btn-open-upload-modal" type="button">更换 3D 人物</button>
+      </div>
+
+      <div class="sub-toolbar">
+        <button class="tool-btn" id="btn-reset-face" type="button">正骨复位 · 消肿</button>
+        <button class="tool-btn" id="btn-sound" type="button">音效: 开</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="slap-hud">
+    <div class="hud-row">
+      <span>3D HEAD RIG · 歪斜与后仰角</span>
+      <span class="hud-val" id="skew-readout">0° 端正</span>
+    </div>
+    <div class="skew-gauge">
+      <div class="skew-center-tick"></div>
+      <div class="skew-bar" id="skew-bar"></div>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-cell">
+        <span class="stat-label">累计命中</span>
+        <span class="stat-num" id="stat-slaps">0 次</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">最近招式</span>
+        <span class="stat-num" id="stat-max-speed">等待出招</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">当前状态</span>
+        <span class="stat-num" id="stat-mood">自然呼吸</span>
+      </div>
+    </div>
+
+    <div class="quick-slap-row">
+      <button class="slap-test-btn" id="btn-slap-left" type="button">← 左连扇</button>
+      <button class="slap-test-btn" id="btn-uppercut" type="button">↑ 上勾拳</button>
+      <button class="slap-test-btn" id="btn-direct-punch" type="button">👊 面门锤</button>
+      <button class="slap-test-btn" id="btn-slap-right" type="button">右连扇 →</button>
+    </div>
+
+    <p class="hud-hint" id="interaction-hint">
+      鼠标可直接体验：用 3D 手掌在脸上<strong>按住拖拽后松开</strong>（或移出边界）会按弹簧物理定律 Q 弹回位，快速划过脸部即可触发连扇与勾拳！
+    </p>
+  </aside>
+
+  <aside class="cam-card">
+    <div class="cam-top">
+      <span>120HZ ZERO-LAG TRACKER</span>
+      <span class="cam-badge">
+        <span class="led" id="cam-led"></span>
+        <span id="cam-status-text">STANDBY</span>
+      </span>
+    </div>
+    <div class="cam-box">
+      <video id="webcam-video" playsinline muted></video>
+      <canvas id="hand-overlay"></canvas>
+      <div class="cam-cta" id="cam-cta">
+        <p>张掌极速连扇 · 握拳勾拳 / 直冲面门<br />悬停握拳拖拽 · 锁定最近前景手</p>
+        <button class="cam-btn" id="btn-start-cam" type="button">开启高速手势</button>
+      </div>
+    </div>
+    <div class="stroke-bar-wrap" title="实时挥幅、连击节奏与拉伸张力">
+      <div class="stroke-bar-fill" id="stroke-bar-fill"></div>
+    </div>
+    <div class="cam-foot">
+      <span id="gesture-state-label">3D PALM · AUTO SWAY LIVE</span>
+      <span id="fps-readout">60 FPS</span>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop hidden" id="upload-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="upload-modal">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">DEPTH-ANYTHING V2 (FP16) + MODNET MATTE · 2K TRUE 3D</div>
+          <h2 class="modal-title" id="upload-modal-title">上传人物照片 · 开源神经网络真 3D 建模（2K 原片保真）</h2>
+        </div>
+        <button class="modal-close" id="btn-close-modal" type="button">✕ 关闭</button>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-card good">
+          <div class="sample-thumb-wrap">
+            <img id="modal-good-sample-img" alt="推荐半身照示例" />
+            <div class="sample-frame-box"></div>
+          </div>
+          <div class="guide-list">
+            <span class="guide-badge ok">✓ 纯正开源预训练 3D 引擎</span>
+            <p class="guide-item">
+              • <strong>Depth-Anything-V2 + MODNet 发丝抠图</strong>：直接由预训练视觉大模型重建五官、发丝与衣领 3D 泥塑起伏<br />
+              • <strong>2K 原片清晰度 + 差分三维光影</strong>：零磨皮失真，1:1 保留真人相貌同时呈现自然立体高光流动
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-card bad">
+          <div class="sample-thumb-wrap">
+            <svg viewBox="0 0 78 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="78" height="104" fill="#ded8ca" />
+              <circle cx="48" cy="36" r="15" fill="#8b8478" />
+              <path d="M33 34 L23 39 L33 42 Z" fill="#8b8478" />
+              <path d="M26 88 C28 63, 66 63, 68 88 Z" fill="#8b8478" />
+              <rect x="18" y="38" width="24" height="11" rx="2" fill="#cf3926" opacity="0.85" />
+              <line x1="12" y1="14" x2="66" y2="90" stroke="#cf3926" stroke-width="3" />
+            </svg>
+          </div>
+          <div class="guide-list">
+            <span class="guide-badge no">✗ 避免上传</span>
+            <p class="guide-item">
+              • 完全背影或 90° 纯侧面剪影<br />
+              • 口罩、墨镜或手掌大面积遮住五官<br />
+              • 分辨率过低的远景小头像
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="upload-dropzone" id="upload-dropzone">
+        <div class="drop-main-text">点击选择人物照片，或直接拖入此处</div>
+        <div class="drop-sub-text">支持 JPG / PNG / WebP · Depth-Anything-V2 深度几何 + MODNet 发丝抠图 + 2K 超清网格</div>
+      </div>
+
+      <div class="modal-status-bar" id="modal-upload-status">开源 Depth-Anything-V2 + MODNet 3D 建模引擎就绪</div>
+    </div>
+  </div>
+
+  <input type="file" id="portrait-upload-input" accept="image/*" />
+  <script src="./assets-data.js?v=16"></script>
+  <script src="./app.js?v=16"></script>
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+    if (typeof window.bootPortraitSlap3D === 'function') {
+      window.bootPortraitSlap3D(THREE);
+    }
+  </script>
+</body>
+</html>

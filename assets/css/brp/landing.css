@@ -1,0 +1,269 @@
+/* 落地页（docs/DESIGN.md 第 0、4、7 节）
+   黑、黄、白三色；参考「NOISE IS A PLACE」海报：压缩粗体、透视大字、旧纸颗粒、订书钉、白圆。
+   投屏讲 15–20 分钟：正文跟着屏宽放大，次级文字不用浅灰。 */
+
+.landing {
+  --fs-body: clamp(17px, 1.15vw, 22px);
+  --fs-lead: clamp(19px, 1.55vw, 28px);
+  --fs-label: clamp(12px, .82vw, 14px);
+  --nav-h: 58px;
+  background: var(--paper);
+}
+.landing .wrap { width: min(1600px, 100% - 2 * var(--gutter)); }
+html { scroll-padding-top: var(--nav-h); }
+
+/* ---------- 顶栏：常驻黑条 ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h);
+  display: flex; align-items: center; gap: 20px; padding: 0 var(--gutter);
+  background: var(--ink-1000); color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .16em; white-space: nowrap; }
+.logo { width: 30px; height: 30px; background: var(--brp-yellow); -webkit-mask: url(/assets/img/logo_brp.svg?v=a90c313284) center / contain no-repeat; mask: url(/assets/img/logo_brp.svg?v=a90c313284) center / contain no-repeat; }
+.tabs { position: relative; display: flex; gap: 2px; margin-left: auto; }
+.tabs a { padding: 8px 14px; font-size: 15.5px; color: #D7D7D3; transition: color var(--t-2); }
+.tabs a:hover { color: #fff; }
+.tabs a.is-on { color: var(--brp-yellow); }
+.tabs .bar { position: absolute; left: 0; bottom: -11px; height: 3px; width: 0; background: var(--brp-yellow); transition: transform var(--t-3) var(--ease-out), width var(--t-3) var(--ease-out); }
+.nav .c-btn { margin-left: 10px; }
+@media (max-width: 960px) { .tabs { display: none; } .nav .c-btn { margin-left: auto; } }
+
+/* ---------- 通用：分区和区头 ---------- */
+.sec { position: relative; background: var(--bg); color: var(--text); padding-bottom: 16vh; }
+.sec-h { position: relative; z-index: 1; padding: 18vh 0 8vh; }
+.sec-k { display: flex; align-items: center; gap: 14px; font-family: var(--font-mono); font-size: clamp(13px, 1vw, 16px); letter-spacing: .2em; text-transform: uppercase; }
+.sec-k i { width: 72px; height: 2px; background: currentColor; }
+.sec-t { margin-top: .22em; font-size: clamp(60px, 8.4vw, 160px); line-height: 1; }
+.sec-l { margin-top: 28px; max-width: 32em; font-size: var(--fs-lead); color: var(--text-2); line-height: 1.6; }
+.sec-n {
+  position: absolute; right: -1vw; top: 8vh; z-index: -1; pointer-events: none;
+  font-family: var(--font-display); font-size: clamp(220px, 30vw, 540px); line-height: .78;
+  color: transparent; -webkit-text-stroke: 2px var(--text); opacity: .85;
+  transform: perspective(900px) rotateY(-34deg); transform-origin: 100% 50%;
+}
+.theme-dark .sec-n { -webkit-text-stroke-color: var(--brp-yellow); opacity: .7; }
+.tag-learn { display: inline-block; background: var(--brp-yellow); color: var(--ink-950); font-weight: 750; font-size: .78em; line-height: 1; padding: .32em .55em .3em; margin: 0 .3em; vertical-align: .1em; letter-spacing: .04em; }
+.theme-yellow .tag-learn { background: var(--ink-950); color: var(--brp-yellow); }
+
+/* 进场 */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity var(--t-4) var(--ease-out), transform var(--t-4) var(--ease-out); }
+.rv.in { opacity: 1; transform: none; }
+
+/* ---------- 02 能做什么：三张大卡（Grok Bot、Codex、DeepSeek Harness） ---------- */
+.cap {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(24px, 3.4vw, 64px); align-items: center;
+  background: var(--bg); color: var(--text); padding: clamp(28px, 3.6vw, 64px);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+}
+.cap-dsh { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.cap-k { display: flex; align-items: center; gap: 12px; }
+.cap-k .tag-learn { margin: 0; font-size: 15px; }
+.cap-k .t-label { color: var(--brp-yellow); }
+.cap-t { margin-top: 18px; font-size: clamp(40px, 4.4vw, 82px); line-height: 1.05; }
+.cap-l { margin-top: 16px; font-size: var(--fs-lead); color: var(--text-2); line-height: 1.6; }
+
+/* Grok Bot：超级入口的 3D 空间在 verse.css */
+
+/* 手机指挥电脑：Grok Bot → Codex */
+.link-strip {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; padding: 30px 0; margin: 0 4px;
+  font-size: clamp(18px, 1.5vw, 26px); color: var(--text);
+}
+.link-strip .ls-k { font-family: var(--font-mono); font-size: 13px; letter-spacing: .18em; background: var(--ink-950); color: var(--brp-yellow); padding: 4px 10px; }
+.link-strip b { font-weight: 750; border-bottom: 3px solid var(--brp-yellow); }
+.ls-ar { position: relative; flex: 1 1 0; min-width: 70px; height: 3px; background: repeating-linear-gradient(90deg, var(--text) 0 10px, transparent 10px 18px); background-size: 18px 3px; animation: dash .6s linear infinite; }
+.ls-ar::after { content: ""; position: absolute; right: -2px; top: 50%; border: 8px solid transparent; border-left: 12px solid var(--text); border-right: 0; transform: translateY(-50%); }
+.ls-ar em { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-style: normal; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .12em; color: var(--text-2); white-space: nowrap; }
+@keyframes dash { to { background-position: 18px 0; } }
+
+/* Codex、DeepSeek Harness：同一套块变形（.wb） */
+.wb {
+  position: relative; aspect-ratio: 16 / 10.4; background: #0E0F12; border: 1.5px solid var(--line-strong);
+  display: grid; grid-template-columns: 13% 1fr; grid-template-rows: 34px 1fr; overflow: hidden;
+}
+.wb-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; padding: 0 12px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; color: var(--text-2); letter-spacing: .04em; }
+.wb-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3A3D44; }
+.wb-bar span { margin-left: 8px; }
+.wb-side { border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 11px; }
+.wb-side b { height: 8px; background: #2A2D33; border-radius: 2px; }
+.wb-side b.on { background: var(--brp-yellow); width: 80%; }
+.wb-main { position: relative; }
+.blk {
+  position: absolute; overflow: hidden; background: #17191E; border: 1px solid rgba(255, 255, 255, .08);
+  transition: left .8s var(--ease-out), top .8s var(--ease-out), width .8s var(--ease-out), height .8s var(--ease-out);
+  font-size: clamp(10px, .78vw, 13px); color: #E6E6E2; line-height: 1.35;
+}
+.blk > div { position: absolute; inset: 0; padding: 7px 9px; transition: opacity .35s; }
+.blk.fade > div { opacity: 0; }
+.wb-ph { position: absolute; right: 10px; bottom: 10px; z-index: 5; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .1em; color: var(--brp-yellow); border: 1px solid var(--brp-yellow); padding: 3px 8px; background: rgba(11, 11, 13, .8); }
+/* 块里的小部件 */
+.w-k { font-family: var(--font-mono); font-size: .82em; color: #A8ACB4; letter-spacing: .06em; }
+.w-big { font-family: var(--font-display); font-size: 2.3em; line-height: 1; color: #fff; }
+.w-big.y { color: var(--brp-yellow); }
+.w-in { display: flex; justify-content: space-between; align-items: center; height: 100%; gap: 8px; }
+.w-in em { font-style: normal; background: var(--brp-yellow); color: #000; font-weight: 700; padding: 3px 10px; }
+.w-img { position: absolute; inset: 0; background-size: cover; background-position: center; filter: saturate(1.1) contrast(1.05); }
+.w-img + .w-k { position: absolute; left: 6px; bottom: 5px; background: rgba(0, 0, 0, .7); color: #fff; padding: 1px 5px; }
+.w-tl { height: 10px; background: #2A2D33; margin-top: 8px; position: relative; }
+.w-tl i { position: absolute; inset: 0 auto 0 0; background: var(--brp-yellow); }
+.w-steps { display: flex; gap: 4px; margin-top: 8px; }
+.w-steps i { flex: 1; height: 6px; background: #2A2D33; }
+.w-steps i.on { background: var(--brp-yellow); }
+.w-rows { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
+.w-rows span { display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 6px; padding: 3px 0; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.w-rows span em { font-style: normal; color: var(--brp-yellow); }
+.w-chips { display: flex; gap: 6px; align-items: center; height: 100%; }
+.w-chips i { font-style: normal; border: 1px solid rgba(255, 255, 255, .25); padding: 1px 8px; }
+.w-chips i.on { background: var(--brp-yellow); color: #000; border-color: var(--brp-yellow); }
+.w-alert { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.w-alert span { border-left: 3px solid var(--brp-yellow); padding-left: 7px; }
+.w-svg { position: absolute; left: 8px; right: 8px; top: 24px; bottom: 8px; width: calc(100% - 16px); height: calc(100% - 32px); }
+
+/* 块变形旁边的按钮：每个模式一个 */
+.modes { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+.modes button {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: baseline; text-align: left;
+  border: 1.5px solid var(--line-strong); padding: 14px 18px; transition: all var(--t-2);
+}
+.modes button b { font-size: clamp(19px, 1.5vw, 26px); }
+.modes button span { color: var(--text-2); font-size: clamp(15px, 1.05vw, 18px); }
+.modes button:hover { border-color: var(--text); }
+.modes button[aria-selected="true"] { background: var(--brp-yellow); border-color: var(--brp-yellow); color: var(--ink-950); }
+.modes button[aria-selected="true"] span { color: rgba(11, 11, 13, .8); }
+/* AI 还能做：六个小样 */
+/* 「AI 还能做」六个小样 11-09 并进需求全景（needs.css）；.mini 的基本样式留在这里 */
+.mini { background: var(--ink-950); color: #fff; display: flex; flex-direction: column; }
+.mini-v { position: relative; aspect-ratio: 16 / 8.6; overflow: hidden; background: #0E0F12; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.mini-c { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 4px; }
+.mini-c b { font-size: clamp(19px, 1.45vw, 26px); }
+.mini-c span { color: #C9CCD2; font-size: clamp(14.5px, 1vw, 17px); }
+
+/* ---------- 02 学什么 ---------- */
+.learn { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.steps-w > .t-label, .roles > .t-label { color: var(--brp-yellow); margin-bottom: 14px; }
+.steps { list-style: none; border-top: 1.5px solid var(--line-strong); }
+.steps li { display: grid; grid-template-columns: clamp(64px, 6vw, 96px) 1fr; column-gap: 14px; padding: 18px 0; border-bottom: 1.5px solid var(--line-strong); }
+.steps i { grid-row: span 2; font-style: normal; font-family: var(--font-display); font-size: clamp(44px, 4vw, 70px); line-height: .9; color: var(--brp-yellow); }
+.steps b { font-size: clamp(22px, 1.9vw, 34px); line-height: 1.2; }
+.steps span { color: var(--text-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { border: 1.5px solid var(--line-strong); padding: 7px 14px; font-size: clamp(15px, 1.1vw, 19px); color: var(--text-2); transition: all var(--t-2); }
+.chips button:hover { color: #fff; border-color: #fff; }
+.chips button[aria-selected="true"] { background: #fff; color: var(--ink-950); border-color: #fff; font-weight: 700; }
+.role-out { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); align-items: stretch; margin-top: 24px; }
+.ro { border: 1.5px solid var(--line-strong); padding: clamp(18px, 1.8vw, 30px); min-height: 280px; display: flex; flex-direction: column; gap: 12px; transition: opacity .25s; }
+.ro.swap { opacity: .25; }
+.ro .t-label { color: var(--text-3); }
+.ro ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.ro li { position: relative; padding-left: 22px; font-size: clamp(18px, 1.45vw, 25px); line-height: 1.45; }
+.ro li::before { content: ""; position: absolute; left: 0; top: .62em; width: 12px; height: 3px; background: var(--brp-yellow); }
+.ro-wb { background: var(--brp-yellow); color: var(--ink-950); border-color: var(--brp-yellow); }
+.ro-wb .t-label { color: rgba(11, 11, 13, .7); }
+.ro-wb b { font-size: clamp(26px, 2.3vw, 42px); line-height: 1.15; font-family: var(--font-cjk-display); }
+.ro-wb p { font-size: clamp(17px, 1.3vw, 23px); line-height: 1.5; }
+.ro-link { position: relative; }
+.ro-link i { position: absolute; left: 6px; right: 6px; top: 50%; height: 3px; background: repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 14px); background-size: 14px 3px; animation: dash .5s linear infinite; }
+.ro-link i::after { content: ""; position: absolute; right: -4px; top: 50%; border: 7px solid transparent; border-left: 10px solid #fff; border-right: 0; transform: translateY(-50%); }
+
+/* ---------- 03 玩法：样式在 games.css ---------- */
+
+/* ---------- 05 资料包 ---------- */
+.kit { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.kit-num { display: flex; flex-direction: column; gap: 6px; }
+.kit-num .kn { display: flex; align-items: baseline; gap: 10px; }
+.kit-num .kn b { font-family: var(--font-display); font-weight: 400; font-size: clamp(130px, 14vw, 260px); line-height: .84; }
+.kit-num .kn span { font-size: clamp(24px, 2vw, 36px); font-weight: 750; }
+.kit-cats { list-style: none; border-top: 4px solid var(--ink-950); }
+.kit-cats li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 18px 8px 18px 0; border-bottom: 1.5px solid #CFCCC2; isolation: isolate; }
+.kit-cats li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--brp-yellow); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--t-3) var(--ease-out); }
+.kit-cats li:hover::before { transform: scaleX(1); }
+.kit-cats b { font-size: clamp(22px, 1.9vw, 34px); line-height: 1.2; padding-left: 10px; }
+.kit-cats .n { grid-row: span 2; font-family: var(--font-display); font-size: clamp(44px, 4vw, 72px); line-height: 1; align-self: center; }
+.kit-cats .eg { padding-left: 10px; color: var(--text-2); font-size: clamp(15px, 1.1vw, 19px); }
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 1100px) {
+  .cap, .cap-dsh { grid-template-columns: minmax(0, 1fr); }
+  .cap-dsh .wb { order: 2; }
+  .learn, .kit { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .sec-h { padding: 12vh 0 6vh; }
+  .sec-n { font-size: 46vw; top: 4vh; opacity: .35; }
+  .role-out { grid-template-columns: minmax(0, 1fr); }
+  .ro-link { height: 40px; }
+  .ro-link i { left: 50%; right: auto; top: 6px; bottom: 6px; width: 3px; height: auto; background: repeating-linear-gradient(180deg, #fff 0 8px, transparent 8px 14px); }
+  .ro-link i::after { display: none; }
+  .ro { min-height: 0; }
+  .link-strip { font-size: 17px; }
+  .brand span { display: none; }
+  .ls-ar { max-width: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; }
+}
+
+/* ---------- 11-09 碰会后加的 ---------- */
+/* 02 小样：对应哪条需求（按部门和岗位写，不写人名） */
+.mini-c em { margin-top: 4px; font-style: normal; font-size: clamp(13px, .9vw, 15.5px); color: var(--brp-yellow); line-height: 1.45; }
+/* 05 玩法：一行总规则 */
+.g-rule { max-width: 44em; }
+/* 06 资料包：11-09 晚起只展示会给哪几类，不链到 /kit/；左边是每天那份 PDF 里有什么 */
+.kit-pdf { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; padding: clamp(18px, 2vw, 30px); background: var(--ink-950); color: #fff; }
+.kit-pdf .t-label { color: var(--brp-yellow); }
+.kit-pdf ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.kit-pdf li { font-weight: 800; font-size: clamp(15px, 1.1vw, 19px); border: 1.5px solid rgba(255, 255, 255, .4); padding: 5px 12px; }
+.kit-cats .n { color: rgba(11, 11, 13, .28); }
+.kit-cats li:hover .n { color: var(--ink-950); }
+/* ---------- 11-12 碰会后加的：Codex 一块、DeepSeek Harness 四个插件 ---------- */
+/* 三张大卡：Grok Bot（字左图右）→ Codex（图左字右）→ DeepSeek Harness（字左图右），卡和卡之间留空 */
+.cap + .cap { margin-top: clamp(20px, 2.6vw, 44px); }
+.cap-wb-l { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.cap-wb-r { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+@media (max-width: 1100px) {
+  .cap-wb-l, .cap-wb-r { grid-template-columns: minmax(0, 1fr); }
+  .cap-wb-l .wb { order: 2; }
+}
+/* 模式按钮：名字一行，说明另起一行（和原来带工具标签时一样） */
+.modes button span { grid-column: 1 / -1; }
+/* 块：某个模式用不到的块藏起来（geo 写 null） */
+.blk { transition: left .8s var(--ease-out), top .8s var(--ease-out), width .8s var(--ease-out), height .8s var(--ease-out), opacity .4s; }
+.blk.off { opacity: 0; }
+/* 块里新加的小部件 */
+.w-in em { white-space: nowrap; }
+.w-p { margin-top: 4px; font-size: 1.08em; line-height: 1.5; color: #fff; }
+.w-docs, .w-do { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.w-docs span { padding: 3px 0 3px 8px; border-left: 3px solid #2A2D33; color: #A8ACB4; }
+.w-docs span.on { border-left-color: var(--brp-yellow); color: #fff; }
+.w-drop { margin-top: 5px; padding: 6px 8px; border: 1px dashed rgba(255, 255, 255, .3); color: #A8ACB4; }
+.w-do span { position: relative; padding-left: 18px; }
+.w-do span::before { content: ""; position: absolute; left: 0; top: .3em; width: 10px; height: 10px; border: 1.5px solid #6B6F78; border-radius: 50%; }
+.w-do span.ok::before { background: var(--brp-yellow); border-color: var(--brp-yellow); }
+.w-do span.on { color: var(--brp-yellow); }
+.w-do span.on::before { border-color: var(--brp-yellow); border-right-color: transparent; animation: w-spin .9s linear infinite; }
+@keyframes w-spin { to { transform: rotate(360deg); } }
+.w-out { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+.w-out b { color: var(--brp-yellow); font-weight: 700; }
+/* 剪映时间线：三条轨道（画面、字幕、音乐；音乐上的竖线是卡点） */
+.w-trk { position: relative; display: flex; gap: 3px; height: 100%; }
+.w-trk i { display: block; background: #3A3D44; }
+.w-trk i.y { background: var(--brp-yellow); }
+.w-trk s { display: block; }
+.w-trk.t2 i { background: #6B6F78; }
+.w-trk.t3 i { background: repeating-linear-gradient(90deg, #2E3138 0 3px, #3A3D44 3px 6px); }
+.w-trk u { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--brp-yellow); }
+/* 达芬奇：同一张图，调色前偏灰、调色后偏暖（只是示意） */
+.w-img.is-flat { filter: grayscale(.75) contrast(.72) brightness(1.08); }
+.w-img.is-warm { filter: saturate(1.35) sepia(.22) contrast(1.1) brightness(1.02); }
+/* Remotion：代码和画面 */
+.w-code { margin-top: 6px; font-family: var(--font-mono); font-size: .92em; line-height: 1.55; color: #E6E6E2; white-space: pre; overflow: hidden; }
+.w-ttl { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--font-display); font-weight: 400; font-size: 3.2em; letter-spacing: .06em; color: var(--brp-yellow); text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+.w-img ~ .w-k:last-child { position: absolute; left: 6px; bottom: 5px; background: rgba(0, 0, 0, .7); color: #fff; padding: 1px 5px; }
+@media (prefers-reduced-motion: reduce) { .w-do span.on::before { animation: none; } }
+/* 手机上块变形太挤：画面改高一点，去掉左边的装饰侧栏 */
+@media (max-width: 760px) {
+  .wb { aspect-ratio: 4 / 3.5; }
+  .wb-side { display: none; }
+  .wb-main { grid-column: 1 / -1; }
+  .wb-ph { font-size: 10.5px; padding: 2px 6px; }
+}

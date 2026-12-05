@@ -1,0 +1,53 @@
+/* 基础：重置、排版、工具类 */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-text); font-size: var(--fs-body); line-height: 1.7;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-xs); }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+/* 排版 */
+.t-mega { font-family: var(--font-display); font-size: var(--fs-mega); line-height: .86; letter-spacing: -.01em; text-transform: uppercase; }
+.t-display { font-family: var(--font-cjk-display); font-weight: 800; font-size: var(--fs-display); line-height: 1.04; letter-spacing: -.03em; }
+.t-h1 { font-family: var(--font-cjk-display); font-weight: 800; font-size: var(--fs-h1); line-height: 1.1; letter-spacing: -.02em; }
+.t-h2 { font-family: var(--font-cjk-display); font-weight: 750; font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -.015em; }
+.t-h3 { font-weight: 700; font-size: var(--fs-h3); line-height: 1.35; }
+.t-lead { font-size: var(--fs-lead); color: var(--text-2); line-height: 1.65; }
+.t-small { font-size: var(--fs-small); color: var(--text-2); }
+.t-label { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--text-3); }
+.t-num { font-family: var(--font-display); letter-spacing: .01em; }
+.t-accent { color: var(--accent); }
+.t-mark { background: linear-gradient(transparent 62%, var(--accent) 62%); color: inherit; }
+/* 中文大标题加粗：系统苹方最粗只到 600，用描边补到海报的重量。上线前换自托管的粗黑体 */
+.t-cn-heavy { font-family: var(--font-cjk-display); font-weight: 600; -webkit-text-stroke: .014em currentColor; letter-spacing: .01em; }  /* 11-09：描边原来 .035em，「赛」「罚」这类笔画多的字会糊成一团，减到 .014em */
+/* 纸张质感叠加：.tex 的 ::after 盖一层颗粒；深色底用 .tex.is-dark */
+.tex { position: relative; isolation: isolate; }
+/* 11-13：不用 mix-blend-mode。深色颗粒是「纯黑 + 透明度」，正片叠底的结果就是底色 ×(1−透明度)，和普通叠加算出来一模一样；
+   浅色颗粒是「纯白 + 透明度」，滤色同理。画面不变，但混合模式会让整个分区变成一张要离屏合成的大图层，滚动时每帧都要重新混合。 */
+.tex::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 30; background-image: var(--tex-grain); background-size: 260px 260px; opacity: var(--tex-o, .2); }
+.tex.is-dark::after { background-image: var(--tex-grain-light); background-size: 260px 260px; opacity: var(--tex-o, .07); }
+
+/* 布局 */
+.wrap { width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.stack { display: flex; flex-direction: column; gap: var(--sp-4); }
+.row { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.grid { display: grid; gap: var(--sp-5); }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

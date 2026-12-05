@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+__pycache__/
+.vercel/
+# 课件已不再使用、也不该进仓库的两张照片（活动合影、微信聊天截图）
+assets/wall/02.jpg
+assets/wall/03.jpg

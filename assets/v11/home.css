@@ -1,0 +1,29 @@
+/* 首页大包装：机器人开场（P01）往下接 v11 舞台（P02–P04）。
+   engine.css 把 html/body 锁成一屏不滚（课件用），首页要能从开场一路滚到舞台，这里放开。 */
+html, body { height: auto; overflow: visible; overflow-x: clip; background: #000; }
+.cp-hero { font-size: 16.5px; line-height: 1.7; }   /* 原来 BRP base.css 给 body 的字号行高，开场的字照旧按它排 */
+
+/* 顶栏：只留品牌和「进入课件」。舞台占满屏时收上去，不压画面 */
+.h-nav { position: fixed; inset: 0 0 auto 0; z-index: 100; height: 44px; display: flex; align-items: center; gap: 14px; padding: 0 24px; background: #050506; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .08); transition: transform 320ms var(--ez-out); }
+.h-nav.off { transform: translateY(-100%); }
+.h-brand { display: flex; align-items: center; gap: 8px; font-family: var(--k-mono); font-size: 11px; letter-spacing: .14em; white-space: nowrap; }
+.h-brand i { width: 8px; height: 8px; border-radius: 50%; background: var(--yel); }
+.h-cta { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; font-size: 12px; font-weight: 650; white-space: nowrap; background: var(--yel); color: #0B0B0D; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); transition: background 200ms; }
+.h-cta:hover { background: #FFD84A; }
+.h-cta .arr { font-family: var(--k-mono); transition: transform 200ms var(--ez-out); }
+.h-cta:hover .arr { transform: translateX(3px); }
+
+/* 舞台：一屏高，嵌入模式的 .shell.embed 填满它 */
+#home { position: relative; height: 100vh; height: 100dvh; background: var(--bg); font-family: var(--k-cjk); color: var(--fg); line-height: normal; }
+#home > .shell.embed { height: 100%; }
+/* P04 最后一步整页漫成黄色：画布外面那圈也跟着变黄（不然高窗口里上下各一条黑边） */
+#home .view { transition: background-color 600ms var(--ez-io) 260ms; }
+#home:has(#p04.cur.s3) .view { background-color: var(--yel); }
+#home:has(#p04.cur.s3) .view::before { background-image: var(--tex-grain); opacity: .2; }
+/* 进课件前盖的黄（盖在画布上，120ms） */
+.h-go { position: absolute; inset: 0; z-index: 40; background: var(--yel); opacity: 0; pointer-events: none; transition: opacity 120ms linear; }
+.h-go.on { opacity: 1; }
+/* 深链（#p02–#p04，比如课件「← 回大包装」）：舞台滚到位之前先刷成目标页的底色。P02–P04 是黑底（ink），P04 最后一屏是黄 */
+.h-deep body { background: var(--blk); }
+.h-deep-y body { background: var(--yel); }
+.h-deep .cp-hero, .h-deep .h-nav { visibility: hidden; }

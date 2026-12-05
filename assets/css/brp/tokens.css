@@ -1,0 +1,141 @@
+/* Design Token · BRP 庞巴迪 AI 企培课件站（见 docs/DESIGN.md）
+   主色只有黑、黄、白。页面和组件只引用语义层（--bg、--text、--accent……），不写颜色值。
+   投屏优先：正文和次级文字都要在后排看得清，所以次级灰比一般网页亮。 */
+:root {
+  /* 原始色 */
+  --brp-yellow: #F5C400;
+  --brp-yellow-hi: #FFD84A;
+  --brp-yellow-lo: #B89200;
+  --ink-1000: #050506;
+  --ink-950: #0B0B0D;
+  --ink-900: #121316;
+  --ink-850: #17181C;
+  --ink-800: #1E2025;
+  --ink-700: #2A2D33;
+  --ink-600: #3B3F47;
+  --ink-500: #5A5F69;
+  --ink-400: #868B95;
+  --ink-300: #AEB2BA;
+  --ink-200: #D3D5DA;
+  --ink-100: #ECEDEF;
+  --paper: #F4F2EC;
+  --white: #FFFFFF;
+
+  /* 状态色、图表色（不和品牌黄混用） */
+  --ok: #1BAF7A;
+  --warn: #EB6834;
+  --err: #E34948;
+  --info: #2A78D6;
+  --s1: #2A78D6;
+  --s2: #EB6834;
+  --s3: #1BAF7A;
+
+  /* 语义色：深色（默认） */
+  --bg: var(--ink-950);
+  --surface: var(--ink-900);
+  --surface-2: var(--ink-850);
+  --surface-3: var(--ink-800);
+  --line: rgba(255, 255, 255, .10);
+  --line-strong: rgba(255, 255, 255, .24);
+  --text: #F4F4F2;
+  --text-2: #CDD0D6;
+  --text-3: #9A9FA8;
+  --accent: var(--brp-yellow);
+  --accent-hi: var(--brp-yellow-hi);
+  --on-accent: #0B0B0D;
+  --glass: rgba(11, 11, 13, .55);
+
+  /* 纸张质感：细颗粒、旧纸斑、折痕（只做叠加层，不影响文字对比度） */
+  --tex-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -.68'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tex-grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.7 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tex-stain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 -.74'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+
+  /* 字体（上线前自托管 Anton / Archivo / JetBrains Mono 的 woff2；原型先用系统兜底） */
+  --font-display: "Anton", "Impact", "Helvetica Neue Condensed Black", "Arial Narrow", sans-serif;
+  --font-cjk-display: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-text: "Archivo", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+
+  /* 字号 */
+  --fs-mega: clamp(96px, 15vw, 240px);
+  --fs-display: clamp(52px, 7.2vw, 112px);
+  --fs-h1: clamp(38px, 4.8vw, 68px);
+  --fs-h2: clamp(28px, 3.2vw, 44px);
+  --fs-h3: 22px;
+  --fs-lead: clamp(17px, 1.5vw, 21px);
+  --fs-body: 16.5px;
+  --fs-small: 14px;
+  --fs-label: 11.5px;
+  --track-label: .16em;
+
+  /* 间距（4 的倍数） */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --sp-10: 128px; --sp-11: 160px;
+
+  /* 圆角、切角 */
+  --r-xs: 4px; --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
+  --cut: 10px;
+
+  /* 层次 */
+  --shadow-pop: 0 24px 80px rgba(0, 0, 0, .55);
+  --glow: 0 0 0 1px rgba(245, 196, 0, .5), 0 10px 40px rgba(245, 196, 0, .18);
+
+  /* 动效 */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --t-1: 120ms; --t-2: 200ms; --t-3: 360ms; --t-4: 600ms;
+
+  /* 布局 */
+  --max: 1320px;
+  --gutter: max(24px, env(safe-area-inset-left, 0px));
+
+  color-scheme: dark;
+}
+
+/* 浅色「纸面」：课件内容页 */
+.theme-paper {
+  --bg: var(--paper);
+  --surface: var(--white);
+  --surface-2: #EFEEE9;
+  --surface-3: #E7E6E0;
+  --line: #E3E2DC;
+  --line-strong: #C9C8C1;
+  --text: #0B0B0D;
+  --text-2: #33363C;
+  --text-3: #63676F;
+  --glass: rgba(255, 255, 255, .7);
+  color-scheme: light;
+}
+
+/* 黄底：黑字。黄底上不放白字，强调色换成黑 */
+.theme-yellow {
+  --bg: var(--brp-yellow);
+  --surface: #EDBD00;
+  --surface-2: #E3B500;
+  --surface-3: #D9AD00;
+  --line: rgba(11, 11, 13, .18);
+  --line-strong: rgba(11, 11, 13, .55);
+  --text: #0B0B0D;
+  --text-2: rgba(11, 11, 13, .82);
+  --text-3: rgba(11, 11, 13, .64);
+  --accent: #0B0B0D;
+  --accent-hi: #000;
+  --on-accent: var(--brp-yellow);
+  color-scheme: light;
+}
+/* 深色区块里需要强调黑底时用 */
+.theme-dark {
+  --bg: var(--ink-1000);
+  --surface: var(--ink-900);
+  --surface-2: var(--ink-850);
+  --surface-3: var(--ink-800);
+  --line: rgba(255, 255, 255, .12);
+  --line-strong: rgba(255, 255, 255, .28);
+  --text: #F4F4F2;
+  --text-2: #CDD0D6;
+  --text-3: #9A9FA8;
+  --accent: var(--brp-yellow);
+  --accent-hi: var(--brp-yellow-hi);
+  --on-accent: #0B0B0D;
+  color-scheme: dark;
+}

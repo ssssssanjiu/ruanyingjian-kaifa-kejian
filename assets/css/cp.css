@@ -1,0 +1,95 @@
+:root {
+  --cp-ink: #ffd23f;
+  --cp-sub: #b89a45;
+  --cp-left: clamp(28px, 5vw, 72px);
+}
+html, body { margin: 0; padding: 0; background: #000; }
+.cp-body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  color: var(--cp-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.cp-page { margin: 0; }
+.cp-hero { position: relative; height: 560vh; }
+.cp-reduced .cp-hero { height: 100vh; }
+.cp-stage {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  background: #000;
+}
+.cp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+/* v12 黑底：开场最黑的地方原来是纯黑 #000（机器人画布推近以后整屏不透明的黑也是 #000，写在 bundle 里），
+   下面 P02–P04 是课件的墨黑 --blk #0B0B0D，滚过去时接缝处有一条明暗线。
+   盖一层墨黑、混合模式 lighten：每个像素取「原色」和「墨黑」里亮的那个——比墨黑还暗的抬到墨黑，机器人、字、字幕都比它亮，不变。只用 CSS，不动 bundle。 */
+.cp-stage::after { content: ""; position: absolute; inset: 0; background: var(--blk, #0B0B0D); mix-blend-mode: lighten; pointer-events: none; }
+.cp-stage.cp-grab { cursor: grab; }
+.cp-stage.cp-grabbing { cursor: grabbing; }
+.cp-copy { pointer-events: none; }
+.cp-copy {
+  --cp-k: 0;
+  position: absolute; left: var(--cp-left); top: 31%;
+  transform: translate3d(0, calc(-50% + var(--cp-sy, 0px)), 0);
+  will-change: opacity, transform;
+}
+@media (max-aspect-ratio: 23/20) {
+  .cp-copy { top: 9vh; transform: translate3d(0, var(--cp-sy, 0px), 0); }
+}
+.cp-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 22px; font-size: 15px; font-weight: 500; letter-spacing: 0.14em; color: var(--cp-sub);
+}
+.cp-eyebrow::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #f2bd12;
+  box-shadow: 0 0 0 3px rgba(242, 189, 18, 0.18);
+}
+.cp-title { margin: 0; font-weight: 600; line-height: 1; }
+.cp-title-cn {
+  display: block; width: max-content;
+  font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-weight: 600;
+  font-size: clamp(84px, 10.4vw, 150px); letter-spacing: -0.035em; line-height: 0.98;
+  -webkit-text-stroke: 0.028em currentColor;
+}
+.cp-title-en {
+  display: block; width: max-content; margin-top: 0.08em;
+  font-family: "HelveticaNeue-CondensedBlack", "Helvetica Neue", sans-serif; font-weight: 900;
+  font-size: clamp(72px, 8.1vw, 128px); letter-spacing: -0.012em; line-height: 0.9;
+}
+.cp-desc { margin: 26px 0 34px; font-size: 20px; line-height: 1.5; color: #f0d888; letter-spacing: 0.01em; }
+.cp-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 58px; padding: 0 40px; border-radius: 999px;
+  background: #111111; color: #ffffff; text-decoration: none;
+  font-size: 17px; font-weight: 600; letter-spacing: 0.08em;
+}
+.cp-btn:hover { background: #000000; }
+.cp-meta { margin: 18px 0 0; font-size: 14px; color: var(--cp-sub); letter-spacing: 0.02em; }
+
+.cp-next {
+  min-height: 100vh; display: grid; place-items: center;
+  background: #000; color: #8a7a45; font-size: 14px; letter-spacing: 0.2em;
+}
+.cp-next p { margin: 0; }
+
+/* 说明文字换内容时淡出淡入 */
+.cp-desc { transition: opacity 0.28s ease; }
+.cp-desc.cp-swap { opacity: 0; }
+/* 往下滚的字幕：底部居中，一句一句换 */
+.cp-caps { position: absolute; left: 0; right: 0; bottom: 11vh; pointer-events: none; text-align: center; }
+.cp-cap {
+  --cp-o: 0; --cp-y: 12px;
+  position: absolute; left: 50%; bottom: 0; width: min(90vw, 760px);
+  margin: 0; transform: translate3d(-50%, var(--cp-y), 0); opacity: var(--cp-o);
+  font-size: clamp(22px, 2.3vw, 34px); font-weight: 600; letter-spacing: 0.02em; line-height: 1.35; color: #ffd23f;
+  will-change: opacity, transform;
+}
+.cp-cap small { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 500; letter-spacing: 0.24em; color: #a88d3e; }
+.cp-cap span { display: block; margin-top: 10px; font-size: clamp(15px, 1.2vw, 18px); font-weight: 400; color: #cdb878; letter-spacing: 0.04em; }
+.cp-cap-dark { bottom: auto; top: -80vh; } /* 推近那段放到画面上方的空处，不压在机器人上 */
+
+/* 开场文字：机器人落地以后，从下往上依次滑进来 */
+.cp-copy > * { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cp-copy.cp-in > * { opacity: 1; transform: none; }
+.cp-copy.cp-in > :nth-child(2) { transition-delay: 0.12s; }
+.cp-copy.cp-in > :nth-child(3) { transition-delay: 0.24s; }
+.cp-copy.cp-in > .cp-desc.cp-swap { opacity: 0; transition-delay: 0s; }
+.cp-reduced .cp-copy > * { opacity: 1; transform: none; transition: none; }

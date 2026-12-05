@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软硬件开发 · Vibe Coding</title>
+<link rel="icon" href="data:,">
+<!-- 深链（#p02–#p04）：舞台滚到位之前先刷成目标页的底色 -->
+<script>(function(){var m=location.hash.match(/^#p0([2-4])(?:\.(\d+))?$/);if(!m)return;var d=document.documentElement;d.classList.add('h-deep');if(m[1]==='4'&&(m[2]==null||m[2]==='3'))d.classList.add('h-deep-y');})();</script>
+<link rel="stylesheet" href="./assets/v11/engine.css">
+<link rel="stylesheet" href="./assets/css/cp.css">
+<link rel="stylesheet" href="./assets/v11/home.css">
+</head>
+<body class="cp-body">
+<header class="h-nav" id="nav">
+  <a class="h-brand" href="#cp-hero" aria-label="回到顶部"><i aria-hidden="true"></i><span>软硬件开发 · Vibe Coding</span></a>
+  <a class="h-cta" id="cp-cta" href="deck.html#p05.0">进入课件 <span class="arr">→</span></a>
+</header>
+<main class="cp-page">
+  <section class="cp-hero" id="cp-hero">
+    <div class="cp-stage">
+      <canvas class="cp-canvas" aria-hidden="true"></canvas>
+      <div class="cp-copy">
+        <p class="cp-eyebrow">软硬件开发</p>
+        <h1 class="cp-title"><span class="cp-title-en">Vibe Coding</span></h1>
+        <p class="cp-desc" aria-live="polite">写出好玩的功能，做出会响应的硬件。</p>
+      </div>
+      <!-- 往下滚的字幕：跟着镜头和表情一段一段换 -->
+      <div class="cp-caps" aria-hidden="true">
+        <p class="cp-cap cp-cap-dark" data-in="0.05" data-out="0.21">就它了</p>
+        <p class="cp-cap" data-in="0.47" data-out="0.54">它在看你。</p>
+        <p class="cp-cap" data-in="0.54" data-out="0.61">你一句话，它就笑了。</p>
+        <p class="cp-cap" data-in="0.61" data-out="0.68">想法交给 AI，代码自己长出来。</p>
+        <p class="cp-cap" data-in="0.79" data-out="0.9">现在，开始。</p>
+      </div>
+    </div>
+  </section>
+  <!-- 机器人之后：P02–P04 的舞台（v11 引擎嵌入模式，home.js 启动） -->
+  <section id="home" class="h-wait" aria-label="开场"></section>
+</main>
+<!-- 舞台先建（深链回来时少闪一下），再起机器人开场（npm run bundle:home 打的普通脚本） -->
+<script src="./data/wall.js"></script>
+<script src="./assets/v11/engine.js"></script>
+<script src="./assets/v11/route.js"></script>
+<script src="./assets/v11/home-bot.js"></script>
+<script src="./assets/v11/pages/home/p02.js"></script>
+<script src="./assets/v11/pages/home/p03.js"></script>
+<script src="./assets/v11/pages/home/p04.js"></script>
+<script src="./assets/v11/home.js"></script>
+<script src="./assets/js/home-main.bundle.js"></script>
+</body>
+</html>

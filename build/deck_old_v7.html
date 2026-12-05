@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>软硬件开发 · 课件</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/deck.css">
+</head>
+<body class="deck">
+<aside id="toc" class="toc" aria-label="目录">
+  <header class="toc-h">
+    <a class="toc-home" href="index.html">← 回首页</a>
+    <div class="toc-day" id="tocTitle">软硬件开发</div>
+    <div class="toc-sub" id="tocSub"></div>
+  </header>
+  <nav id="tocList" class="toc-list"></nav>
+</aside>
+<main id="stage" class="stage">
+  <div class="bar">
+    <button class="b" id="btnToc" title="目录（T）">目录</button>
+    <div class="tabs" id="tabs"></div>
+    <span class="spacer"></span>
+    <button class="b" id="btnNotes" title="讲师备注（N）">备注</button>
+    <button class="b" id="btnHour" title="沙漏计时（H）">沙漏</button>
+    <button class="b gold" id="btnSlot" title="老虎机（G）">老虎机</button>
+    <button class="b" id="btnFull" title="全屏（F）">全屏</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="view" id="view"><div class="canvas" id="canvas"></div><aside class="notes" id="notes" aria-label="讲师备注"></aside></div>
+  <div class="prog"><i id="progBar"></i></div>
+</main>
+<script src="data/deck.js"></script>
+<script src="data/notes.js"></script>
+<script src="assets/js/hourglass.js"></script>
+<script src="assets/js/three.bundle.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>
