@@ -341,7 +341,7 @@
   }
   // 课堂小互动（老虎机，原「幸运点名」，v20 改名）：顶栏「课堂小互动」打开，盖住舞台；再点一次（按钮变成「关闭互动」）或按 Esc 收起。
   // 第一次打开才加载；收起只是藏起来，名单和转到一半的状态都还在。焦点在点名机里时 Esc 归它管，点顶栏按钮收起
-  const LUCKY_URL = 'https://lucky-class-picker-m7q4.xiawa220.chatgpt.site/';
+  const LUCKY_URL = 'assets/v11/lucky.html';   // 点名机的副本（原页面在 chatgpt.site，标题改成了「课堂小互动」），跟着课件一起离线缓存
   let luckyFr = null;
   function luckyOn() { const p = $('#lucky'); return !!(p && p.classList.contains('on')); }
   function lucky(on) {

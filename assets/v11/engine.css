@@ -195,6 +195,9 @@ a { color: inherit; text-decoration: none; }
 .num { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: #111; font-family: var(--k-latin); font-weight: 700; font-size: 22px; flex: none; }
 .num.o { background: transparent; color: var(--gold); border: 2px solid var(--gold); }
 .todo { display: inline-block; font-size: 20px; line-height: 1.6; padding: 0 .6em; margin-left: .3em; color: #ffb86b; border: 1px dashed rgba(255, 184, 107, .6); border-radius: 4px; font-weight: 500; vertical-align: middle; }
+/* 课上不显示：「待给 / 待换 / 待核 / 待定 / 待确认」虚线小签，和还没给链接的「链接待给」胶囊（首页、课件都管）。
+   素材补上了就删掉那个 .todo；api.qr 给了链接，胶囊不带 .na，自己就出来了。 */
+.todo, .cpl.na { display: none !important; }
 .ph { border: 2px dashed var(--line-2); border-radius: 18px; display: flex; align-items: center; justify-content: center; color: var(--mute); font-size: 24px; text-align: center; padding: 20px; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, .02) 14px 28px); }
 .ok { color: var(--ok); } .bad { color: var(--red); }
 .tick, .cross { display: inline-flex; width: 56px; height: 56px; align-items: center; justify-content: center; border-radius: 50%; font-size: 34px; font-weight: 700; }

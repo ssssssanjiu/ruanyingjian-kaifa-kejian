@@ -13,7 +13,7 @@
    S0 ↔ S1 的过渡由一个连续进度 u（0 → 1）算出每一帧：按 ← 从当前帧原路倒回，中途随时可以折返。
    没有 Canvas 2D 时（几乎不会）：不画图，S0 / S1 的字照样按位置出来（.nocv）。 */
 (() => {
-  const LIFT = -12;   // v21（「标题和内容要有间距」）：整页内容往下放 12
+  const LIFT = 40;
   /* ---------- S2 三列 + 右边一栏（图例 + 梗图） ---------- */
   const KX = [96, 464, 832], KW = 336, KH = 336, KY = 322;
   const SX = 1232, SW = 272, MW = SW - 4, MH = Math.round(MW * 556 / 874);
@@ -28,7 +28,7 @@
   const PAN_TOP = 148 + LIFT, PAN_H = 900 - 148;
   const COLT = `translate(${KX[2]}px, ${KY - PAN_TOP}px) scale(${(KW / 1600).toFixed(5)}, ${(KH / PAN_H).toFixed(5)})`;
 
-  /* ---------- S0 / S1 舞台（画布坐标 1600×900，和页面同一套；整页内容按 lift 挪：LIFT = -12 时往下放 12，看到的 y = 这里的 y + 12） ---------- */
+  /* ---------- S0 / S1 舞台（画布坐标 1600×900，和页面同一套；整页内容被 lift 往上提 40，所以看到的 y = 这里的 y - 40） ---------- */
   const W = 1600, H = 900;
   const C = {
     bg: '#0B0B0D', panel: '#141416', panel2: '#1C1B1F', fg: '#F4F2EC', fg2: '#C9C6BC',
@@ -963,7 +963,7 @@
       const penDriftX = Math.sin(lt * 2.8) * 5.5 * idleOn + Math.sin(seg(t, 4.0, 5.1) * Math.PI * 3) * 8 * (1 - idleOn);
       const penDriftY = Math.cos(lt * 5.6) * 1.4 * idleOn;
 
-      // 椭圆灵感星环的全局圆心与半径（下面注释里的「屏幕 y」是按旧的 lift 40 算的；现在 LIFT = -12，实际再往下 52）
+      // 椭圆灵感星环的全局圆心与半径（确保屏幕顶部 y_screen >= 166，严格落在安全区内）
       const hcx = A.figX + 46 * K;      // 952 + 52.4 = 1004.4
       const hcy = A.y - 234 * K;        // 704 - 266.8 = 437.2 (屏幕 y=397.2)
       const hrx = 328 * K;              // 373.9 => x ∈ [630, 1378]

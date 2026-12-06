@@ -40,7 +40,7 @@
     [{ t: ['软硬区别', '看拆机图'] }, { k: '嵌入式四件套', t: ['传感器', '主控', '执行器', '固件'] }, { t: ['主控三类', 'ESP32'] }, { t: ['Moji 2 上手', '控电脑', '换形象', '闪光灯'] }],
   ];
   /* 站名在上的站（1、3），小字摞在站名上面；站名在下的站（2、4），小字接在站名下面。LS_GAP = 小字和站名之间的空 */
-  const NAME = 65, LS_GAP = 30;
+  const NAME = 65, LS_GAP = 10;
   const LS = R ? R.stations.map((s, k) => {
     const up = s.y < 160, cx = RX + RS * s.x, cy = RY + RS * s.y;
     const pos = up ? `bottom:${(900 - (cy - NAME - LS_GAP)).toFixed(1)}px` : `top:${(cy + NAME + LS_GAP).toFixed(1)}px`;
