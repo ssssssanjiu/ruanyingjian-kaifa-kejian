@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- 课堂小互动（点名机）。原页面 https://lucky-class-picker-m7q4.xiawa220.chatgpt.site/ 的副本，课件顶栏「课堂小互动」打开的就是这一份。
-     改动只有两处：大标题「幸运点名机」改成「课堂小互动」（网页标题、描述跟着改）；去掉了原站 CDN 注入的 Cloudflare 校验脚本。名单在 window.CLASS_LIST。 -->
+     改动只有三处：大标题「幸运点名机」改成「课堂小互动」（网页标题、描述跟着改）；去掉了原站 CDN 注入的 Cloudflare 校验脚本；
+     抽的时候不再先停在别人名字上、「等一下…」再倒转换人，三格直接停在抽中的名字上（见 draw()）。名单在 window.CLASS_LIST。 -->
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -929,10 +930,8 @@ window.ArcadeSamples = Object.freeze({
     if (drawing || roster.open || !students.length) return;
     drawing = true;
     const student = selectStudent(students);
-    const alternatives = students.filter(person => person.id !== student.id && person.name !== student.name);
-    const preview = selectStudent(alternatives);
+    // 课件版：三格直接停在抽中的名字上。原站会先停在另一个人名上，显示「等一下…」再倒转成真名，这一步拿掉了
     const finalLine = characters(student.name);
-    const line = preview ? characters(preview.name) : finalLine;
     primeAudio();
     spinButton.disabled = lever.disabled = true;
     spinLabel.textContent = "抽取中";
@@ -947,7 +946,7 @@ window.ArcadeSamples = Object.freeze({
     releaseVoices();
     playSample("launch", 0.19);
     try {
-      await reveal(line, finalLine, Boolean(preview));
+      await reveal(finalLine, finalLine, false);
     } finally {
       machine.classList.remove("spinning");
       machine.removeAttribute("aria-busy");
